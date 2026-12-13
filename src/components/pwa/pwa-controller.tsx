@@ -187,9 +187,9 @@ export function PWAController() {
         <div className="fixed bottom-20 left-4 right-4 z-50 max-w-md mx-auto animate-in slide-in-from-bottom duration-300">
           <div className="bg-slate-950/95 backdrop-blur-md text-white rounded-2xl p-3.5 shadow-2xl border border-blue-500/30 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-11 h-11 rounded-xl bg-blue-700 p-1.5 shrink-0 shadow-md">
+              <div className="w-11 h-11 rounded-xl bg-white p-1 shrink-0 shadow-md overflow-hidden">
                 <Image
-                  src="/assets/choutuppal-favicon.png"
+                  src="/icon-192.png"
                   alt="Choutuppal App"
                   width={44}
                   height={44}

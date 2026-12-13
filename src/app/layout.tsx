@@ -67,9 +67,9 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
-    title: 'చౌటుప్పల్ యాప్',
+    title: 'Choutuppal App',
   },
-  applicationName: 'చౌటుప్పల్ యాప్',
+  applicationName: 'Choutuppal App',
   formatDetection: {
     telephone: true,
   },

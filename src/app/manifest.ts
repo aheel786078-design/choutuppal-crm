@@ -2,9 +2,9 @@ import { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'చౌటుప్పల్ యాప్ | Choutuppal App',
-    short_name: 'చౌటుప్పల్',
-    description: 'చౌటుప్పల్ అధికారిక లోకల్ యాప్ — వ్యాపారాలు, అత్యవసర సేవలు, రియల్ ఎస్టేట్ & కమ్యూనిటీ.',
+    name: 'Choutuppal App',
+    short_name: 'Choutuppal App',
+    description: 'Choutuppal Official Local App — Businesses, Emergency Services, Real Estate & Community.',
     start_url: '/?source=pwa',
     id: '/?source=pwa',
     scope: '/',
@@ -38,18 +38,6 @@ export default function manifest(): MetadataRoute.Manifest {
         sizes: '512x512',
         type: 'image/png',
         purpose: 'maskable',
-      },
-      {
-        src: '/assets/choutuppal-favicon.png',
-        sizes: '512x512',
-        type: 'image/png',
-        purpose: 'any',
-      },
-      {
-        src: '/assets/choutuppal-app-logo.jpg',
-        sizes: '2000x2000',
-        type: 'image/jpeg',
-        purpose: 'any',
       },
     ],
     shortcuts: [
