@@ -7,12 +7,12 @@ export function CommunityHub() {
   const waNumber = '919494348175'
 
   return (
-    <section className="mx-auto max-w-7xl px-3 sm:px-4 lg:px-6 mt-12">
+    <section className="w-full">
       <SectionHeading
         title="Join Our Network"
       />
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+      <div className="mt-4 grid gap-4 sm:grid-cols-2">
         {/* Franchise Card */}
         <div className="relative flex flex-col overflow-hidden rounded-3xl p-6 glass hover-lift transition-all duration-300">
           <div className="mb-4 grid h-12 w-12 place-items-center rounded-2xl text-white shadow-md bg-gradient-to-br from-blue-600 to-indigo-600">

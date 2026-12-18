@@ -101,12 +101,12 @@ export function PricingPlans() {
   const waNumber = '919494348175'
 
   return (
-    <section className="mx-auto max-w-7xl px-3 sm:px-4 lg:px-6">
+    <section className="w-full">
       <SectionHeading
         title="Promote Your Business Locally"
       />
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="mt-4 flex overflow-x-auto snap-x snap-mandatory gap-3.5 pb-2 -mx-3 px-3 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 sm:gap-4 lg:grid-cols-5 no-scrollbar">
         {REVENUE_PLANS.map((p) => {
           const Icon = p.icon
           const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(p.whatsappText)}`
@@ -114,7 +114,7 @@ export function PricingPlans() {
           return (
             <div
               key={p.name}
-              className="relative flex flex-col overflow-hidden rounded-3xl p-6 glass hover-lift transition-all duration-300"
+              className="relative flex w-[250px] shrink-0 snap-start flex-col overflow-hidden rounded-3xl p-5 sm:p-6 sm:w-auto glass hover-lift transition-all duration-300"
             >
               {p.badge ? (
                 <Badge className={cn('absolute right-4 top-4 border-none text-[10px] font-bold', p.highlight ? 'bg-purple-600 text-white' : 'bg-blue-100 text-blue-800')}>

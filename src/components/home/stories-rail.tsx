@@ -54,6 +54,7 @@ export function StoriesRail({ stories, viewer }: StoriesRailProps) {
   const [viewerIndex, setViewerIndex] = useState<number | null>(null)
   const [mounted, setMounted] = useState(false)
   const [progress, setProgress] = useState(0)
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({})
 
   // Interactive Story Data Map (likes, comments count, share count)
   const [storyDataMap, setStoryDataMap] = useState<
@@ -413,17 +414,26 @@ export function StoriesRail({ stories, viewer }: StoriesRailProps) {
               className="flex shrink-0 flex-col items-center group cursor-pointer"
             >
               <div className="relative p-0.5 rounded-full bg-gradient-to-tr from-amber-400 via-emerald-500 to-teal-500 group-hover:scale-105 transition shadow-xs">
-                <div className="h-16 w-16 rounded-full overflow-hidden border-2 border-white bg-slate-100">
+                <div className="relative h-16 w-16 rounded-full overflow-hidden border-2 border-white bg-slate-100">
                   <Image
-                    src={sanitizeImageUrl(story.mediaUrl)}
+                    src={
+                      failedImages[story.id]
+                        ? 'https://images.unsplash.com/photo-1582650625119-3a31f8fa2699?w=200&auto=format&fit=crop&q=80'
+                        : sanitizeImageUrl(story.mediaUrl)
+                    }
                     alt={story.owner.name || 'Story'}
                     width={64}
                     height={64}
-                    className="h-full w-full object-cover"
+                    loading={index < 6 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    onError={() =>
+                      setFailedImages((prev) => (prev[story.id] ? prev : { ...prev, [story.id]: true }))
+                    }
+                    className="block h-full w-full object-cover"
                   />
                 </div>
               </div>
-              <span className="mt-1 w-18 truncate text-center text-xs font-medium text-slate-800">
+              <span className="mt-1.5 w-[72px] truncate text-center text-xs font-medium text-slate-800">
                 {story.owner.name}
               </span>
             </button>

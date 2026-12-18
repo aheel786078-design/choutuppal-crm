@@ -8,8 +8,8 @@ export function SendNewsCTA() {
   )}`
 
   return (
-    <section className="mx-auto max-w-7xl px-3 sm:px-4 lg:px-6">
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-blue-700 via-blue-600 to-amber-500 p-6 text-white shadow-xl sm:p-8">
+    <section className="w-full">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-blue-700 via-blue-600 to-amber-500 p-5 text-white shadow-xl sm:p-8">
         {/* Background glow effects */}
         <div className="absolute -left-10 -top-10 h-40 w-40 rounded-full bg-white/20 blur-2xl pointer-events-none" />
         <div className="absolute -bottom-10 -right-10 h-48 w-48 rounded-full bg-amber-400/30 blur-3xl pointer-events-none" />

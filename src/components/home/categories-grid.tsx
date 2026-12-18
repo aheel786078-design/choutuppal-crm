@@ -213,9 +213,9 @@ export function CategoriesGrid() {
   }
 
   return (
-    <section className="w-full relative z-10 my-2" aria-label="Browse Categories">
+    <section className="w-full relative z-10" aria-label="Browse Categories">
       {/* Header section with View All link and scroll buttons */}
-      <div className="flex items-center justify-between mb-3 px-1">
+      <div className="flex items-center justify-between mb-3 px-0.5">
         <div className="flex items-center gap-2">
           <div className="h-6 w-1.5 rounded-full bg-gradient-to-b from-blue-600 to-amber-500" />
           <h2 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900">

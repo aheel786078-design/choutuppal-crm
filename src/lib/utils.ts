@@ -29,6 +29,9 @@ export function sanitizeImageUrl(url: string | null | undefined): string {
   if (url.includes('photo-1541888946425-d0fbb186f5f8')) {
     return 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&auto=format&fit=crop&q=80'
   }
+  if (url.includes('photo-1527153857715-3908f2ae5e81')) {
+    return 'https://images.unsplash.com/photo-1550583724-b2692b85b150?w=800&auto=format&fit=crop&q=80'
+  }
   return url
 }
 

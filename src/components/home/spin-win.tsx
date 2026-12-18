@@ -39,7 +39,7 @@ export function SpinWin() {
 
   return (
     <>
-      <section id="spin" className="mx-auto max-w-7xl px-3 sm:px-4 lg:px-6 cursor-pointer" onClick={() => setIsOpen(true)}>
+      <section id="spin" className="w-full cursor-pointer" onClick={() => setIsOpen(true)}>
         <div className="block relative overflow-hidden rounded-[2rem] glass-strong hover:scale-[1.01] transition-all duration-300 shadow-xl group border border-white/50">
           <div className="absolute inset-0 bg-gradient-to-r from-blue-600/10 to-amber-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
           <div className="grid items-center gap-6 p-6 sm:p-8 lg:grid-cols-2 relative z-10">
@@ -61,7 +61,7 @@ export function SpinWin() {
             </div>
 
             {/* Banner Wheel Graphic */}
-            <div className="flex justify-center lg:justify-end pr-4">
+            <div className="flex justify-center lg:justify-end lg:pr-4">
               <div className="relative h-48 w-48 sm:h-56 sm:w-56 pointer-events-none transform group-hover:rotate-12 transition-transform duration-700">
                 <div className="absolute inset-0 rounded-full gradient-ring p-1.5 shadow-2xl">
                   <div className="relative h-full w-full rounded-full overflow-hidden bg-white/20">

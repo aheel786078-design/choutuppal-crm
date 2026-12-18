@@ -1,4 +1,5 @@
 import { getHomePageData } from '@/lib/home-data'
+import { sanitizeImageUrl } from '@/lib/utils'
 import { Ticker } from '@/components/home/ticker'
 import { StickySocials } from '@/components/home/sticky-socials'
 import {
@@ -86,14 +87,17 @@ export default async function Home() {
   }))
 
   // Format news items for NewsGrid
-  const formattedNews = (data.latestNews || []).map((n: any) => ({
-    id: n.id,
-    title: n.title,
-    slug: n.slug || n.id,
-    summary: n.summary || null,
-    image: n.coverImage || n.imageUrl || null,
-    createdAt: n.createdAt || new Date().toISOString(),
-  }))
+  const formattedNews = (data.latestNews || []).map((n: any) => {
+    const rawImg = n.coverImage || n.imageUrl || null
+    return {
+      id: n.id,
+      title: n.title,
+      slug: n.slug || n.id,
+      summary: n.summary || null,
+      image: rawImg ? sanitizeImageUrl(rawImg) : null,
+      createdAt: n.createdAt || new Date().toISOString(),
+    }
+  })
 
   // Format blog items for BlogGrid
   const formattedBlogs = (data.blogs || []).map((b: any) => ({
@@ -101,7 +105,7 @@ export default async function Home() {
     title: b.title,
     slug: b.slug || b.id,
     excerpt: b.excerpt || null,
-    coverImage: b.coverImage || null,
+    coverImage: b.coverImage ? sanitizeImageUrl(b.coverImage) : null,
     createdAt: b.createdAt || new Date().toISOString(),
   }))
 
@@ -118,17 +122,17 @@ export default async function Home() {
   const viewerInfo = { isLoggedIn: false, isPremium: false }
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex flex-col">
       <Ticker initialAnnouncements={tickerAnnouncements} />
       <StickySocials />
 
-      <main className="flex-1">
+      <main className="flex-1 overflow-x-clip">
         {/* Semantic H1 for Lighthouse Accessibility & SEO */}
         <h1 className="sr-only">
           చౌటుప్పల్ లోకల్ బిజినెస్ డైరెక్టరీ, రియల్ ఎస్టేట్ &amp; సర్వీసెస్ — Choutuppal Local Business &amp; Community App
         </h1>
 
-        <div className="mx-auto flex w-full overflow-visible max-w-7xl flex-col gap-6 sm:gap-7 px-3 py-4 sm:px-4 sm:py-6 lg:px-6 relative z-20">
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-7 sm:gap-9 px-3 py-4 sm:px-4 sm:py-6 lg:px-6 relative z-20">
           {/* 1. Stories Rail (Clean, separate section) */}
           <div className="w-full">
             <StoriesRail stories={formattedStories} viewer={viewerInfo} />
@@ -145,43 +149,39 @@ export default async function Home() {
           {/* 4. Top Local Businesses Grid */}
           <FeaturedRail listings={formattedFeatured} />
 
-          {/* 4. Premium Properties Grid */}
+          {/* 5. Premium Properties Grid */}
           <RealEstateRail properties={formattedRealEstate} />
 
-          {/* 5. Latest News Section */}
+          {/* 6. Latest News Section */}
           <NewsGrid articles={formattedNews} />
 
-          {/* 6. Recent Blogs & Guides Section */}
+          {/* 7. Recent Blogs & Guides Section */}
           <BlogGrid blogs={formattedBlogs} />
 
-          {/* 7. Send News CTA */}
+          {/* 8. Send News CTA */}
           <SendNewsCTA />
 
-          {/* 8. Spin & Win */}
-          <div className="mt-2">
-            <SpinWin />
-          </div>
+          {/* 9. Spin & Win */}
+          <SpinWin />
 
-          {/* 9. Advertising & Monetization Section */}
-          <div id="pricing" className="mt-8">
+          {/* 10. Advertising & Monetization Section */}
+          <div id="pricing">
             <PricingPlans />
           </div>
 
-          {/* 10. Opportunities & Community */}
+          {/* 11. Opportunities & Community */}
           <CommunityHub />
 
-          {/* 11. Reviews (Testimonials) */}
-          <div className="mt-12">
-            <Testimonials />
-          </div>
+          {/* 12. Reviews (Testimonials) */}
+          <Testimonials />
 
           {/* Explore anchor target (mobile bottom nav) */}
           <div id="explore" className="scroll-mt-20" />
         </div>
       </main>
 
-      {/* Bottom padding so content isn't hidden behind the mobile bottom nav */}
-      <div className="h-20 md:hidden" aria-hidden />
+      {/* Subtle spacing above mobile bottom nav (RootLayout already applies pb-16 md:pb-0) */}
+      <div className="h-4 md:hidden" aria-hidden />
     </div>
   )
 }
