@@ -85,12 +85,9 @@ const NAV_SECTIONS: NavSection[] = [
   {
     title: 'WhatsApp Automation',
     items: [
-      { href: '/admin/inbox', label: 'WhatsApp Live Inbox (ఇన్‌బాక్స్)', icon: MessageSquare, badge: 'Live' },
-      { href: '/admin/settings', label: 'WhatsApp API & Settings', icon: Settings, badge: 'Meta' },
       { href: '/admin/flows', label: 'Flows Builder (Canvas)', icon: Workflow, badge: '11 Nodes' },
       { href: '/admin/crm-flows', label: 'WhatsApp Bot & Simulator', icon: GitBranch, badge: 'Cards' },
       { href: '/admin/automations', label: 'Automations (Rules)', icon: Zap, badge: 'Rules' },
-      { href: '/crm/flows', label: 'Visual Flow Canvas (CRM)', icon: Sparkles, badge: 'CRM' },
     ],
   },
   {
@@ -101,7 +98,7 @@ const NAV_SECTIONS: NavSection[] = [
       { href: '/admin/news', label: 'News & Updates', icon: Newspaper },
       { href: '/admin/shorts', label: 'Video Shorts (Reels)', icon: Clapperboard },
       { href: '/admin/ticker', label: 'Ticker Bar Notices', icon: Radio },
-      { href: '/admin/settings', label: 'Cloud API & R2 Settings', icon: Settings },
+      { href: '/admin/settings', label: 'Settings & Cloud API', icon: Settings, badge: 'Meta' },
     ],
   },
 ]
@@ -233,7 +230,7 @@ export function AdminSidebar() {
       {/* ------------------------------------------------------------- */}
       {isMobileNavOpen && (
         <div
-          className="fixed inset-0 z-50 bg-black/30 backdrop-blur-xs md:hidden"
+          className="fixed inset-0 z-50 bg-black/30 backdrop-blur-sm md:hidden"
           onClick={closeMobileNav}
           aria-hidden="true"
         />
@@ -248,7 +245,7 @@ export function AdminSidebar() {
         {/* Mobile Header */}
         <div className="p-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
           <div className="flex items-center gap-2.5">
-            <div className="h-9 w-9 rounded-xl bg-white border border-slate-200/80 p-0.5 flex items-center justify-center shadow-xs shrink-0 overflow-hidden">
+            <div className="h-9 w-9 rounded-xl bg-white border border-slate-200/80 p-0.5 flex items-center justify-center shadow-sm shrink-0 overflow-hidden">
               <Image
                 src="/assets/choutuppal-app-logo.png"
                 alt="Choutuppal SuperApp"
@@ -284,7 +281,7 @@ export function AdminSidebar() {
               <Search className="w-3.5 h-3.5 text-slate-400" />
               <span>Search Admin...</span>
             </div>
-            <kbd className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white border border-slate-300 shadow-xs">Ctrl+K</kbd>
+            <kbd className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white border border-slate-300 shadow-sm">Ctrl+K</kbd>
           </button>
         </div>
 
@@ -308,14 +305,14 @@ export function AdminSidebar() {
       {/* ------------------------------------------------------------- */}
       <aside
         className={cn(
-          'hidden md:flex flex-col shrink-0 min-h-screen bg-white text-slate-800 border-r border-slate-200 transition-[width] duration-200 ease-in-out sticky top-0 h-screen select-none shadow-xs',
+          'hidden md:flex flex-col shrink-0 min-h-screen bg-white text-slate-800 border-r border-slate-200 transition-[width] duration-200 ease-in-out sticky top-0 h-screen select-none shadow-sm',
           isSidebarCollapsed ? 'w-[68px]' : 'w-64'
         )}
       >
         {/* Desktop Brand Header */}
         <div className="p-3.5 border-b border-slate-200 bg-slate-50/70 flex items-center justify-between gap-2 h-16">
           <div className="flex items-center gap-2.5 min-w-0 overflow-hidden">
-            <div className="h-9 w-9 rounded-xl bg-white border border-slate-200/80 p-0.5 flex items-center justify-center shadow-xs shrink-0 overflow-hidden">
+            <div className="h-9 w-9 rounded-xl bg-white border border-slate-200/80 p-0.5 flex items-center justify-center shadow-sm shrink-0 overflow-hidden">
               <Image
                 src="/assets/choutuppal-app-logo.png"
                 alt="Choutuppal SuperApp"
@@ -359,14 +356,14 @@ export function AdminSidebar() {
           <div className="px-3 pt-3">
             <button
               onClick={() => setCommandPaletteOpen(true)}
-              className="w-full flex items-center justify-between px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-600 text-xs hover:border-slate-300 hover:text-slate-900 transition-colors shadow-xs cursor-pointer"
+              className="w-full flex items-center justify-between px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-600 text-xs hover:border-slate-300 hover:text-slate-900 transition-colors shadow-sm cursor-pointer"
               title="Search modules (Ctrl+K)"
             >
               <div className="flex items-center gap-2">
                 <Search className="w-3.5 h-3.5 text-slate-400" />
                 <span className="text-[11px] font-medium">Command Palette</span>
               </div>
-              <kbd className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-white text-slate-600 border border-slate-300 shadow-xs">
+              <kbd className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-white text-slate-600 border border-slate-300 shadow-sm">
                 Ctrl+K
               </kbd>
             </button>
@@ -382,7 +379,7 @@ export function AdminSidebar() {
         <div className="p-2.5 border-t border-slate-200 bg-slate-50/80">
           <div
             className={cn(
-              'rounded-xl bg-white p-2 border border-slate-200 flex items-center transition-all shadow-xs',
+              'rounded-xl bg-white p-2 border border-slate-200 flex items-center transition-all shadow-sm',
               isSidebarCollapsed ? 'justify-center' : 'justify-between'
             )}
           >

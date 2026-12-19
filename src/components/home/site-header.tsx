@@ -44,6 +44,7 @@ export function SiteHeader({ tenant = DEFAULT_TENANT }: SiteHeaderProps) {
   const pathname = usePathname()
   const [user, setUser] = useState<any>(null)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [logoError, setLogoError] = useState(false)
   const [pwaEvent, setPwaEvent] = useState<BeforeInstallPromptEvent | null>(null)
 
   useEffect(() => {
@@ -135,17 +136,18 @@ export function SiteHeader({ tenant = DEFAULT_TENANT }: SiteHeaderProps) {
   const isDefault = tenant.id === DEFAULT_TENANT.id
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/70 bg-white/95 backdrop-blur-md shadow-sm">
+    <header className="sticky top-0 z-50 border-b border-slate-200/70 bg-white/95 backdrop-blur-md shadow-sm print:hidden">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-3 sm:px-4 lg:px-6">
         {/* Left: Logo */}
         <Link href="/" className="flex shrink-0 items-center gap-2">
           {tenant.logoUrl ? (
             <Image
-              src={tenant.logoUrl}
+              src={logoError ? '/assets/choutuppal-app-logo.png' : tenant.logoUrl}
               alt={tenant.name}
               width={160}
               height={36}
               priority
+              onError={() => setLogoError(true)}
               className="h-9 w-auto object-contain"
             />
           ) : isDefault ? (
@@ -171,7 +173,7 @@ export function SiteHeader({ tenant = DEFAULT_TENANT }: SiteHeaderProps) {
         </Link>
 
         {/* Center: Desktop nav links */}
-        <nav className="hidden items-center gap-4 lg:gap-5 md:flex">
+        <nav className="hidden items-center gap-4 xl:gap-5 lg:flex">
           <Link href="/" className={cn("text-xs lg:text-sm font-semibold transition hover:text-blue-700", pathname === '/' ? 'text-blue-700 font-bold' : 'text-slate-600')}>
             Home
           </Link>
@@ -209,7 +211,7 @@ export function SiteHeader({ tenant = DEFAULT_TENANT }: SiteHeaderProps) {
               <Button
                 asChild
                 size="sm"
-                className="hidden gap-2 gradient-brand text-white shadow-xs md:inline-flex"
+                className="hidden gap-2 gradient-brand text-white shadow-sm md:inline-flex"
               >
                 <Link href={isAdmin ? '/admin/dashboard' : '/dashboard'}>
                   <LayoutDashboard className="h-3.5 w-3.5" />
@@ -230,7 +232,7 @@ export function SiteHeader({ tenant = DEFAULT_TENANT }: SiteHeaderProps) {
             <Button
               asChild
               size="sm"
-              className="hidden gap-1.5 gradient-brand text-white shadow-xs md:inline-flex"
+              className="hidden gap-1.5 gradient-brand text-white shadow-sm md:inline-flex"
             >
               <Link href="/login">
                 <LogIn className="h-3.5 w-3.5" />
@@ -244,7 +246,7 @@ export function SiteHeader({ tenant = DEFAULT_TENANT }: SiteHeaderProps) {
           {/* Mobile hamburger */}
           <button
             aria-label="Toggle menu"
-            className="grid h-9 w-9 place-items-center rounded-lg border border-slate-200 bg-white/80 md:hidden"
+            className="grid h-9 w-9 place-items-center rounded-lg border border-slate-200 bg-white/80 lg:hidden"
             onClick={() => setMobileOpen((o) => !o)}
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -255,7 +257,7 @@ export function SiteHeader({ tenant = DEFAULT_TENANT }: SiteHeaderProps) {
       {/* Mobile menu drawer */}
       <div
         className={cn(
-          'border-t border-slate-100 bg-white/95 px-4 py-4 backdrop-blur-xl md:hidden',
+          'max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-slate-100 bg-white/95 px-4 py-4 backdrop-blur-xl lg:hidden',
           mobileOpen ? 'block' : 'hidden',
         )}
       >
@@ -265,8 +267,8 @@ export function SiteHeader({ tenant = DEFAULT_TENANT }: SiteHeaderProps) {
           <MobileLink href="/listings" icon={Building2} label="లిస్టింగ్స్" onClick={() => setMobileOpen(false)} />
           <MobileLink href="/services" icon={Wrench} label="సేవలు (Taxi/Auto)" onClick={() => setMobileOpen(false)} />
           <MobileLink href="/real-estate" icon={Home} label="రియల్ ఎస్టేట్" onClick={() => setMobileOpen(false)} />
-          <MobileLink href="/shorts" icon={Video} label="రీల్స్ &amp; షార్ట్స్" onClick={() => setMobileOpen(false)} />
-          <MobileLink href="/news" icon={Newspaper} label="న్యూస్ &amp; అప్‌డేట్స్" onClick={() => setMobileOpen(false)} />
+          <MobileLink href="/shorts" icon={Video} label="రీల్స్ & షార్ట్స్" onClick={() => setMobileOpen(false)} />
+          <MobileLink href="/news" icon={Newspaper} label="న్యూస్ & అప్‌డేట్స్" onClick={() => setMobileOpen(false)} />
           <MobileLink href="/community" icon={Users} label="కమ్యూనిటీ వార్డ్స్" onClick={() => setMobileOpen(false)} />
           <MobileLink href="/government-contacts" icon={AlertTriangle} label="ప్రభుత్వ & అత్యవసర" onClick={() => setMobileOpen(false)} />
           <MobileLink href="/about" icon={Info} label="అబౌట్ అస్" onClick={() => setMobileOpen(false)} />
@@ -283,7 +285,7 @@ export function SiteHeader({ tenant = DEFAULT_TENANT }: SiteHeaderProps) {
         <div className="mt-4 space-y-2 border-t border-slate-100 pt-3">
           <button
             onClick={() => { triggerPwaInstall(); setMobileOpen(false) }}
-            className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-amber-500 to-amber-400 font-bold text-white shadow-xs active:scale-[0.98]"
+            className="flex h-11 w-full items-center justify-center gap-2 rounded-xl gradient-brand font-bold text-white shadow-sm active:scale-[0.98]"
           >
             <Download className="h-4 w-4" />
             <span className="text-sm">Install App (ఇన్‌స్టాల్ చేయండి)</span>
@@ -311,7 +313,7 @@ export function SiteHeader({ tenant = DEFAULT_TENANT }: SiteHeaderProps) {
             <Link
               href="/login"
               onClick={() => setMobileOpen(false)}
-              className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-700 to-blue-500 font-bold text-white shadow-xs active:scale-[0.98]"
+              className="flex h-11 w-full items-center justify-center gap-2 rounded-xl gradient-brand font-bold text-white shadow-sm active:scale-[0.98]"
             >
               <LogIn className="h-4 w-4" />
               <span className="text-sm">Login / Register</span>
@@ -338,7 +340,7 @@ function MobileLink({
     <Link
       href={href}
       onClick={onClick}
-      className="flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white px-3 py-2.5 text-sm font-semibold text-slate-700 shadow-xs transition hover:border-blue-300 hover:text-blue-600 active:bg-slate-50"
+      className="flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white px-3 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-blue-300 hover:text-blue-600 active:bg-slate-50"
     >
       <Icon className="h-4 w-4 text-blue-500 shrink-0" />
       <span className="font-telugu text-xs truncate">{label}</span>

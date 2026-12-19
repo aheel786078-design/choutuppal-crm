@@ -172,7 +172,7 @@ export function FlowCanvas() {
           <DropdownMenuTrigger asChild>
             <Button
               size="sm"
-              className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs h-8 px-3 rounded-lg shadow-xs shadow-emerald-600/30 gap-1.5 cursor-pointer"
+              className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs h-8 px-3 rounded-lg shadow-sm shadow-emerald-600/30 gap-1.5 cursor-pointer"
             >
               <Plus className="h-4 w-4" />
               <span>Add Step</span>
@@ -470,7 +470,7 @@ export function FlowCanvas() {
                 <Button
                   size="sm"
                   onClick={() => setSelectedNodeKey(null)}
-                  className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs cursor-pointer shadow-xs"
+                  className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs cursor-pointer shadow-sm"
                 >
                   Done
                 </Button>

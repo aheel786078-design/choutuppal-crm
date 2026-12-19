@@ -110,7 +110,7 @@ export function WishingStudioBanner() {
         </div>
 
         {/* 30-min delivery guarantee pill */}
-        <div className="inline-flex items-center gap-2 rounded-2xl border border-blue-200 bg-white px-3.5 py-2 shadow-xs shrink-0">
+        <div className="inline-flex items-center gap-2 rounded-2xl border border-blue-200 bg-white px-3.5 py-2 shadow-sm shrink-0">
           <Clock className="h-5 w-5 text-blue-600 shrink-0" />
           <div className="text-left">
             <p className="text-[11px] font-extrabold text-slate-900">30 నిమిషాల్లో లైవ్!</p>
@@ -128,13 +128,13 @@ export function WishingStudioBanner() {
           return (
             <div
               key={card.id}
-              className={`relative flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 ${card.borderGlow}`}
+              className={`relative flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 ${card.borderGlow}`}
             >
               <div>
                 {/* Badge & Icon */}
                 <div className="flex items-center justify-between">
                   <div
-                    className={`grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br ${card.gradient} text-white shadow-xs`}
+                    className={`grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br ${card.gradient} text-white shadow-sm`}
                   >
                     <Icon className="h-5 w-5" />
                   </div>

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import {
   Contact,
   Plus,
@@ -44,6 +45,8 @@ const STAGES = [
 ]
 
 export default function ContactsAdminPage() {
+  const pathname = usePathname()
+  const basePrefix = pathname?.startsWith('/crm') ? '/crm' : '/admin'
   const [contacts, setContacts] = useState<CRMContact[]>([])
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState(() => {
@@ -343,11 +346,11 @@ export default function ContactsAdminPage() {
         }}
       />
 
-      <div className="p-6 space-y-6 max-w-7xl mx-auto w-full">
+      <div className="p-4 sm:p-6 space-y-6 max-w-7xl mx-auto w-full">
         {/* Toast Feedback */}
         {toastMsg && (
           <div
-            className={`p-3.5 rounded-xl border flex items-center justify-between text-xs font-semibold shadow-xs ${
+            className={`p-3.5 rounded-xl border flex items-center justify-between text-xs font-semibold shadow-sm ${
               toastMsg.type === 'success'
                 ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
                 : 'bg-red-50 border-red-200 text-red-800'
@@ -361,7 +364,7 @@ export default function ContactsAdminPage() {
         )}
 
         {/* Search & Filter Toolbar */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shadow-xs">
+        <div className="bg-white border border-slate-200/80 rounded-2xl p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shadow-sm">
           <div className="relative flex-1 max-w-md">
             <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
@@ -395,7 +398,7 @@ export default function ContactsAdminPage() {
               </select>
             </div>
 
-            <span className="text-xs text-slate-400 font-medium whitespace-nowrap">
+            <span className="text-xs text-slate-600 font-medium whitespace-nowrap">
               Showing {filtered.length} of {contacts.length}
             </span>
 
@@ -406,7 +409,7 @@ export default function ContactsAdminPage() {
                 setCsvResult(null)
                 setShowCsvModal(true)
               }}
-              className="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold flex items-center gap-1.5 border border-slate-200 transition-colors shadow-2xs"
+              className="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold flex items-center gap-1.5 border border-slate-200 transition-colors shadow-sm"
             >
               <Upload className="w-3.5 h-3.5 text-emerald-600" />
               <span>Import CSV</span>
@@ -415,10 +418,10 @@ export default function ContactsAdminPage() {
         </div>
 
         {/* Contacts Table / List */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-xs">
+        <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-sm">
           {loading ? (
-            <div className="p-12 text-center text-slate-400 text-xs flex items-center justify-center gap-2">
-              <Loader2 className="w-4 h-4 animate-spin text-blue-400" />
+            <div className="p-12 text-center text-slate-500 text-xs flex items-center justify-center gap-2">
+              <Loader2 className="w-4 h-4 animate-spin text-blue-600" />
               <span>Loading contacts...</span>
             </div>
           ) : paginated.length === 0 ? (
@@ -437,39 +440,39 @@ export default function ContactsAdminPage() {
                     className="flex items-center gap-3.5 min-w-0 cursor-pointer group"
                     title="Click to view & edit contact details"
                   >
-                    <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-emerald-600/20 to-teal-500/20 text-emerald-400 font-bold flex items-center justify-center text-sm shrink-0 border border-emerald-500/30 shadow-inner group-hover:border-emerald-400 transition-colors">
+                    <div className="w-10 h-10 rounded-full bg-emerald-50 text-emerald-700 font-bold flex items-center justify-center text-sm shrink-0 border border-emerald-200 shadow-inner group-hover:border-emerald-400 transition-colors">
                       {c.name ? c.name.charAt(0).toUpperCase() : 'U'}
                     </div>
                     <div className="min-w-0 space-y-0.5">
-                      <div className="flex items-center gap-2">
-                        <h4 className="font-semibold text-xs text-slate-900 truncate group-hover:text-emerald-600 transition-colors">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <h4 className="font-semibold text-xs text-slate-900 truncate group-hover:text-emerald-700 transition-colors">
                           {c.name}
                         </h4>
                         {c.listingTitle && (
-                          <span className="text-[10px] text-blue-400/90 bg-blue-500/10 px-1.5 py-0.2 rounded border border-blue-500/20 truncate max-w-[180px]">
+                          <span className="text-[10px] text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded border border-blue-200 truncate max-w-[180px] font-medium">
                             {c.listingTitle}
                           </span>
                         )}
                       </div>
-                      <div className="flex items-center gap-3 text-[11px] text-slate-400 font-mono">
+                      <div className="flex items-center gap-3 text-[11px] text-slate-600 font-mono flex-wrap">
                         <span className="flex items-center gap-1">
                           <Phone className="w-3 h-3 text-slate-500" />
                           {c.phone}
                         </span>
                         {c.email && (
-                          <span className="flex items-center gap-1 font-sans text-slate-400 truncate">
+                          <span className="flex items-center gap-1 font-sans text-slate-600 truncate">
                             <Mail className="w-3 h-3 text-slate-500" />
                             {c.email}
                           </span>
                         )}
                       </div>
                       {c.notes && (
-                        <p className="text-[10px] text-slate-500 truncate max-w-lg">{c.notes}</p>
+                        <p className="text-[10px] text-slate-600 truncate max-w-lg">{c.notes}</p>
                       )}
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto justify-between sm:justify-end">
+                  <div className="flex flex-wrap items-center gap-2 shrink-0 w-full sm:w-auto justify-between sm:justify-end">
                     {/* Tags */}
                     <div className="hidden md:flex items-center gap-1">
                       {c.tags &&
@@ -489,12 +492,12 @@ export default function ContactsAdminPage() {
                       onChange={(e) => handleUpdateStage(c.id, e.target.value as any)}
                       className={`text-[10px] font-bold px-2 py-1 rounded-lg border focus:outline-none cursor-pointer ${
                         c.stage === 'WON'
-                          ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
+                          ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
                           : c.stage === 'NEW_LEAD'
-                          ? 'bg-blue-500/10 text-blue-400 border-blue-500/30'
+                          ? 'bg-blue-50 text-blue-800 border-blue-200'
                           : c.stage === 'LOST'
-                          ? 'bg-rose-500/10 text-rose-400 border-rose-500/30'
-                          : 'bg-amber-500/10 text-amber-400 border-amber-500/30'
+                          ? 'bg-rose-50 text-rose-800 border-rose-200'
+                          : 'bg-amber-50 text-amber-800 border-amber-200'
                       }`}
                     >
                       <option value="NEW_LEAD" >NEW LEAD</option>
@@ -508,7 +511,7 @@ export default function ContactsAdminPage() {
                     {/* Edit Details */}
                     <button
                       onClick={() => openDetailModal(c)}
-                      className="p-1.5 bg-blue-600/10 hover:bg-blue-600/20 text-blue-400 rounded-lg border border-blue-500/20 transition-colors"
+                      className="p-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg border border-blue-200 transition-colors"
                       title="View & Edit Contact Details"
                     >
                       <Edit2 className="w-3.5 h-3.5" />
@@ -516,8 +519,8 @@ export default function ContactsAdminPage() {
 
                     {/* Open WhatsApp Chat */}
                     <Link
-                      href={`/admin/inbox?phone=${encodeURIComponent(c.phone)}`}
-                      className="p-1.5 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 rounded-lg border border-emerald-500/30 transition-colors"
+                      href={`${basePrefix}/inbox?phone=${encodeURIComponent(c.phone)}`}
+                      className="p-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-lg border border-emerald-200 transition-colors"
                       title="Open WhatsApp Inbox Chat"
                     >
                       <MessageSquare className="w-3.5 h-3.5" />
@@ -525,8 +528,8 @@ export default function ContactsAdminPage() {
 
                     {/* View Deals */}
                     <Link
-                      href={`/admin/pipelines?search=${encodeURIComponent(c.phone)}`}
-                      className="p-1.5 bg-purple-600/10 hover:bg-purple-600/20 text-purple-400 rounded-lg border border-purple-500/20 transition-colors"
+                      href={`${basePrefix}/pipelines?search=${encodeURIComponent(c.phone)}`}
+                      className="p-1.5 bg-purple-50 hover:bg-purple-100 text-purple-700 rounded-lg border border-purple-200 transition-colors"
                       title="View in Pipeline Deals"
                     >
                       <Briefcase className="w-3.5 h-3.5" />
@@ -535,7 +538,7 @@ export default function ContactsAdminPage() {
                     {/* Delete Contact */}
                     <button
                       onClick={() => handleDeleteContact(c.id, c.name)}
-                      className="p-1.5 bg-rose-600/10 hover:bg-rose-600/20 text-rose-400 rounded-lg border border-rose-500/20 transition-colors"
+                      className="p-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-lg border border-rose-200 transition-colors"
                       title="Delete Contact"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -556,7 +559,7 @@ export default function ContactsAdminPage() {
                 <button
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                   disabled={currentPage === 1}
-                  className="px-2.5 py-1 rounded bg-white hover:bg-slate-100 text-slate-700 disabled:opacity-40 flex items-center gap-1 border border-slate-200 shadow-2xs"
+                  className="px-2.5 py-1 rounded bg-white hover:bg-slate-100 text-slate-700 disabled:opacity-40 flex items-center gap-1 border border-slate-200 shadow-sm"
                 >
                   <ChevronLeft className="w-3.5 h-3.5" />
                   <span>Previous</span>
@@ -564,7 +567,7 @@ export default function ContactsAdminPage() {
                 <button
                   onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                   disabled={currentPage === totalPages}
-                  className="px-2.5 py-1 rounded bg-white hover:bg-slate-100 text-slate-700 disabled:opacity-40 flex items-center gap-1 border border-slate-200 shadow-2xs"
+                  className="px-2.5 py-1 rounded bg-white hover:bg-slate-100 text-slate-700 disabled:opacity-40 flex items-center gap-1 border border-slate-200 shadow-sm"
                 >
                   <span>Next</span>
                   <ChevronRight className="w-3.5 h-3.5" />
@@ -637,7 +640,7 @@ export default function ContactsAdminPage() {
                       type="button"
                       disabled={saving}
                       onClick={() => handleCreateContact(undefined, true)}
-                      className="px-3 py-1 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-lg shadow-xs"
+                      className="px-3 py-1 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-lg shadow-sm"
                     >
                       {saving ? 'Creating...' : 'Override & Proceed Anyway'}
                     </button>
@@ -745,7 +748,7 @@ export default function ContactsAdminPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-xs disabled:opacity-50"
+                  className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-sm disabled:opacity-50"
                 >
                   {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Plus className="w-3.5 h-3.5" />}
                   <span>{saving ? 'Creating...' : 'Create Contact'}</span>
@@ -762,17 +765,17 @@ export default function ContactsAdminPage() {
           <div className="bg-white border border-slate-200 rounded-3xl max-w-lg w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto text-slate-900">
             <div className="flex items-center justify-between pb-4 border-b border-slate-200">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-full bg-emerald-600/20 text-emerald-400 font-bold flex items-center justify-center border border-emerald-500/30">
+                <div className="w-9 h-9 rounded-full bg-emerald-50 text-emerald-700 font-bold flex items-center justify-center border border-emerald-200">
                   {selectedContact.name ? selectedContact.name.charAt(0).toUpperCase() : 'U'}
                 </div>
                 <div>
                   <h3 className="font-bold text-sm text-slate-900">Contact Details &amp; Edit</h3>
-                  <p className="text-[11px] text-slate-400 font-mono">ID: {selectedContact.id}</p>
+                  <p className="text-[11px] text-slate-500 font-mono">ID: {selectedContact.id}</p>
                 </div>
               </div>
               <button
                 onClick={() => setSelectedContact(null)}
-                className="text-slate-400 hover:text-slate-900 p-1 rounded-lg hover:bg-slate-100 transition"
+                className="text-slate-500 hover:text-slate-900 p-1 rounded-lg hover:bg-slate-100 transition"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -781,7 +784,7 @@ export default function ContactsAdminPage() {
             {/* Quick Linkage Action Bar */}
             <div className="mt-4 p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between gap-2 flex-wrap">
               <Link
-                href={`/admin/inbox?phone=${encodeURIComponent(selectedContact.phone)}`}
+                href={`${basePrefix}/inbox?phone=${encodeURIComponent(selectedContact.phone)}`}
                 className="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 rounded-lg text-xs font-semibold flex items-center gap-1.5 border border-emerald-200 transition"
               >
                 <MessageSquare className="w-3.5 h-3.5" />
@@ -789,7 +792,7 @@ export default function ContactsAdminPage() {
               </Link>
 
               <Link
-                href={`/admin/pipelines?search=${encodeURIComponent(selectedContact.phone)}`}
+                href={`${basePrefix}/pipelines?search=${encodeURIComponent(selectedContact.phone)}`}
                 className="px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-800 rounded-lg text-xs font-semibold flex items-center gap-1.5 border border-blue-200 transition"
               >
                 <Briefcase className="w-3.5 h-3.5" />
@@ -922,7 +925,7 @@ export default function ContactsAdminPage() {
                   <button
                     type="submit"
                     disabled={saving}
-                    className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-xs disabled:opacity-50"
+                    className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-sm disabled:opacity-50"
                   >
                     {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
                     <span>{saving ? 'Saving...' : 'Save Updates'}</span>
@@ -1072,7 +1075,7 @@ export default function ContactsAdminPage() {
                     type="button"
                     disabled={isCsvImporting || !csvContent.trim()}
                     onClick={() => handleProcessCsvImport(false)}
-                    className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg shadow-xs disabled:opacity-50 flex items-center gap-1.5"
+                    className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg shadow-sm disabled:opacity-50 flex items-center gap-1.5"
                   >
                     {isCsvImporting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <FileText className="w-3.5 h-3.5" />}
                     <span>{isCsvImporting ? 'Processing...' : 'Analyze & Import Unique'}</span>
@@ -1084,7 +1087,7 @@ export default function ContactsAdminPage() {
                         type="button"
                         disabled={isCsvImporting}
                         onClick={() => handleProcessCsvImport(true)}
-                        className="px-3.5 py-1.5 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold rounded-lg shadow-xs disabled:opacity-50"
+                        className="px-3.5 py-1.5 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold rounded-lg shadow-sm disabled:opacity-50"
                       >
                         {isCsvImporting ? 'Importing...' : `Import All (Include Duplicates)`}
                       </button>
@@ -1095,7 +1098,7 @@ export default function ContactsAdminPage() {
                         setShowCsvModal(false)
                         setCsvResult(null)
                       }}
-                      className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg shadow-xs"
+                      className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg shadow-sm"
                     >
                       Done
                     </button>

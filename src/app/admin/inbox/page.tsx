@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import {
   MessageSquare,
   Send,
@@ -25,6 +26,8 @@ import { WhatsAppMessage, ConversationSummary } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
 export default function SharedInboxPage() {
+  const pathname = usePathname()
+  const basePrefix = pathname?.startsWith('/crm') ? '/crm' : '/admin'
   const [conversations, setConversations] = useState<ConversationSummary[]>([])
   const [activePhone, setActivePhone] = useState<string | null>(null)
   const [activeContactName, setActiveContactName] = useState<string>('')
@@ -243,18 +246,18 @@ export default function SharedInboxPage() {
       <div className="p-4 sm:p-6 max-w-7xl mx-auto w-full flex-1 flex flex-col">
         {/* Error Alert */}
         {error && (
-          <div className="mb-4 bg-red-950/80 border border-red-800 text-red-200 text-xs p-3 rounded-xl flex items-center justify-between shadow">
+          <div className="mb-4 bg-red-50 border border-red-200 text-red-800 text-xs p-3 rounded-xl flex items-center justify-between shadow-sm">
             <div className="flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
+              <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
               <span>{error}</span>
             </div>
-            <button onClick={() => setError(null)} className="text-red-400 hover:text-slate-900">
+            <button onClick={() => setError(null)} className="text-red-600 hover:text-red-900">
               <X className="w-3.5 h-3.5" />
             </button>
           </div>
         )}
 
-        <div className="bg-white border border-slate-200/80 rounded-3xl overflow-hidden shadow-xs flex-1 grid grid-cols-1 md:grid-cols-12 min-h-[620px]">
+        <div className="bg-white border border-slate-200/80 rounded-3xl overflow-hidden shadow-sm flex-1 grid grid-cols-1 md:grid-cols-12 min-h-[620px]">
           {/* -------------------------------------------------------------- */}
           {/* LEFT: CONVERSATION LIST (4 COLS on MD+, full-width mobile when no active phone) */}
           {/* -------------------------------------------------------------- */}
@@ -279,7 +282,7 @@ export default function SharedInboxPage() {
               <button
                 onClick={() => fetchConversations(false)}
                 title="Refresh conversations"
-                className="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 rounded-xl transition shadow-2xs"
+                className="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 rounded-xl transition shadow-sm"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${loadingConversations ? 'animate-spin' : ''}`} />
               </button>
@@ -312,7 +315,7 @@ export default function SharedInboxPage() {
                         isSelected ? 'bg-blue-50/90 border-l-3 border-blue-600' : 'hover:bg-slate-100/70'
                       }`}
                     >
-                      <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-700 to-blue-500 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-2xs">
+                      <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-700 to-blue-500 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-sm">
                         {initial}
                       </div>
                       <div className="min-w-0 flex-1">
@@ -363,19 +366,19 @@ export default function SharedInboxPage() {
                     >
                       <ArrowLeft className="w-5 h-5 text-blue-700" />
                     </button>
-                    <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-blue-700 to-blue-500 text-white flex items-center justify-center font-bold text-xs shadow-2xs shrink-0">
+                    <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-blue-700 to-blue-500 text-white flex items-center justify-center font-bold text-xs shadow-sm shrink-0">
                       <User className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
                       <h4 className="font-bold text-xs text-slate-900 leading-tight truncate">{activeContactName}</h4>
-                      <div className="flex items-center gap-2 mt-0.5">
+                      <div className="flex items-center gap-2 mt-0.5 flex-wrap">
                         <span className="text-[10px] text-blue-700 font-mono flex items-center gap-1 font-semibold">
                           <Phone className="w-2.5 h-2.5" />
                           {activePhone}
                         </span>
                         {activeTerritoryId && (
-                          <span className="text-[9px] bg-slate-100 text-slate-700 px-1.5 py-0.2 rounded font-mono border border-slate-200">
-                            {String(activeTerritoryId).replace('territory_', '')}
+                          <span className="text-[9px] bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded font-medium border border-slate-200 capitalize">
+                            {String(activeTerritoryId).replace('territory_', '').replace(/_/g, ' ')}
                           </span>
                         )}
                       </div>
@@ -393,7 +396,7 @@ export default function SharedInboxPage() {
                     <button
                       onClick={handleAssignStaff}
                       disabled={assigning}
-                      className="text-[10px] bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 px-2.5 py-1 rounded-lg flex items-center gap-1 transition shadow-2xs font-medium"
+                      className="text-[10px] bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 px-2.5 py-1 rounded-lg flex items-center gap-1 transition shadow-sm font-medium"
                       title="Assign to Franchise Staff"
                     >
                       <UserPlus className="w-3 h-3 text-indigo-600" />
@@ -401,8 +404,8 @@ export default function SharedInboxPage() {
                     </button>
 
                     <Link
-                      href={`/admin/contacts?search=${encodeURIComponent(activePhone)}`}
-                      className="text-[10px] bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 px-2.5 py-1 rounded-lg flex items-center gap-1 transition shadow-2xs font-medium"
+                      href={`${basePrefix}/contacts?search=${encodeURIComponent(activePhone)}`}
+                      className="text-[10px] bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 px-2.5 py-1 rounded-lg flex items-center gap-1 transition shadow-sm font-medium"
                       title="Open Contact Details"
                     >
                       <User className="w-3 h-3 text-blue-600" />
@@ -410,8 +413,8 @@ export default function SharedInboxPage() {
                     </Link>
 
                     <Link
-                      href={`/admin/pipelines?search=${encodeURIComponent(activePhone)}`}
-                      className="text-[10px] bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 px-2.5 py-1 rounded-lg flex items-center gap-1 transition shadow-2xs font-medium"
+                      href={`${basePrefix}/pipelines?search=${encodeURIComponent(activePhone)}`}
+                      className="text-[10px] bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 px-2.5 py-1 rounded-lg flex items-center gap-1 transition shadow-sm font-medium"
                       title="Open Deals Pipeline"
                     >
                       <Briefcase className="w-3 h-3 text-amber-600" />
@@ -421,7 +424,7 @@ export default function SharedInboxPage() {
                     <button
                       onClick={() => fetchMessagesForPhone(activePhone)}
                       title="Refresh messages"
-                      className="p-1 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 rounded-lg transition shadow-2xs"
+                      className="p-1 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 rounded-lg transition shadow-sm"
                     >
                       <RefreshCw className={`w-3.5 h-3.5 ${loadingMessages ? 'animate-spin' : ''}`} />
                     </button>
@@ -459,7 +462,7 @@ export default function SharedInboxPage() {
                       return (
                         <div key={m.id} className={`flex ${isOut ? 'justify-end' : 'justify-start'}`}>
                           <div
-                            className={`max-w-[78%] rounded-2xl p-3 text-xs shadow-xs ${
+                            className={`max-w-[78%] rounded-2xl p-3 text-xs shadow-sm ${
                               isOut
                                 ? 'bg-[#d9fdd3] text-slate-900 border border-blue-200/60'
                                 : 'bg-white text-slate-900 border border-slate-200/80'
@@ -510,7 +513,7 @@ export default function SharedInboxPage() {
                   <button
                     type="submit"
                     disabled={sending || !inputText.trim()}
-                    className="p-2.5 bg-gradient-to-r from-blue-700 to-blue-600 hover:from-blue-800 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-xl transition-colors shadow-xs flex items-center justify-center shrink-0"
+                    className="p-2.5 bg-gradient-to-r from-blue-700 to-blue-600 hover:from-blue-800 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-xl transition-colors shadow-sm flex items-center justify-center shrink-0"
                   >
                     {sending ? (
                       <Loader2 className="w-4 h-4 animate-spin" />

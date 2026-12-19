@@ -18,7 +18,7 @@ export default function TermsPage() {
       </div>
 
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 mt-8">
-        <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-xs border border-slate-200 space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
           <h2 className="text-base font-black text-slate-900">1. Acceptance of Terms</h2>
           <p>
             By accessing Choutuppal.in, our Admin Panel (/admin), or CRM Automation Engine (/crm), you agree to comply with all applicable local laws and regulations governing business directories and advertising.

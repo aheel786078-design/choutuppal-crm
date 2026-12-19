@@ -54,7 +54,7 @@ export default function GlobalError({
           </button>
           <Link
             href="/"
-            className="flex items-center justify-center gap-2 rounded-2xl bg-slate-100 border border-slate-200 py-3 px-4 text-xs font-bold text-slate-800 hover:bg-slate-200 transition shadow-xs active:scale-95"
+            className="flex items-center justify-center gap-2 rounded-2xl bg-slate-100 border border-slate-200 py-3 px-4 text-xs font-bold text-slate-800 hover:bg-slate-200 transition shadow-sm active:scale-95"
           >
             <Home className="h-4 w-4 text-blue-700" />
             Home (హోమ్)

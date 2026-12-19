@@ -18,7 +18,7 @@ export default function PrivacyPage() {
       </div>
 
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 mt-8">
-        <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-xs border border-slate-200 space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
           <h2 className="text-base font-black text-slate-900">1. Information We Collect</h2>
           <p>
             When you register a business, post real estate properties, or contact merchants via WhatsApp on Choutuppal.in, we collect details such as your phone number, business name, address, and listing media.

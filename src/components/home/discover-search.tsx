@@ -89,7 +89,7 @@ export function DiscoverSearch({ villages, categories }: DiscoverSearchProps) {
         <span className="text-xs font-semibold text-slate-500">Follow us:</span>
         <SocialLinks />
       </div>
-      <div className="mt-3 flex gap-3 overflow-x-auto scrollbar-none md:hidden">
+      <div className="mt-3 flex gap-3 overflow-x-auto no-scrollbar md:hidden">
         <SocialLinks />
       </div>
     </section>

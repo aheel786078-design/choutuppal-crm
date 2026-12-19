@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
+import { useRouter, usePathname } from 'next/navigation'
 import {
   Search,
   ExternalLink,
@@ -15,7 +15,9 @@ import {
   Menu,
   LogOut,
   User,
-  ShieldCheck,
+  MessageSquare,
+  Workflow,
+  Users,
 } from 'lucide-react'
 import { AdminBreadcrumbs, BreadcrumbItem } from '@/components/admin/admin-breadcrumbs'
 import { useAdminUI } from '@/components/admin/admin-ui-context'
@@ -42,6 +44,8 @@ export function AdminHeader({
   customBreadcrumbs,
 }: AdminHeaderProps) {
   const router = useRouter()
+  const pathname = usePathname()
+  const isCrmRoute = pathname?.startsWith('/crm')
   const { openMobileNav, toggleCommandPalette } = useAdminUI()
   const [territories, setTerritories] = useState<any[]>([])
   const [currentUser, setCurrentUser] = useState<any>(null)
@@ -76,7 +80,7 @@ export function AdminHeader({
   }
 
   return (
-    <header className="bg-white/95 backdrop-blur-md border-b border-slate-200/90 px-4 sm:px-6 py-3.5 sticky top-0 z-30 shadow-xs transition-colors">
+    <header className="bg-white/95 backdrop-blur-md border-b border-slate-200/90 px-4 sm:px-6 py-3.5 sticky top-0 z-30 shadow-sm transition-colors">
       {/* Top bar: Breadcrumbs & Quick Search Trigger */}
       <div className="flex items-center justify-between gap-3 mb-2 pb-2 border-b border-slate-100 flex-wrap">
         <div className="flex items-center gap-2.5">
@@ -132,7 +136,7 @@ export function AdminHeader({
           >
             <Search className="w-3.5 h-3.5 text-slate-400" />
             <span className="hidden sm:inline font-medium">Search...</span>
-            <kbd className="inline-flex items-center gap-0.5 text-[10px] font-mono px-1.5 py-0.5 rounded bg-white text-slate-600 border border-slate-300 shadow-xs">
+            <kbd className="inline-flex items-center gap-0.5 text-[10px] font-mono px-1.5 py-0.5 rounded bg-white text-slate-600 border border-slate-300 shadow-sm">
               <span className="text-[9px]">⌘</span>K
             </kbd>
           </button>
@@ -147,7 +151,7 @@ export function AdminHeader({
               {title}
             </h1>
             <span className="text-[10px] bg-blue-50 text-blue-700 font-bold px-2 py-0.5 rounded-full border border-blue-200">
-              Multi-Tenant CRM
+              {isCrmRoute ? 'WhatsApp CRM' : 'Multi-Tenant CRM'}
             </span>
 
             {/* Territory Scope Selector */}
@@ -172,50 +176,84 @@ export function AdminHeader({
               </div>
             )}
           </div>
-          {subtitle && (
+          {subtitle ? (
             <p className="text-xs text-slate-500 mt-1 truncate max-w-2xl">
               {subtitle}
             </p>
-          )}
+          ) : isCrmRoute ? (
+            <p className="text-xs text-slate-500 mt-1 truncate max-w-2xl">
+              WhatsApp Business Cloud API &amp; Automation Workspace
+            </p>
+          ) : null}
         </div>
 
         {/* Action Controls */}
         <div className="flex items-center gap-2 flex-wrap shrink-0">
           {/* Quick Links */}
           <div className="hidden lg:flex items-center gap-1.5 bg-slate-100 p-1 rounded-lg border border-slate-200 text-xs">
-            <a
-              href="https://choutuppal.in"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1 px-2.5 py-1 text-slate-700 hover:text-blue-700 rounded hover:bg-white transition-colors font-medium"
-            >
-              <Globe className="w-3.5 h-3.5 text-blue-600" />
-              <span>Live Flagship</span>
-              <ExternalLink className="w-2.5 h-2.5 text-slate-400" />
-            </a>
-            <div className="w-px h-3 bg-slate-200" />
-            <Link
-              href="/admin/franchise"
-              className="flex items-center gap-1 px-2.5 py-1 text-slate-700 hover:text-amber-700 rounded hover:bg-white transition-colors font-medium"
-            >
-              <Building2 className="w-3.5 h-3.5 text-amber-600" />
-              <span>Franchises</span>
-            </Link>
-            <div className="w-px h-3 bg-slate-200" />
-            <Link
-              href="/admin/crm-flows"
-              className="flex items-center gap-1 px-2.5 py-1 text-slate-700 hover:text-blue-700 rounded hover:bg-white transition-colors font-medium"
-            >
-              <Smartphone className="w-3.5 h-3.5 text-blue-600" />
-              <span>WA Flow</span>
-            </Link>
+            {isCrmRoute ? (
+              <>
+                <Link
+                  href="/crm/inbox"
+                  className="flex items-center gap-1 px-2.5 py-1 text-slate-700 hover:text-emerald-700 rounded hover:bg-white transition-colors font-medium"
+                >
+                  <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
+                  <span>Inbox</span>
+                </Link>
+                <div className="w-px h-3 bg-slate-200" />
+                <Link
+                  href="/crm/flows"
+                  className="flex items-center gap-1 px-2.5 py-1 text-slate-700 hover:text-blue-700 rounded hover:bg-white transition-colors font-medium"
+                >
+                  <Workflow className="w-3.5 h-3.5 text-blue-600" />
+                  <span>Flows</span>
+                </Link>
+                <div className="w-px h-3 bg-slate-200" />
+                <Link
+                  href="/crm/contacts"
+                  className="flex items-center gap-1 px-2.5 py-1 text-slate-700 hover:text-amber-700 rounded hover:bg-white transition-colors font-medium"
+                >
+                  <Users className="w-3.5 h-3.5 text-amber-600" />
+                  <span>Contacts</span>
+                </Link>
+              </>
+            ) : (
+              <>
+                <a
+                  href="https://choutuppal.in"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1 px-2.5 py-1 text-slate-700 hover:text-blue-700 rounded hover:bg-white transition-colors font-medium"
+                >
+                  <Globe className="w-3.5 h-3.5 text-blue-600" />
+                  <span>Live Flagship</span>
+                  <ExternalLink className="w-2.5 h-2.5 text-slate-400" />
+                </a>
+                <div className="w-px h-3 bg-slate-200" />
+                <Link
+                  href="/admin/franchise"
+                  className="flex items-center gap-1 px-2.5 py-1 text-slate-700 hover:text-amber-700 rounded hover:bg-white transition-colors font-medium"
+                >
+                  <Building2 className="w-3.5 h-3.5 text-amber-600" />
+                  <span>Franchises</span>
+                </Link>
+                <div className="w-px h-3 bg-slate-200" />
+                <Link
+                  href="/admin/crm-flows"
+                  className="flex items-center gap-1 px-2.5 py-1 text-slate-700 hover:text-blue-700 rounded hover:bg-white transition-colors font-medium"
+                >
+                  <Smartphone className="w-3.5 h-3.5 text-blue-600" />
+                  <span>WA Flow</span>
+                </Link>
+              </>
+            )}
           </div>
 
           {/* Refresh Action */}
           {onRefresh && (
             <button
               onClick={onRefresh}
-              className="p-2 text-slate-600 hover:text-slate-900 bg-white hover:bg-slate-100 rounded-lg border border-slate-200 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer shadow-xs"
+              className="p-2 text-slate-600 hover:text-slate-900 bg-white hover:bg-slate-100 rounded-lg border border-slate-200 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer shadow-sm"
               title="Refresh Data"
               aria-label="Refresh Data"
             >

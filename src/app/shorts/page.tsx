@@ -19,6 +19,10 @@ import {
 } from 'lucide-react'
 import { toast } from 'sonner'
 import { WHATSAPP_BOT_NUMBER } from '@/lib/constants'
+import { sanitizeImageUrl } from '@/lib/utils'
+
+const FALLBACK_SHORT_THUMBNAIL =
+  'https://images.unsplash.com/photo-1582650625119-3a31f8fa2699?w=800&auto=format&fit=crop&q=80'
 
 interface ShortVideo {
   id: string
@@ -101,6 +105,7 @@ export default function ShortsPage() {
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
   const [submitSuccess, setSubmitSuccess] = useState<string | null>(null)
+  const [failedThumbnails, setFailedThumbnails] = useState<Record<string, boolean>>({})
 
   // Load from persistent content API on mount
   useEffect(() => {
@@ -182,12 +187,12 @@ export default function ShortsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 pb-20">
+    <div className="min-h-screen bg-slate-50 text-slate-900 pb-6 sm:pb-10">
       <Script src="https://www.instagram.com/embed.js" strategy="lazyOnload" />
 
       {/* TOP BAR */}
-      <div className="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30 px-4 py-3 shadow-2xs">
-        <div className="mx-auto max-w-7xl flex items-center justify-between">
+      <div className="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-16 z-30 px-4 py-3 shadow-sm">
+        <div className="mx-auto max-w-7xl flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-3">
             <Link href="/" className="text-slate-500 hover:text-slate-900 transition">
               <ArrowLeft className="h-5 w-5" />
@@ -203,8 +208,9 @@ export default function ShortsPage() {
           </div>
 
           <button
+            type="button"
             onClick={() => setIsSubmitOpen(true)}
-            className="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3.5 py-2 rounded-xl shadow-xs transition"
+            className="flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-3.5 py-2 rounded-xl shadow-sm transition cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             <span>Submit Reel (లింక్ ఇవ్వండి)</span>
@@ -214,21 +220,41 @@ export default function ShortsPage() {
 
       {/* FEED GRID */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-6">
+        {shorts.length === 0 ? (
+          <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center shadow-sm">
+            <Play className="h-10 w-10 text-blue-600 mx-auto mb-2" />
+            <h2 className="text-base font-bold text-slate-800">No Reels or Shorts available yet</h2>
+            <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
+              Be the first to share a Choutuppal Instagram Reel or YouTube Short with the community.
+            </p>
+            <button
+              type="button"
+              onClick={() => setIsSubmitOpen(true)}
+              className="mt-4 inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer"
+            >
+              <Plus className="h-4 w-4" />
+              <span>Submit Reel</span>
+            </button>
+          </div>
+        ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
           {shorts.map((item) => (
             <div
               key={item.id}
-              className="bg-white rounded-2xl overflow-hidden border border-slate-200/90 hover:border-slate-300 transition shadow-xs hover:shadow-md flex flex-col justify-between group"
+              className="bg-white rounded-2xl overflow-hidden border border-slate-200/90 hover:border-blue-300 transition shadow-sm hover:shadow-md flex flex-col justify-between group"
             >
               <div
                 onClick={() => setActiveShort(item)}
                 className="relative h-72 sm:h-80 w-full cursor-pointer bg-slate-100 overflow-hidden"
               >
                 <Image
-                  src={item.thumbnailUrl}
+                  src={failedThumbnails[item.id] ? FALLBACK_SHORT_THUMBNAIL : sanitizeImageUrl(item.thumbnailUrl)}
                   alt={item.title}
                   fill
                   className="object-cover group-hover:scale-105 transition duration-500"
+                  onError={() =>
+                    setFailedThumbnails((prev) => (prev[item.id] ? prev : { ...prev, [item.id]: true }))
+                  }
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-slate-950/40" />
                 
@@ -266,8 +292,9 @@ export default function ShortsPage() {
               {/* ACTION BAR */}
               <div className="p-3 bg-white border-t border-slate-100 flex items-center justify-between text-xs">
                 <button
+                  type="button"
                   onClick={() => setActiveShort(item)}
-                  className="text-emerald-600 hover:text-emerald-700 font-bold"
+                  className="text-blue-600 hover:text-blue-700 font-bold cursor-pointer"
                 >
                   Watch Now
                 </button>
@@ -284,12 +311,13 @@ export default function ShortsPage() {
             </div>
           ))}
         </div>
+        )}
       </div>
 
       {/* VIDEO PLAYER MODAL */}
       {activeShort ? (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="relative w-full max-w-md bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-2xl">
+          <div className="relative w-full max-w-md max-h-[90dvh] overflow-y-auto bg-white rounded-3xl border border-slate-200 shadow-2xl">
             {/* CLOSE BUTTON */}
             <button
               onClick={() => setActiveShort(null)}
@@ -333,7 +361,7 @@ export default function ShortsPage() {
                   href={`https://wa.me/?text=${encodeURIComponent(`Check out this Choutuppal Reel: "${activeShort.title}" on https://choutuppal.in/shorts`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-xl transition shadow-xs"
+                  className="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-xl transition shadow-sm"
                 >
                   <MessageCircle className="h-4 w-4" />
                   Share on WhatsApp
@@ -356,7 +384,7 @@ export default function ShortsPage() {
       {/* SUBMIT REEL MODAL */}
       {isSubmitOpen ? (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="relative w-full max-w-md bg-white rounded-3xl p-6 border border-slate-200 shadow-2xl">
+          <div className="relative w-full max-w-md max-h-[90dvh] overflow-y-auto bg-white rounded-3xl p-6 border border-slate-200 shadow-2xl">
             <button
               onClick={() => {
                 setIsSubmitOpen(false)
@@ -401,7 +429,7 @@ export default function ShortsPage() {
                   placeholder="https://www.instagram.com/reel/... or https://youtube.com/shorts/..."
                   value={submitUrl}
                   onChange={(e) => setSubmitUrl(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-hidden focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 disabled:opacity-50"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 disabled:opacity-50"
                 />
               </div>
 
@@ -416,7 +444,7 @@ export default function ShortsPage() {
                   placeholder="e.g. New Supermarket Opening at Choutuppal Bypass"
                   value={submitTitle}
                   onChange={(e) => setSubmitTitle(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-hidden focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 disabled:opacity-50"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 disabled:opacity-50"
                 />
               </div>
 
@@ -431,7 +459,7 @@ export default function ShortsPage() {
                     placeholder="e.g. Choutuppal, Food"
                     value={submitTag}
                     onChange={(e) => setSubmitTag(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-hidden focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 disabled:opacity-50"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 disabled:opacity-50"
                   />
                 </div>
                 <div>
@@ -444,7 +472,7 @@ export default function ShortsPage() {
                     placeholder="e.g. 9876543210"
                     value={submitPhone}
                     onChange={(e) => setSubmitPhone(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-hidden focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 disabled:opacity-50"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 disabled:opacity-50"
                   />
                 </div>
               </div>
@@ -453,7 +481,7 @@ export default function ShortsPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-black py-3 rounded-xl text-xs transition shadow-xs flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-black py-3 rounded-xl text-xs transition shadow-sm flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {submitting ? (
                     <>

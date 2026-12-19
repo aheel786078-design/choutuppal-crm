@@ -416,28 +416,28 @@ export default function ListingsPage() {
         addLabel="Add Listing with Photos"
       />
 
-      <div className="p-6 space-y-6 max-w-7xl mx-auto w-full">
+      <div className="p-4 sm:p-6 space-y-6 max-w-7xl mx-auto w-full">
         {/* Notification Toast */}
         {feedbackMsg && (
           <div
-            className={`p-3.5 rounded-xl border flex items-center justify-between text-xs font-semibold shadow-md ${
+            className={`p-3.5 rounded-xl border flex items-center justify-between text-xs font-semibold shadow-sm ${
               feedbackMsg.type === 'success'
-                ? 'bg-emerald-950/80 border-emerald-800 text-emerald-300'
-                : 'bg-red-950/80 border-red-800 text-red-300'
+                ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                : 'bg-red-50 border-red-200 text-red-800'
             }`}
           >
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+              <CheckCircle2 className={`w-4 h-4 ${feedbackMsg.type === 'success' ? 'text-emerald-600' : 'text-red-600'}`} />
               <span>{feedbackMsg.text}</span>
             </div>
-            <button onClick={() => setFeedbackMsg(null)}>
+            <button onClick={() => setFeedbackMsg(null)} className="p-1 hover:opacity-75">
               <X className="w-4 h-4" />
             </button>
           </div>
         )}
 
         {/* Filters, Search & View Toggle Toolbar */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 shadow-xs">
+        <div className="bg-white border border-slate-200/80 rounded-2xl p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 shadow-sm">
           {/* Search Box */}
           <div className="relative flex-1">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -491,7 +491,7 @@ export default function ListingsPage() {
                 type="button"
                 onClick={() => setViewMode('table')}
                 className={`p-1.5 rounded transition-colors ${
-                  viewMode === 'table' ? 'bg-emerald-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                  viewMode === 'table' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'
                 }`}
                 title="Table View (Dedicated Photo Row)"
               >
@@ -501,7 +501,7 @@ export default function ListingsPage() {
                 type="button"
                 onClick={() => setViewMode('grid')}
                 className={`p-1.5 rounded transition-colors ${
-                  viewMode === 'grid' ? 'bg-emerald-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                  viewMode === 'grid' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'
                 }`}
                 title="Card Grid View"
               >
@@ -512,29 +512,29 @@ export default function ListingsPage() {
         </div>
 
         {/* Directory Summary Banner */}
-        <div className="bg-white border border-slate-200/80 rounded-xl px-4 py-3 flex items-center justify-between text-xs text-slate-700 shadow-xs">
-          <div className="flex items-center gap-3">
-            <span className="flex items-center gap-1.5 text-emerald-400 font-semibold">
+        <div className="bg-white border border-slate-200/80 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-700 shadow-sm">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="flex items-center gap-1.5 text-emerald-700 font-semibold">
               <ImageIcon className="w-4 h-4" />
               <span>{filteredListings.length} Listings Loaded with Photo Cards</span>
             </span>
-            <span className="text-slate-600">&bull;</span>
-            <span className="text-slate-400">Showing page {currentPage} of {totalPages || 1}</span>
+            <span className="text-slate-400">&bull;</span>
+            <span className="text-slate-600">Showing page {currentPage} of {totalPages || 1}</span>
           </div>
 
           <div className="flex items-center gap-2">
             <button
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
               disabled={currentPage === 1}
-              className="px-2.5 py-1 bg-slate-800 disabled:opacity-40 text-white rounded text-xs"
+              className="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-700 border border-slate-200 rounded text-xs font-medium"
             >
               &larr; Prev
             </button>
-            <span className="font-mono text-[11px] text-slate-400">{currentPage}/{totalPages || 1}</span>
+            <span className="font-mono text-[11px] text-slate-600">{currentPage}/{totalPages || 1}</span>
             <button
               onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
               disabled={currentPage >= totalPages}
-              className="px-2.5 py-1 bg-slate-800 disabled:opacity-40 text-white rounded text-xs"
+              className="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-700 border border-slate-200 rounded text-xs font-medium"
             >
               Next &rarr;
             </button>
@@ -603,19 +603,19 @@ export default function ListingsPage() {
 
         {/* LISTINGS CONTAINER */}
         {loading ? (
-          <div className="p-16 text-center text-slate-500 text-xs bg-white border border-slate-200/80 rounded-2xl shadow-xs">
+          <div className="p-16 text-center text-slate-500 text-xs bg-white border border-slate-200/80 rounded-2xl shadow-sm">
             <RefreshCw className="w-6 h-6 animate-spin mx-auto mb-2 text-blue-500" />
             Loading listings database...
           </div>
         ) : paginatedListings.length === 0 ? (
-          <div className="p-16 text-center text-slate-500 text-xs bg-white border border-slate-200/80 rounded-2xl shadow-xs">
+          <div className="p-16 text-center text-slate-500 text-xs bg-white border border-slate-200/80 rounded-2xl shadow-sm">
             No listings found matching your search.
           </div>
         ) : viewMode === 'table' ? (
           /* ============================================================ */
           /* TABLE VIEW WITH DEDICATED PHOTO ROW / COLUMN                 */
           /* ============================================================ */
-          <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-xs">
+          <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-sm">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs text-slate-700">
                 <thead className="bg-slate-50 text-slate-700 uppercase text-[10px] font-bold tracking-wider border-b border-slate-200">
@@ -629,7 +629,7 @@ export default function ListingsPage() {
                         className="rounded border-slate-300 bg-white text-emerald-600 focus:ring-0 cursor-pointer"
                       />
                     </th>
-                    <th scope="col" className="py-3 px-4 w-32 font-bold text-emerald-400">
+                    <th scope="col" className="py-3 px-4 w-32 font-bold text-emerald-700">
                       📸 Photo &amp; Media
                     </th>
                     <th scope="col" className="py-3 px-4 font-bold">
@@ -689,7 +689,7 @@ export default function ListingsPage() {
                           <button
                             type="button"
                             onClick={() => handleOpenEdit(item)}
-                            className="text-[10px] text-blue-400 hover:text-blue-300 font-medium"
+                            className="text-[10px] text-blue-700 hover:text-blue-900 font-semibold"
                           >
                             Change Photo
                           </button>
@@ -698,22 +698,22 @@ export default function ListingsPage() {
 
                       {/* Business Details */}
                       <td className="py-3 px-4 align-top space-y-1">
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2 flex-wrap">
                           <h4 className="font-bold text-slate-900 text-xs leading-snug">{item.title}</h4>
                           <span className="text-[10px] bg-blue-50 text-blue-700 font-bold px-1.5 py-0.5 rounded border border-blue-200" title={`Display Order: #${item.displayOrder !== undefined ? item.displayOrder : 100}`}>
                             #{item.displayOrder !== undefined ? item.displayOrder : 100}
                           </span>
                           {item.isFeatured && (
-                            <span className="text-[9px] bg-amber-500/10 text-amber-500 font-bold px-1.5 py-0.2 rounded border border-amber-500/20">
+                            <span className="text-[9px] bg-amber-50 text-amber-800 font-bold px-1.5 py-0.5 rounded border border-amber-200">
                               Featured
                             </span>
                           )}
                         </div>
                         <p className="text-[11px] text-slate-600 line-clamp-2">{item.description}</p>
-                        <div className="flex items-center gap-3 text-[10px] text-slate-500 pt-0.5">
+                        <div className="flex items-center gap-3 text-[10px] text-slate-600 pt-0.5">
                           <span>👁️ {item.views} Views</span>
                           <span>💬 {item.whatsappClicks} WA Clicks</span>
-                          {item.price && <span className="text-emerald-400 font-semibold">{item.price}</span>}
+                          {item.price && <span className="text-emerald-700 font-semibold">{item.price}</span>}
                         </div>
                       </td>
 
@@ -722,7 +722,7 @@ export default function ListingsPage() {
                         <span className="inline-block text-[10px] font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
                           {item.categoryName}
                         </span>
-                        <p className="text-[11px] text-slate-400 flex items-start gap-1">
+                        <p className="text-[11px] text-slate-600 flex items-start gap-1">
                           <MapPin className="w-3.5 h-3.5 text-slate-500 shrink-0 mt-0.5" />
                           <span>{item.address}</span>
                         </p>
@@ -730,11 +730,11 @@ export default function ListingsPage() {
 
                       {/* Contact Numbers */}
                       <td className="py-3 px-4 align-top space-y-1 font-mono">
-                        <div className="flex items-center gap-1.5 text-slate-300">
+                        <div className="flex items-center gap-1.5 text-slate-700">
                           <Phone className="w-3.5 h-3.5 text-slate-500" />
                           <span>{item.phone}</span>
                         </div>
-                        <div className="flex items-center gap-1.5 text-emerald-400">
+                        <div className="flex items-center gap-1.5 text-emerald-700 font-semibold">
                           <MessageCircle className="w-3.5 h-3.5" />
                           <span>{item.whatsapp}</span>
                         </div>
@@ -742,11 +742,11 @@ export default function ListingsPage() {
 
                       {/* CRM Flow Status */}
                       <td className="py-3 px-4 align-top space-y-1.5">
-                        <span className="inline-flex items-center gap-1 text-[10px] bg-emerald-500/10 text-emerald-400 font-semibold px-2 py-0.5 rounded-full border border-emerald-500/20">
+                        <span className="inline-flex items-center gap-1 text-[10px] bg-emerald-50 text-emerald-800 font-semibold px-2 py-0.5 rounded-full border border-emerald-200">
                           <CheckCircle2 className="w-3 h-3" />
                           Photo Card Bound
                         </span>
-                        <div className="text-[10px] text-slate-500">
+                        <div className="text-[10px] text-slate-600">
                           Ready for WhatsApp Auto-Dispatch
                         </div>
                       </td>
@@ -757,7 +757,7 @@ export default function ListingsPage() {
                           <button
                             type="button"
                             onClick={() => handleTriggerTestWhatsApp(item)}
-                            className="px-2.5 py-1.5 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 rounded-lg text-xs font-semibold flex items-center gap-1 border border-emerald-600/30 transition-colors"
+                            className="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-lg text-xs font-semibold flex items-center gap-1 border border-emerald-200 transition-colors"
                             title="Send Photo Card to WhatsApp"
                           >
                             <Send className="w-3 h-3" />
@@ -766,7 +766,7 @@ export default function ListingsPage() {
                           <button
                             type="button"
                             onClick={() => handleOpenEdit(item)}
-                            className="p-1.5 text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-lg border border-slate-700"
+                            className="p-1.5 text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-lg border border-slate-200 transition-colors"
                             title="Edit Listing"
                           >
                             <Edit className="w-3.5 h-3.5" />
@@ -774,7 +774,7 @@ export default function ListingsPage() {
                           <button
                             type="button"
                             onClick={() => handleDeleteListing(item.id)}
-                            className="p-1.5 text-red-400 hover:text-red-300 bg-red-950/30 hover:bg-red-900/50 rounded-lg border border-red-900/30"
+                            className="p-1.5 text-rose-700 hover:text-rose-900 bg-rose-50 hover:bg-rose-100 rounded-lg border border-rose-200 transition-colors"
                             title="Delete Listing"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -795,7 +795,7 @@ export default function ListingsPage() {
             {paginatedListings.map((item) => (
               <div
                 key={item.id}
-                className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-xs hover:border-slate-300 hover:shadow-sm transition-all flex flex-col"
+                className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-sm hover:border-slate-300 hover:shadow-sm transition-all flex flex-col"
               >
                 {/* Photo Header */}
                 <div className="relative h-44 w-full bg-slate-800">
@@ -806,10 +806,10 @@ export default function ListingsPage() {
                     className="w-full h-full object-cover cursor-pointer"
                     onClick={() => setZoomedPhoto({ url: item.coverImage, title: item.title })}
                   />
-                  <div className="absolute top-2 left-2 bg-white/95 backdrop-blur-sm text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-lg border border-emerald-200/60 shadow-xs">
+                  <div className="absolute top-2 left-2 bg-white/95 backdrop-blur-sm text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-lg border border-emerald-200/60 shadow-sm">
                     {item.categoryName}
                   </div>
-                  <div className="absolute top-2 right-2 z-10 bg-white/95 backdrop-blur-sm p-1 rounded-lg border border-slate-200 shadow-xs">
+                  <div className="absolute top-2 right-2 z-10 bg-white/95 backdrop-blur-sm p-1 rounded-lg border border-slate-200 shadow-sm">
                     <input
                       type="checkbox"
                       aria-label={`Select ${item.title}`}
@@ -818,8 +818,8 @@ export default function ListingsPage() {
                       className="rounded border-slate-300 bg-white text-emerald-600 focus:ring-0 cursor-pointer w-3.5 h-3.5 block"
                     />
                   </div>
-                  <div className="absolute bottom-2 right-2 bg-white/95 backdrop-blur-sm text-emerald-800 border border-emerald-200/60 text-[10px] font-bold px-1.5 py-0.5 rounded-md flex items-center gap-1 shadow-xs">
-                    <ImageIcon className="w-3 h-3 text-emerald-400" />
+                  <div className="absolute bottom-2 right-2 bg-white/95 backdrop-blur-sm text-emerald-800 border border-emerald-200/60 text-[10px] font-bold px-1.5 py-0.5 rounded-md flex items-center gap-1 shadow-sm">
+                    <ImageIcon className="w-3 h-3 text-emerald-600" />
                     <span>Photo Attached</span>
                   </div>
                 </div>
@@ -828,9 +828,9 @@ export default function ListingsPage() {
                 <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
                   <div>
                     <h4 className="font-bold text-xs text-slate-900 line-clamp-1">{item.title}</h4>
-                    <p className="text-[11px] text-slate-400 line-clamp-2 mt-1">{item.description}</p>
-                    <div className="flex items-center gap-1 text-[11px] text-slate-400 mt-2">
-                      <MapPin className="w-3 h-3 text-emerald-400 shrink-0" />
+                    <p className="text-[11px] text-slate-600 line-clamp-2 mt-1">{item.description}</p>
+                    <div className="flex items-center gap-1 text-[11px] text-slate-600 mt-2">
+                      <MapPin className="w-3 h-3 text-emerald-600 shrink-0" />
                       <span className="truncate">{item.address}</span>
                     </div>
                   </div>
@@ -840,7 +840,7 @@ export default function ListingsPage() {
                     <div className="flex items-center gap-1.5">
                       <button
                         onClick={() => handleTriggerTestWhatsApp(item)}
-                        className="px-2 py-1 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 rounded text-[11px] font-bold border border-emerald-600/30 flex items-center gap-1"
+                        className="px-2 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded text-[11px] font-bold border border-emerald-200 flex items-center gap-1"
                       >
                         <Send className="w-3 h-3" />
                         <span>Send</span>
@@ -853,7 +853,7 @@ export default function ListingsPage() {
                       </button>
                       <button
                         onClick={() => handleDeleteListing(item.id)}
-                        className="p-1 text-red-400 hover:text-red-300 bg-red-950/30 rounded"
+                        className="p-1 text-rose-700 hover:text-rose-900 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -866,13 +866,13 @@ export default function ListingsPage() {
         )}
 
         {/* Bottom Pagination Bar */}
-        <div className="flex items-center justify-between text-xs text-slate-400 pt-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 pt-2">
           <span>Total {filteredListings.length} listings in database</span>
           <div className="flex items-center gap-2">
             <button
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
               disabled={currentPage === 1}
-              className="px-3 py-1 bg-white border border-slate-200 disabled:opacity-40 text-slate-700 hover:bg-slate-50 rounded-lg shadow-xs"
+              className="px-3 py-1 bg-white border border-slate-200 disabled:opacity-40 text-slate-700 hover:bg-slate-50 rounded-lg shadow-sm"
             >
               Previous Page
             </button>
@@ -880,7 +880,7 @@ export default function ListingsPage() {
             <button
               onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
               disabled={currentPage >= totalPages}
-              className="px-3 py-1 bg-white border border-slate-200 disabled:opacity-40 text-slate-700 hover:bg-slate-50 rounded-lg shadow-xs"
+              className="px-3 py-1 bg-white border border-slate-200 disabled:opacity-40 text-slate-700 hover:bg-slate-50 rounded-lg shadow-sm"
             >
               Next Page
             </button>
@@ -900,7 +900,7 @@ export default function ListingsPage() {
               <button
                 type="button"
                 onClick={() => setZoomedPhoto(null)}
-                className="p-1 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800"
+                className="p-1 text-slate-500 hover:text-slate-900 rounded-lg hover:bg-slate-100"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -913,13 +913,13 @@ export default function ListingsPage() {
                 className="w-full h-full object-contain"
               />
             </div>
-            <div className="flex items-center justify-between text-xs text-slate-400">
+            <div className="flex items-center justify-between text-xs text-slate-600">
               <span>Dispatched in WhatsApp Bot Flow and Live on choutuppal.in</span>
               <a
                 href={zoomedPhoto.url}
                 target="_blank"
                 rel="noreferrer"
-                className="text-blue-400 hover:underline flex items-center gap-1"
+                className="text-blue-700 hover:underline flex items-center gap-1 font-medium"
               >
                 <span>View Full Quality</span>
                 <ExternalLink className="w-3 h-3" />
@@ -938,13 +938,13 @@ export default function ListingsPage() {
                 <h3 className="text-base font-bold text-slate-900">
                   {editingId ? 'Edit Listing & Photo' : 'Create New Listing with Photos'}
                 </h3>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <p className="text-xs text-slate-600 mt-0.5">
                   Saved data will reflect immediately on choutuppal.in and WhatsApp Bot Flows
                 </p>
               </div>
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800"
+                className="p-1.5 text-slate-500 hover:text-slate-900 rounded-lg hover:bg-slate-100"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1015,7 +1015,7 @@ export default function ListingsPage() {
                     <button
                       type="button"
                       onClick={() => setIsMediaPickerOpen(true)}
-                      className="px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs self-start sm:self-auto"
+                      className="px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-sm self-start sm:self-auto"
                     >
                       <Upload className="w-3.5 h-3.5" />
                       <span>ఫోటో ఎంచుకోండి లేదా అప్‌లోడ్ చేయండి (Choose / Upload)</span>
@@ -1044,7 +1044,7 @@ export default function ListingsPage() {
                   )}
                   {/* Preset Photo Row */}
                   <div className="pt-1">
-                    <span className="text-[10px] text-slate-400 block mb-1">Quick Select High-Res Cover:</span>
+                    <span className="text-[10px] text-slate-600 block mb-1">Quick Select High-Res Cover:</span>
                     <div className="grid grid-cols-4 gap-1.5">
                       {PRESET_PHOTO_COVERS.slice(0, 4).map((preset) => (
                         <button
@@ -1054,7 +1054,7 @@ export default function ListingsPage() {
                           className={`h-10 rounded border overflow-hidden relative text-left transition-all ${
                             formData.coverImage === preset.url
                               ? 'border-emerald-500 ring-2 ring-emerald-500/30'
-                              : 'border-slate-800 hover:border-slate-700'
+                              : 'border-slate-300 hover:border-slate-500'
                           }`}
                         >
                           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -1140,7 +1140,7 @@ export default function ListingsPage() {
                 </div>
 
                 {/* Toggles */}
-                <div className="flex items-center gap-6 pt-1 text-xs text-slate-300">
+                <div className="flex flex-wrap items-center gap-6 pt-1 text-xs text-slate-700">
                   <label className="flex items-center gap-2 cursor-pointer">
                     <input
                       type="checkbox"
@@ -1151,9 +1151,9 @@ export default function ListingsPage() {
                           status: e.target.checked ? 'APPROVED' : 'PENDING',
                         })
                       }
-                      className="rounded border-slate-700 text-blue-600 focus:ring-0"
+                      className="rounded border-slate-300 text-blue-600 focus:ring-0"
                     />
-                    <span>Approved &amp; Published</span>
+                    <span className="font-medium">Approved &amp; Published</span>
                   </label>
 
                   <label className="flex items-center gap-2 cursor-pointer">
@@ -1163,18 +1163,18 @@ export default function ListingsPage() {
                       onChange={(e) =>
                         setFormData({ ...formData, isFeatured: e.target.checked })
                       }
-                      className="rounded border-slate-700 text-amber-500 focus:ring-0"
+                      className="rounded border-slate-300 text-amber-500 focus:ring-0"
                     />
-                    <span>Featured in WhatsApp Bot</span>
+                    <span className="font-medium">Featured in WhatsApp Bot</span>
                   </label>
                 </div>
 
                 {/* Display Order / Numbering Input */}
-                <div className="pt-3 border-t border-slate-700/60 bg-slate-900/60 p-3 rounded-xl border border-slate-700/40">
-                  <label className="block text-xs font-semibold text-amber-400 mb-1">
+                <div className="bg-amber-50/70 p-3 rounded-xl border border-amber-200">
+                  <label className="block text-xs font-semibold text-amber-900 mb-1">
                     డిస్‌ప్లే ఆర్డర్ / ర్యాంక్ (Display Order Number):
                   </label>
-                  <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-3">
                     <input
                       type="number"
                       min="1"
@@ -1186,13 +1186,13 @@ export default function ListingsPage() {
                           displayOrder: parseInt(e.target.value, 10) || 100,
                         })
                       }
-                      className="w-24 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-amber-400 font-bold text-sm focus:border-amber-500 focus:outline-none"
+                      className="w-24 px-3 py-1.5 rounded-lg bg-white border border-amber-300 text-amber-800 font-bold text-sm focus:border-amber-500 focus:outline-none"
                     />
-                    <span className="text-[11px] text-slate-300">
+                    <span className="text-[11px] text-slate-700">
                       (1 = మొదటి స్థానం, 2 = రెండవ స్థానం, 3 = మూడవ స్థానం)
                     </span>
                   </div>
-                  <p className="text-[10px] text-slate-400 mt-1">
+                  <p className="text-[10px] text-slate-600 mt-1">
                     ఈ షాప్ వాట్సాప్ లిస్ట్ మరియు వెబ్‌సైట్ కేటగిరీలో ఏ నంబర్‌లో రావాలో నిర్ణయిస్తుంది.
                   </p>
                 </div>
@@ -1216,11 +1216,11 @@ export default function ListingsPage() {
               </div>
 
               {/* Submit Buttons */}
-              <div className="lg:col-span-12 flex items-center justify-end gap-3 pt-4 border-t border-slate-800">
+              <div className="lg:col-span-12 flex items-center justify-end gap-3 pt-4 border-t border-slate-200">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-lg text-xs font-semibold"
+                  className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 rounded-lg text-xs font-semibold"
                 >
                   Cancel
                 </button>
@@ -1241,21 +1241,21 @@ export default function ListingsPage() {
       {testSendListing && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white border border-slate-200 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl text-slate-900">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
               <div className="flex items-center gap-2">
-                <Smartphone className="w-5 h-5 text-emerald-400" />
+                <Smartphone className="w-5 h-5 text-emerald-600" />
                 <h3 className="font-bold text-sm text-slate-900">Test Send Photo Card to WhatsApp</h3>
               </div>
               <button
                 onClick={() => setTestSendListing(null)}
-                className="text-slate-400 hover:text-white"
+                className="text-slate-500 hover:text-slate-900 p-1 rounded-lg hover:bg-slate-100"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="flex items-center gap-3 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-              <div className="w-12 h-12 rounded-lg bg-slate-800 overflow-hidden shrink-0 border border-slate-700">
+              <div className="w-12 h-12 rounded-lg bg-slate-200 overflow-hidden shrink-0 border border-slate-300">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={testSendListing.coverImage}
@@ -1265,7 +1265,7 @@ export default function ListingsPage() {
               </div>
               <div className="min-w-0">
                 <h5 className="font-semibold text-xs text-slate-900 truncate">{testSendListing.title}</h5>
-                <p className="text-[10px] text-emerald-400">Photo Card will be delivered in chat</p>
+                <p className="text-[10px] text-emerald-700 font-medium">Photo Card will be delivered in chat</p>
               </div>
             </div>
 
@@ -1312,12 +1312,12 @@ export default function ListingsPage() {
               <div
                 className={`w-10 h-10 rounded-full flex items-center justify-center border ${
                   bulkModalAction === 'publish'
-                    ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
+                    ? 'bg-emerald-50 text-emerald-600 border-emerald-200'
                     : bulkModalAction === 'archive'
-                    ? 'bg-amber-500/10 text-amber-400 border-amber-500/20'
+                    ? 'bg-amber-50 text-amber-600 border-amber-200'
                     : bulkModalAction === 'set_category'
-                    ? 'bg-purple-500/10 text-purple-400 border-purple-500/20'
-                    : 'bg-blue-500/10 text-blue-400 border-blue-500/20'
+                    ? 'bg-purple-50 text-purple-600 border-purple-200'
+                    : 'bg-blue-50 text-blue-600 border-blue-200'
                 }`}
               >
                 {bulkModalAction === 'publish' ? (
@@ -1334,13 +1334,13 @@ export default function ListingsPage() {
                 <h3 className="font-bold text-sm text-slate-900">
                   Confirm Bulk {bulkModalAction.replace('_', ' ').toUpperCase()}
                 </h3>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-slate-600">
                   Targeting {selectedIds.length} selected listing{selectedIds.length > 1 ? 's' : ''}
                 </p>
               </div>
             </div>
 
-            <p className="text-xs text-slate-300 leading-relaxed">
+            <p className="text-xs text-slate-700 leading-relaxed">
               {bulkModalAction === 'publish'
                 ? `You are about to publish and approve ${selectedIds.length} business listing(s). They will become immediately visible in the directory and synced to WhatsApp search flows.`
                 : bulkModalAction === 'archive'
@@ -1353,7 +1353,7 @@ export default function ListingsPage() {
             {/* Category Selector if set_category */}
             {bulkModalAction === 'set_category' && (
               <div className="space-y-1.5 pt-1">
-                <label className="text-xs font-semibold text-slate-300">Select New Category</label>
+                <label className="text-xs font-semibold text-slate-700">Select New Category</label>
                 <select
                   value={bulkCategoryTarget}
                   onChange={(e) => setBulkCategoryTarget(e.target.value)}
@@ -1371,7 +1371,7 @@ export default function ListingsPage() {
             {/* Featured Toggle if set_featured */}
             {bulkModalAction === 'set_featured' && (
               <div className="space-y-1.5 pt-1">
-                <label className="text-xs font-semibold text-slate-300">Featured Promotional State</label>
+                <label className="text-xs font-semibold text-slate-700">Featured Promotional State</label>
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"

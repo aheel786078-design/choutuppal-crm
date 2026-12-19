@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { useState, useEffect, useCallback } from 'react'
 import { createPortal } from 'react-dom'
 import { X, Send, Eye, MessageCircle, Trash2, Loader2, Heart, ChevronLeft, ChevronRight } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { cn, sanitizeImageUrl } from '@/lib/utils'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
 import { toast } from 'sonner'
@@ -56,6 +56,7 @@ export function StoryViewer({
   const [deleteBusy, setDeleteBusy] = useState(false)
   const [liked, setLiked] = useState(false)
   const [likeBusy, setLikeBusy] = useState(false)
+  const [mediaError, setMediaError] = useState(false)
 
   // Analytics (owner mode only)
   const [analytics, setAnalytics] = useState<{
@@ -68,6 +69,10 @@ export function StoryViewer({
   const [replies, setReplies] = useState<Array<{ id: string; content: string; createdAt: string; user: { id: string; name: string | null; username: string | null; image: string | null } }>>([])
 
   const story = stories[index]
+
+  useEffect(() => {
+    setMediaError(false)
+  }, [index, story?.id])
 
   // Body scroll lock
   useEffect(() => {
@@ -193,15 +198,15 @@ export function StoryViewer({
   if (!mounted) return null
 
   return createPortal(
-    <div className="fixed inset-0 z-[9999] h-screen w-screen bg-black flex items-center justify-center overflow-hidden">
+    <div className="fixed inset-0 z-[9999] h-dvh w-screen bg-black flex items-center justify-center overflow-hidden">
       <div className="w-full h-full flex items-center justify-center md:relative md:max-w-md md:h-[85vh] md:rounded-2xl md:z-50 md:overflow-hidden md:border md:border-white/10 bg-black">
         {/* Close */}
         <button
           onClick={onClose}
           aria-label="Close"
-          className="absolute top-4 right-4 z-[10001] text-white text-3xl cursor-pointer bg-black/40 rounded-full p-2 h-12 w-12 flex items-center justify-center"
+          className="absolute top-4 right-4 z-[10004] text-white text-3xl cursor-pointer bg-black/50 hover:bg-black/70 rounded-full p-2 h-11 w-11 flex items-center justify-center transition"
         >
-          <X className="h-6 w-6" />
+          <X className="h-5 w-5" />
         </button>
 
         {/* Delete (owner/admin) */}
@@ -210,7 +215,7 @@ export function StoryViewer({
             onClick={deleteStory}
             disabled={deleteBusy}
             aria-label="Delete story"
-            className="absolute left-4 top-4 z-50 grid h-10 w-10 place-items-center rounded-full bg-red-500/80 text-white transition hover:bg-red-600"
+            className="absolute right-[4.25rem] top-4 z-[10004] grid h-11 w-11 place-items-center rounded-full bg-red-600/90 text-white transition hover:bg-red-600 cursor-pointer shadow-md"
           >
             {deleteBusy ? <Loader2 className="h-5 w-5 animate-spin" /> : <Trash2 className="h-5 w-5" />}
           </button>
@@ -257,9 +262,9 @@ export function StoryViewer({
           onPointerLeave={() => setPaused(false)}
         >
           {/* Owner header */}
-          <div className="absolute left-0 right-0 top-8 z-[10001] flex items-center gap-2 px-4 pointer-events-auto">
-            <Avatar className="h-9 w-9 border-2 border-white">
-              <AvatarImage src={story.owner.image ?? undefined} />
+          <div className={cn('absolute left-0 right-0 top-8 z-[10001] flex items-center gap-2 px-4 pointer-events-auto', ownerMode ? 'pr-32' : 'pr-16')}>
+            <Avatar className="h-9 w-9 border-2 border-white shrink-0">
+              <AvatarImage src={story.owner.image ? sanitizeImageUrl(story.owner.image) : undefined} />
               <AvatarFallback className="gradient-brand text-xs text-white">
                 {ownerName.charAt(0).toUpperCase()}
               </AvatarFallback>
@@ -271,7 +276,7 @@ export function StoryViewer({
           </div>
 
           {/* Media */}
-          {story.mediaUrl ? (
+          {story.mediaUrl && !mediaError ? (
             story.mediaType === 'VIDEO' ? (
               <video
                 src={story.mediaUrl}
@@ -280,12 +285,14 @@ export function StoryViewer({
                 muted
                 loop
                 playsInline
+                onError={() => setMediaError(true)}
               />
             ) : (
               <Image width={800} height={800} loading="lazy" decoding="async"
-                src={story.mediaUrl}
+                src={sanitizeImageUrl(story.mediaUrl)}
                 alt={story.caption ?? 'Story'}
                 className="max-h-full max-w-full object-contain pointer-events-auto"
+                onError={() => setMediaError(true)}
               />
             )
           ) : (

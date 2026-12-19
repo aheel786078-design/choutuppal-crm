@@ -111,7 +111,7 @@ export function HeroQuickActions() {
                 key={chip.query}
                 type="button"
                 onClick={() => handleChipClick(chip.query)}
-                className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] sm:text-xs font-medium text-slate-300 backdrop-blur-xs transition hover:border-amber-400/50 hover:bg-amber-500/10 hover:text-white active:scale-95"
+                className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] sm:text-xs font-medium text-slate-300 backdrop-blur-sm transition hover:border-amber-400/50 hover:bg-amber-500/10 hover:text-white active:scale-95"
               >
                 {chip.label}
               </button>
@@ -127,7 +127,7 @@ export function HeroQuickActions() {
             className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-rose-500/30 bg-gradient-to-br from-rose-950/40 to-slate-900/60 p-3.5 sm:p-4 backdrop-blur-md transition hover:border-rose-400 hover:scale-[1.02] active:scale-95 shadow-sm"
           >
             <div className="flex items-center justify-between">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-500/20 text-rose-400 shadow-xs">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-500/20 text-rose-400 shadow-sm">
                 <ShieldAlert className="h-5 w-5" />
               </span>
               <span className="rounded-full bg-rose-500/20 px-2 py-0.5 text-[10px] font-bold text-rose-300">
@@ -152,7 +152,7 @@ export function HeroQuickActions() {
             className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-amber-500/30 bg-gradient-to-br from-amber-950/40 to-slate-900/60 p-3.5 sm:p-4 backdrop-blur-md transition hover:border-amber-400 hover:scale-[1.02] active:scale-95 shadow-sm"
           >
             <div className="flex items-center justify-between">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/20 text-amber-400 shadow-xs">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/20 text-amber-400 shadow-sm">
                 <Sparkles className="h-5 w-5" />
               </span>
               <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-[10px] font-bold text-amber-300">
@@ -175,7 +175,7 @@ export function HeroQuickActions() {
             className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-sky-500/30 bg-gradient-to-br from-sky-950/40 to-slate-900/60 p-3.5 sm:p-4 backdrop-blur-md transition hover:border-sky-400 hover:scale-[1.02] active:scale-95 shadow-sm"
           >
             <div className="flex items-center justify-between">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/20 text-sky-400 shadow-xs">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/20 text-sky-400 shadow-sm">
                 <Car className="h-5 w-5" />
               </span>
               <span className="rounded-full bg-sky-500/20 px-2 py-0.5 text-[10px] font-bold text-sky-300">
@@ -200,7 +200,7 @@ export function HeroQuickActions() {
             className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-emerald-950/40 to-slate-900/60 p-3.5 sm:p-4 backdrop-blur-md transition hover:border-emerald-400 hover:scale-[1.02] active:scale-95 shadow-sm"
           >
             <div className="flex items-center justify-between">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400 shadow-xs">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400 shadow-sm">
                 <MessageCircle className="h-5 w-5" />
               </span>
               <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300">

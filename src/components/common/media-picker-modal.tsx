@@ -175,7 +175,7 @@ export function MediaPickerModal({
   if (!isOpen) return null
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
       <div className="bg-white border border-slate-200 rounded-2xl shadow-2xl max-w-2xl w-full flex flex-col max-h-[92vh] overflow-hidden animate-in fade-in zoom-in-95 duration-150">
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100 bg-slate-50/60">
@@ -307,7 +307,7 @@ export function MediaPickerModal({
                         className={`group relative rounded-xl overflow-hidden border-2 cursor-pointer transition-all ${
                           isSelected
                             ? 'border-emerald-600 ring-2 ring-emerald-500/30 shadow-md'
-                            : 'border-slate-200 hover:border-slate-300 shadow-2xs hover:shadow-xs'
+                            : 'border-slate-200 hover:border-slate-300 shadow-sm hover:shadow-sm'
                         }`}
                       >
                         <div className="aspect-video bg-slate-100 overflow-hidden relative">
@@ -325,7 +325,7 @@ export function MediaPickerModal({
                               </div>
                             </div>
                           )}
-                          <span className="absolute bottom-1 right-1 bg-black/60 backdrop-blur-xs text-white text-[9px] font-bold px-1.5 py-0.5 rounded">
+                          <span className="absolute bottom-1 right-1 bg-black/60 backdrop-blur-sm text-white text-[9px] font-bold px-1.5 py-0.5 rounded">
                             {item.category}
                           </span>
                         </div>
@@ -359,7 +359,7 @@ export function MediaPickerModal({
                   onClick={() => fileInputRef.current?.click()}
                   className="border-2 border-dashed border-emerald-400 bg-emerald-50/40 rounded-2xl p-8 text-center cursor-pointer hover:bg-emerald-50/70 transition-all flex flex-col items-center justify-center gap-3"
                 >
-                  <div className="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center shadow-xs">
+                  <div className="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center shadow-sm">
                     <Smartphone className="w-7 h-7" />
                   </div>
                   <div>
@@ -370,7 +370,7 @@ export function MediaPickerModal({
                       Choose from Gallery, Files or Camera (JPG, PNG, WebP)
                     </p>
                   </div>
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-emerald-300 rounded-xl text-xs font-bold text-emerald-700 shadow-2xs">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-emerald-300 rounded-xl text-xs font-bold text-emerald-700 shadow-sm">
                     <Upload className="w-3.5 h-3.5" />
                     <span>Browse Files / Camera</span>
                   </div>
@@ -383,7 +383,7 @@ export function MediaPickerModal({
                   {/* Selected & Compressed Card */}
                   <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row gap-4 items-center">
                     {/* Image Preview */}
-                    <div className="w-32 h-24 rounded-xl overflow-hidden bg-slate-200 shrink-0 border border-slate-300 shadow-xs relative">
+                    <div className="w-32 h-24 rounded-xl overflow-hidden bg-slate-200 shrink-0 border border-slate-300 shadow-sm relative">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={compressionResult?.dataUrl || URL.createObjectURL(selectedFile)}
@@ -565,7 +565,7 @@ export function MediaPickerModal({
                     onClose()
                   }
                 }}
-                className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white text-xs font-bold rounded-xl shadow-xs transition-all flex items-center gap-1.5"
+                className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white text-xs font-bold rounded-xl shadow-sm transition-all flex items-center gap-1.5"
               >
                 <Check className="w-3.5 h-3.5" />
                 <span>ఫోటో సెలెక్ట్ చేయండి</span>

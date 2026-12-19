@@ -135,7 +135,7 @@ export default function DashboardPage() {
       <div className="p-4 sm:p-6 space-y-6 max-w-7xl mx-auto w-full">
         {/* Error Notification */}
         {errorMsg && (
-          <div className="p-4 bg-red-50 border border-red-200 rounded-2xl text-red-800 text-xs flex items-center justify-between shadow-xs">
+          <div className="p-4 bg-red-50 border border-red-200 rounded-2xl text-red-800 text-xs flex items-center justify-between shadow-sm">
             <div className="flex items-center gap-2">
               <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
               <span>{errorMsg}</span>
@@ -168,7 +168,7 @@ export default function DashboardPage() {
                 చౌటుప్పల్ సూపర్‌యాప్ &amp; ఫ్రాంచైజ్ కమాండ్ సెంటర్
               </h2>
               <p className="text-xs sm:text-sm text-blue-100/90 leading-relaxed">
-                212+ స్థానిక వ్యాపారాలు, 211 CRM లీడ్స్, 24/7 వాట్సాప్ ఆటోమేషన్ ఫ్లోలు మరియు మల్టీ-టెనెంట్ ఫ్రాంచైజ్ నెట్‌వర్క్‌ను ఒకే చోట నిర్వహించండి.
+                స్థానిక వ్యాపారాలు, CRM లీడ్స్, 24/7 వాట్సాప్ ఆటోమేషన్ ఫ్లోలు మరియు మల్టీ-టెనెంట్ ఫ్రాంచైజ్ నెట్‌వర్క్‌ను ఒకే చోట నిర్వహించండి.
               </p>
             </div>
 
@@ -182,7 +182,7 @@ export default function DashboardPage() {
                 <span>+ కొత్త లిస్టింగ్ (Add Listing)</span>
               </Link>
               <Link
-                href="/crm/flows"
+                href="/admin/flows"
                 className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs flex items-center gap-2 border border-white/20 backdrop-blur-md transition-all active:scale-95"
               >
                 <Workflow className="w-4 h-4 text-amber-300" />
@@ -201,7 +201,7 @@ export default function DashboardPage() {
         </div>
 
         {/* 2. TIME HORIZON FILTER BAR */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs">
+        <div className="bg-white border border-slate-200/80 rounded-2xl p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
           <div className="flex items-center gap-2 text-xs text-slate-700">
             <Calendar className="w-4 h-4 text-blue-700 shrink-0" />
             <span className="font-bold text-slate-900">సమయ పరిధి (Time Horizon):</span>
@@ -244,7 +244,7 @@ export default function DashboardPage() {
               {actionableTasks.map((task) => (
                 <div
                   key={task.id}
-                  className={`rounded-2xl p-4 border flex flex-col justify-between gap-3 shadow-xs transition-all ${
+                  className={`rounded-2xl p-4 border flex flex-col justify-between gap-3 shadow-sm transition-all ${
                     task.severity === 'high'
                       ? 'bg-amber-50/70 border-amber-300 text-slate-900'
                       : 'bg-blue-50/60 border-blue-200 text-slate-900'
@@ -281,7 +281,7 @@ export default function DashboardPage() {
             </div>
           </div>
         ) : (
-          <div className="rounded-2xl bg-white border border-slate-200/80 shadow-xs p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-700">
+          <div className="rounded-2xl bg-white border border-slate-200/80 shadow-sm p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-700">
             <div className="flex items-center gap-2.5">
               <CheckCircle2 className="w-5 h-5 text-blue-700 shrink-0" />
               <span>
@@ -300,7 +300,7 @@ export default function DashboardPage() {
         {/* 4. EXECUTIVE MULTI-CARD METRICS GRID (6 Premium Cards) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {/* Card 1: Directory Listings */}
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-5 space-y-3 shadow-xs hover:border-blue-300 hover:shadow-md transition-all">
+          <div className="bg-white border border-slate-200/80 rounded-2xl p-5 space-y-3 shadow-sm hover:border-blue-300 hover:shadow-md transition-all">
             <div className="flex items-center justify-between text-slate-500">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-600">Business Directory</span>
               <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center border border-blue-100">
@@ -328,14 +328,14 @@ export default function DashboardPage() {
                 href="/admin/listings"
                 className="text-xs text-blue-700 hover:text-blue-900 flex items-center gap-1 font-bold"
               >
-                <span>Manage 200+ Photo Listings</span>
+                <span>Manage Business Directory</span>
                 <ChevronRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           </div>
 
           {/* Card 2: CRM Contacts & Pipeline */}
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-5 space-y-3 shadow-xs hover:border-amber-300 hover:shadow-md transition-all">
+          <div className="bg-white border border-slate-200/80 rounded-2xl p-5 space-y-3 shadow-sm hover:border-amber-300 hover:shadow-md transition-all">
             <div className="flex items-center justify-between text-slate-500">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-600">CRM Contacts &amp; Leads</span>
               <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center border border-amber-200">
@@ -370,7 +370,7 @@ export default function DashboardPage() {
           </div>
 
           {/* Card 3: Sales Deals Pipeline */}
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-5 space-y-3 shadow-xs hover:border-indigo-300 hover:shadow-md transition-all">
+          <div className="bg-white border border-slate-200/80 rounded-2xl p-5 space-y-3 shadow-sm hover:border-indigo-300 hover:shadow-md transition-all">
             <div className="flex items-center justify-between text-slate-500">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-600">Deals &amp; Revenue Value</span>
               <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center border border-indigo-200">
@@ -405,7 +405,7 @@ export default function DashboardPage() {
           </div>
 
           {/* Card 4: Monetization & Subscriptions */}
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-5 space-y-3 shadow-xs hover:border-purple-300 hover:shadow-md transition-all">
+          <div className="bg-white border border-slate-200/80 rounded-2xl p-5 space-y-3 shadow-sm hover:border-purple-300 hover:shadow-md transition-all">
             <div className="flex items-center justify-between text-slate-500">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-600">Monetization &amp; Plans</span>
               <div className="w-9 h-9 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center border border-purple-200">
@@ -440,7 +440,7 @@ export default function DashboardPage() {
           </div>
 
           {/* Card 5: Franchise Network */}
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-5 space-y-3 shadow-xs hover:border-sky-300 hover:shadow-md transition-all">
+          <div className="bg-white border border-slate-200/80 rounded-2xl p-5 space-y-3 shadow-sm hover:border-sky-300 hover:shadow-md transition-all">
             <div className="flex items-center justify-between text-slate-500">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-600">Multi-Tenant Network</span>
               <div className="w-9 h-9 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center border border-sky-200">
@@ -471,7 +471,7 @@ export default function DashboardPage() {
           </div>
 
           {/* Card 6: System Health & Diagnostics */}
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-5 space-y-3 shadow-xs hover:border-emerald-300 hover:shadow-md transition-all">
+          <div className="bg-white border border-slate-200/80 rounded-2xl p-5 space-y-3 shadow-sm hover:border-emerald-300 hover:shadow-md transition-all">
             <div className="flex items-center justify-between text-slate-500">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-600">System Health Status</span>
               <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center border border-emerald-200">
@@ -506,7 +506,7 @@ export default function DashboardPage() {
         {/* 5. 2-COLUMN SECTION: Recent Listings & Moderation Queue */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Recent Listings with Photos */}
-          <div className="bg-white border border-slate-200/80 rounded-3xl p-5 sm:p-6 space-y-4 shadow-xs">
+          <div className="bg-white border border-slate-200/80 rounded-3xl p-5 sm:p-6 space-y-4 shadow-sm">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div className="flex items-center gap-2">
                 <Store className="w-4 h-4 text-blue-700" />
@@ -518,7 +518,7 @@ export default function DashboardPage() {
                 href="/admin/listings"
                 className="text-xs text-blue-700 hover:text-blue-900 flex items-center gap-1 font-bold"
               >
-                <span>View All ({stats.totalListings ?? 212})</span>
+                <span>View All ({stats.listings?.total ?? stats.totalListings ?? 0})</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -567,7 +567,7 @@ export default function DashboardPage() {
           </div>
 
           {/* Pending Submissions Queue */}
-          <div className="bg-white border border-slate-200/80 rounded-3xl p-5 sm:p-6 space-y-4 shadow-xs">
+          <div className="bg-white border border-slate-200/80 rounded-3xl p-5 sm:p-6 space-y-4 shadow-sm">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div className="flex items-center gap-2">
                 <CheckSquare className="w-4 h-4 text-amber-600" />
@@ -616,7 +616,7 @@ export default function DashboardPage() {
 
                     <Link
                       href="/admin/approvals"
-                      className="px-3.5 py-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl text-xs font-bold shrink-0 shadow-xs transition-colors"
+                      className="px-3.5 py-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl text-xs font-bold shrink-0 shadow-sm transition-colors"
                     >
                       Review
                     </Link>

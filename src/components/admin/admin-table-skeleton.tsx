@@ -15,7 +15,7 @@ export function AdminTableSkeleton({
   return (
     <div
       className={cn(
-        'w-full bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 overflow-hidden shadow animate-pulse',
+        'w-full bg-white border border-slate-200/80 rounded-2xl shadow-sm text-slate-900 overflow-hidden shadow animate-pulse',
         className
       )}
     >

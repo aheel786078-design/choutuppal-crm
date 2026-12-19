@@ -59,6 +59,9 @@ interface CustomerReview {
   verified: boolean
 }
 
+const FALLBACK_GALLERY_IMAGE =
+  'https://images.unsplash.com/photo-1582650625119-3a31f8fa2699?w=800&auto=format&fit=crop&q=80'
+
 export function ListingDetailView({
   listing,
   entitlements,
@@ -67,6 +70,9 @@ export function ListingDetailView({
 }: ListingDetailViewProps) {
   const [coverError, setCoverError] = useState(false)
   const [logoError, setLogoError] = useState(false)
+  const [failedGalleryImages, setFailedGalleryImages] = useState<Record<number, boolean>>({})
+  const [failedRelatedImages, setFailedRelatedImages] = useState<Record<string, boolean>>({})
+  const [activePhotoError, setActivePhotoError] = useState(false)
   const [copied, setCopied] = useState(false)
   const [showQrModal, setShowQrModal] = useState(false)
   const [showReviewModal, setShowReviewModal] = useState(false)
@@ -310,21 +316,21 @@ END:VCARD`
   const catalogServices = getServicesCatalog()
 
   return (
-    <div className="min-h-screen bg-slate-50/70 pb-32 md:pb-24 font-sans text-slate-800">
+    <div className="min-h-screen bg-slate-50/70 pb-24 font-sans text-slate-800">
       
-      {/* 1. TOP APP HEADER / BRAND BAR */}
-      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
+      {/* 1. TOP APP HEADER / BRAND BAR (Non-sticky so SiteHeader never overlaps it) */}
+      <div className="border-b border-slate-200/80 bg-white">
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
           <div className="flex items-center gap-3 min-w-0">
             <Link
               href="/listings"
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-slate-200 bg-white shadow-xs transition hover:bg-slate-100"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-slate-200 bg-white shadow-sm transition hover:bg-slate-100"
               title="వెనుకకు వెళ్లండి"
             >
               <ChevronLeft className="h-5 w-5 text-slate-700" />
             </Link>
 
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 text-sm font-black text-white shadow-sm">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl gradient-brand text-sm font-black text-white shadow-sm">
               CP
             </span>
 
@@ -332,7 +338,7 @@ END:VCARD`
               <span className="block truncate text-sm font-black text-slate-900 leading-snug">
                 {listing.title}
               </span>
-              <span className="text-[11px] font-semibold text-emerald-700 block -mt-0.5">
+              <span className="text-[11px] font-semibold text-blue-700 block -mt-0.5">
                 {listing.villageName || 'Choutuppal'} · {listing.categoryName || 'Business'}
               </span>
             </div>
@@ -341,18 +347,20 @@ END:VCARD`
           <div className="flex items-center gap-2 shrink-0">
             {/* Standee Button */}
             <button
+              type="button"
               onClick={() => setShowQrModal(true)}
-              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 text-xs font-bold transition shadow-2xs cursor-pointer"
+              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl border border-blue-200 bg-blue-50 text-blue-800 hover:bg-blue-100 text-xs font-bold transition shadow-sm cursor-pointer"
               title="షాప్ కౌంటర్ QR స్టాండీ"
             >
-              <QrCode className="h-4 w-4 text-emerald-600" />
+              <QrCode className="h-4 w-4 text-blue-600" />
               <span className="hidden sm:inline">కౌంటర్ QR</span>
             </button>
 
             {/* WhatsApp Share Card Button */}
             <button
+              type="button"
               onClick={handleWhatsAppShare}
-              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-xs cursor-pointer"
+              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-sm cursor-pointer"
               title="వాట్సాప్ లో షేర్ చేయండి"
             >
               <Share2 className="h-4 w-4" />
@@ -361,15 +369,16 @@ END:VCARD`
 
             {/* Copy / Native Share */}
             <button
+              type="button"
               onClick={handleShare}
-              className="grid h-9 w-9 place-items-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition shadow-xs cursor-pointer"
+              className="grid h-9 w-9 place-items-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition shadow-sm cursor-pointer"
               title="లింక్ షేర్ చేయండి"
             >
-              {copied ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4" />}
+              {copied ? <Check className="h-4 w-4 text-blue-600" /> : <Copy className="h-4 w-4" />}
             </button>
           </div>
         </div>
-      </header>
+      </div>
 
       {/* 2. MAIN DIGITAL STOREFRONT WRAPPER */}
       <div className="mx-auto max-w-4xl px-3 py-4 sm:px-6 sm:py-6 space-y-6">
@@ -392,8 +401,8 @@ END:VCARD`
 
             {/* Top Badges */}
             <div className="absolute top-3.5 left-3.5 flex flex-wrap items-center gap-1.5 sm:gap-2 z-10">
-              <span className="bg-white/95 backdrop-blur-md text-emerald-900 font-extrabold text-[11px] sm:text-xs px-2.5 py-1 rounded-full flex items-center gap-1 shadow-sm border border-emerald-100">
-                <BadgeCheck className="h-4 w-4 text-emerald-600 fill-emerald-100" />
+              <span className="bg-white/95 backdrop-blur-md text-blue-900 font-extrabold text-[11px] sm:text-xs px-2.5 py-1 rounded-full flex items-center gap-1 shadow-sm border border-blue-100">
+                <BadgeCheck className="h-4 w-4 text-blue-600 fill-blue-100" />
                 అధికారిక వెరిఫైడ్
               </span>
 
@@ -421,7 +430,7 @@ END:VCARD`
                 <span>{likesCount}</span>
               </button>
 
-              <div className="hidden xs:flex bg-black/50 backdrop-blur-md text-white text-xs font-semibold px-2.5 py-1 rounded-full items-center gap-1.5 border border-white/20">
+              <div className="flex bg-black/50 backdrop-blur-md text-white text-xs font-semibold px-2.5 py-1 rounded-full items-center gap-1.5 border border-white/20">
                 <Eye className="h-3.5 w-3.5 text-slate-300" />
                 <span>{listing.views || 140} Views</span>
               </div>
@@ -438,7 +447,7 @@ END:VCARD`
           </div>
 
           {/* Elevated Circular Logo Overlapping Wave */}
-          <div className="relative -mt-12 sm:-mt-16 mx-auto h-24 w-24 sm:h-28 sm:w-28 rounded-full border-4 border-white shadow-2xl overflow-hidden ring-4 ring-emerald-500/20 bg-white z-20">
+          <div className="relative -mt-12 sm:-mt-16 mx-auto h-24 w-24 sm:h-28 sm:w-28 rounded-full border-4 border-white shadow-2xl overflow-hidden ring-4 ring-blue-500/20 bg-white z-20">
             <Image
               src={logoSrc}
               alt={listing.title}
@@ -450,7 +459,7 @@ END:VCARD`
 
           {/* Shop Name & Metadata (Digital Card Centerpiece) */}
           <div className="text-center px-4 pt-3 pb-5">
-            <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[11px] font-black mb-1.5 border border-emerald-200/80">
+            <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-blue-50 text-blue-800 text-[11px] font-black mb-1.5 border border-blue-200/80">
               <span className="uppercase tracking-wider">{listing.categoryName || 'వ్యాపార సంస్థ'}</span>
             </div>
 
@@ -467,14 +476,14 @@ END:VCARD`
                 </span>
               )}
               <span className="inline-flex items-center gap-1 text-slate-600">
-                <MapPin className="h-3.5 w-3.5 text-emerald-600" />
+                <MapPin className="h-3.5 w-3.5 text-blue-600" />
                 <span>{listing.address || `${listing.villageName || 'చౌటుప్పల్'}, తెలంగాణ`}</span>
               </span>
             </div>
 
             {/* Business Description in place of cluttered badges */}
             {listing.description ? (
-              <p className="mt-3 text-xs sm:text-sm text-slate-700 max-w-2xl mx-auto leading-relaxed font-normal bg-slate-50/90 p-3 sm:p-3.5 rounded-2xl border border-slate-200/80 text-left sm:text-center shadow-2xs">
+              <p className="mt-3 text-xs sm:text-sm text-slate-700 max-w-2xl mx-auto leading-relaxed font-normal bg-slate-50/90 p-3 sm:p-3.5 rounded-2xl border border-slate-200/80 text-left sm:text-center shadow-sm">
                 {listing.description}
               </p>
             ) : null}
@@ -500,11 +509,11 @@ END:VCARD`
 
           {/* 5 DIGITAL VISITING CARD ICON TILES (Card CTAs) */}
           <div className="px-3 sm:px-6 pb-6 pt-1 border-t border-slate-100 bg-slate-50/50">
-            <div className="grid grid-cols-5 gap-2 sm:gap-3 max-w-xl mx-auto pt-3">
+            <div className="grid grid-cols-4 sm:grid-cols-5 gap-2 sm:gap-3 max-w-xl mx-auto pt-3">
               {/* Call */}
               <a
                 href={`tel:${cleanPhone || '9441348175'}`}
-                className="flex flex-col items-center justify-center p-2 rounded-2xl bg-white hover:bg-blue-50/80 border border-slate-200/90 text-slate-800 transition active:scale-95 group shadow-2xs cursor-pointer"
+                className="flex flex-col items-center justify-center p-2 rounded-2xl bg-white hover:bg-blue-50/80 border border-slate-200/90 text-slate-800 transition active:scale-95 group shadow-sm cursor-pointer"
               >
                 <span className="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/20 group-hover:scale-105 transition">
                   <PhoneCall className="h-5 w-5" />
@@ -517,7 +526,7 @@ END:VCARD`
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-col items-center justify-center p-2 rounded-2xl bg-white hover:bg-emerald-50/80 border border-slate-200/90 text-slate-800 transition active:scale-95 group shadow-2xs cursor-pointer"
+                className="flex flex-col items-center justify-center p-2 rounded-2xl bg-white hover:bg-emerald-50/80 border border-slate-200/90 text-slate-800 transition active:scale-95 group shadow-sm cursor-pointer"
               >
                 <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#25D366] text-white shadow-md shadow-emerald-500/20 group-hover:scale-105 transition">
                   <MessageCircle className="h-5 w-5" />
@@ -530,7 +539,7 @@ END:VCARD`
                 href={getDirectionsUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-col items-center justify-center p-2 rounded-2xl bg-white hover:bg-slate-100/80 border border-slate-200/90 text-slate-800 transition active:scale-95 group shadow-2xs cursor-pointer"
+                className="flex flex-col items-center justify-center p-2 rounded-2xl bg-white hover:bg-slate-100/80 border border-slate-200/90 text-slate-800 transition active:scale-95 group shadow-sm cursor-pointer"
               >
                 <span className="grid h-11 w-11 place-items-center rounded-2xl bg-slate-800 text-white shadow-md shadow-slate-500/20 group-hover:scale-105 transition">
                   <Navigation className="h-5 w-5" />
@@ -542,7 +551,7 @@ END:VCARD`
               <button
                 type="button"
                 onClick={handleSaveContact}
-                className="flex flex-col items-center justify-center p-2 rounded-2xl bg-white hover:bg-amber-50/80 border border-slate-200/90 text-slate-800 transition active:scale-95 group shadow-2xs cursor-pointer"
+                className="flex flex-col items-center justify-center p-2 rounded-2xl bg-white hover:bg-amber-50/80 border border-slate-200/90 text-slate-800 transition active:scale-95 group shadow-sm cursor-pointer"
               >
                 <span className="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 text-white shadow-md shadow-amber-500/20 group-hover:scale-105 transition">
                   <UserPlus className="h-5 w-5" />
@@ -554,25 +563,25 @@ END:VCARD`
               <button
                 type="button"
                 onClick={handleWhatsAppShare}
-                className="flex flex-col items-center justify-center p-2 rounded-2xl bg-white hover:bg-teal-50/80 border border-slate-200/90 text-slate-800 transition active:scale-95 group shadow-2xs cursor-pointer"
+                className="col-span-4 sm:col-span-1 flex flex-row sm:flex-col items-center justify-center gap-2 sm:gap-0 p-2 rounded-2xl bg-white hover:bg-blue-50/80 border border-slate-200/90 text-slate-800 transition active:scale-95 group shadow-sm cursor-pointer"
               >
-                <span className="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-teal-600 to-emerald-600 text-white shadow-md shadow-teal-500/20 group-hover:scale-105 transition">
-                  <Share2 className="h-5 w-5" />
+                <span className="grid h-9 w-9 sm:h-11 sm:w-11 place-items-center rounded-xl sm:rounded-2xl gradient-brand text-white shadow-md shadow-blue-500/20 group-hover:scale-105 transition">
+                  <Share2 className="h-4 w-4 sm:h-5 sm:w-5" />
                 </span>
-                <span className="mt-1.5 text-[11px] font-bold text-slate-800">షేర్</span>
+                <span className="sm:mt-1.5 text-[11px] font-bold text-slate-800">షేర్ చేయండి</span>
               </button>
             </div>
           </div>
         </div>
 
         {/* 3. MINI-WEBSITE INTERACTIVE NAVIGATION TABS */}
-        <div className="bg-white rounded-2xl p-1.5 border border-slate-200 shadow-xs flex overflow-x-auto gap-1 scrollbar-none">
+        <div className="bg-white rounded-2xl p-1.5 border border-slate-200 shadow-sm flex overflow-x-auto gap-1 no-scrollbar">
           <button
             type="button"
             onClick={() => setActiveTab('overview')}
             className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer ${
               activeTab === 'overview'
-                ? 'bg-emerald-600 text-white shadow-xs'
+                ? 'bg-blue-600 text-white shadow-sm'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
             }`}
           >
@@ -585,7 +594,7 @@ END:VCARD`
             onClick={() => setActiveTab('services')}
             className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer ${
               activeTab === 'services'
-                ? 'bg-emerald-600 text-white shadow-xs'
+                ? 'bg-blue-600 text-white shadow-sm'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
             }`}
           >
@@ -598,7 +607,7 @@ END:VCARD`
             onClick={() => setActiveTab('gallery')}
             className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer ${
               activeTab === 'gallery'
-                ? 'bg-emerald-600 text-white shadow-xs'
+                ? 'bg-blue-600 text-white shadow-sm'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
             }`}
           >
@@ -611,7 +620,7 @@ END:VCARD`
             onClick={() => setActiveTab('reviews')}
             className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer ${
               activeTab === 'reviews'
-                ? 'bg-emerald-600 text-white shadow-xs'
+                ? 'bg-blue-600 text-white shadow-sm'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
             }`}
           >
@@ -624,7 +633,7 @@ END:VCARD`
             onClick={() => setActiveTab('location')}
             className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer ${
               activeTab === 'location'
-                ? 'bg-emerald-600 text-white shadow-xs'
+                ? 'bg-blue-600 text-white shadow-sm'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
             }`}
           >
@@ -645,15 +654,15 @@ END:VCARD`
                 
                 {/* REAL ESTATE SPECS (If type is REAL_ESTATE) */}
                 {listing.type === 'REAL_ESTATE' && (
-                  <div className="bg-white rounded-3xl p-5 sm:p-6 border border-emerald-200/80 shadow-xs">
-                    <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+                  <div className="bg-white rounded-3xl p-5 sm:p-6 border border-blue-200/80 shadow-sm">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
                       <div className="flex items-center gap-2">
-                        <Home className="h-5 w-5 text-emerald-600" />
+                        <Home className="h-5 w-5 text-blue-600" />
                         <h2 className="text-base sm:text-lg font-black text-slate-900">
                           రియల్ ఎస్టేట్ స్పెసిఫికేషన్స్ (Property Details)
                         </h2>
                       </div>
-                      <span className="bg-emerald-100 text-emerald-800 text-xs font-black px-3 py-1 rounded-full">
+                      <span className="bg-blue-100 text-blue-800 text-xs font-black px-3 py-1 rounded-full">
                         {listing.price || 'ధర సంప్రదింపులపై'}
                       </span>
                     </div>
@@ -669,7 +678,7 @@ END:VCARD`
                       </div>
                       <div className="p-3 bg-slate-50 rounded-2xl border border-slate-100">
                         <span className="text-slate-500 block font-medium">యాజమాన్యం</span>
-                        <span className="text-emerald-700 font-bold mt-0.5 block text-sm">100% క్లియర్ టైటిల్</span>
+                        <span className="text-blue-700 font-bold mt-0.5 block text-sm">100% క్లియర్ టైటిల్</span>
                       </div>
                       <div className="p-3 bg-slate-50 rounded-2xl border border-slate-100">
                         <span className="text-slate-500 block font-medium">సంప్రదించాల్సిన నంబర్</span>
@@ -677,7 +686,7 @@ END:VCARD`
                       </div>
                       <div className="p-3 bg-slate-50 rounded-2xl border border-slate-100">
                         <span className="text-slate-500 block font-medium">బ్రోకరేజ్ ఫీజు</span>
-                        <span className="text-emerald-700 font-bold mt-0.5 block text-sm">0% కమిషన్</span>
+                        <span className="text-blue-700 font-bold mt-0.5 block text-sm">0% కమిషన్</span>
                       </div>
                       <div className="p-3 bg-slate-50 rounded-2xl border border-slate-100">
                         <span className="text-slate-500 block font-medium">రోడ్డు వెడల్పు</span>
@@ -689,8 +698,8 @@ END:VCARD`
 
                 {/* SERVICES GUARANTEE (If type is SERVICE) */}
                 {listing.type === 'SERVICE' && (
-                  <div className="bg-white rounded-3xl p-5 sm:p-6 border border-amber-200/80 shadow-xs">
-                    <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+                  <div className="bg-white rounded-3xl p-5 sm:p-6 border border-amber-200/80 shadow-sm">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
                       <div className="flex items-center gap-2">
                         <Wrench className="h-5 w-5 text-amber-600" />
                         <h2 className="text-base sm:text-lg font-black text-slate-900">
@@ -704,15 +713,15 @@ END:VCARD`
 
                     <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                       <div className="flex items-center gap-2 p-3 bg-slate-50 rounded-xl">
-                        <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                        <CheckCircle2 className="h-4 w-4 text-blue-600 shrink-0" />
                         <span className="font-semibold text-slate-800">త్వరిత డోర్‌స్టెప్ సేవ</span>
                       </div>
                       <div className="flex items-center gap-2 p-3 bg-slate-50 rounded-xl">
-                        <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                        <CheckCircle2 className="h-4 w-4 text-blue-600 shrink-0" />
                         <span className="font-semibold text-slate-800">ధృవీకరించబడిన టెక్నీషియన్స్</span>
                       </div>
                       <div className="flex items-center gap-2 p-3 bg-slate-50 rounded-xl">
-                        <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                        <CheckCircle2 className="h-4 w-4 text-blue-600 shrink-0" />
                         <span className="font-semibold text-slate-800">సరసమైన నిర్దిష్ట ధరలు</span>
                       </div>
                     </div>
@@ -720,9 +729,9 @@ END:VCARD`
                 )}
 
                 {/* ABOUT US CARD */}
-                <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs">
+                <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm">
                   <h2 className="text-base sm:text-lg font-black text-slate-900 mb-3 flex items-center gap-2">
-                    <Sparkles className="h-5 w-5 text-emerald-600" />
+                    <Sparkles className="h-5 w-5 text-blue-600" />
                     {listing.title} గురించి (About the Business)
                   </h2>
                   <p className="text-sm text-slate-600 leading-relaxed whitespace-pre-line">
@@ -732,32 +741,32 @@ END:VCARD`
 
                   {/* Highlights checklist */}
                   <div className="mt-5 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-200">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" /> ధృవీకరించిన ఫోన్ నంబర్
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-800 text-xs font-semibold border border-blue-200">
+                      <CheckCircle2 className="h-3.5 w-3.5 text-blue-600" /> ధృవీకరించిన ఫోన్ నంబర్
                     </span>
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-200">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" /> వాట్సాప్ సదుపాయం
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-800 text-xs font-semibold border border-blue-200">
+                      <CheckCircle2 className="h-3.5 w-3.5 text-blue-600" /> వాట్సాప్ సదుపాయం
                     </span>
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-200">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" /> చౌటుప్పల్ లోకల్ షాప్
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-800 text-xs font-semibold border border-blue-200">
+                      <CheckCircle2 className="h-3.5 w-3.5 text-blue-600" /> చౌటుప్పల్ లోకల్ షాప్
                     </span>
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-200">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" /> డైరెక్ట్ ఓనర్ కనెక్షన్
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-800 text-xs font-semibold border border-blue-200">
+                      <CheckCircle2 className="h-3.5 w-3.5 text-blue-600" /> డైరెక్ట్ ఓనర్ కనెక్షన్
                     </span>
                   </div>
                 </div>
 
                 {/* POPULAR SERVICES PREVIEW (Tab shortcut) */}
-                <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs">
+                <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm">
                   <div className="flex items-center justify-between mb-4">
                     <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
-                      <ShoppingBag className="h-5 w-5 text-emerald-600" />
+                      <ShoppingBag className="h-5 w-5 text-blue-600" />
                       ప్రముఖ సేవలు & ఉత్పత్తులు
                     </h3>
                     <button
                       type="button"
                       onClick={() => setActiveTab('services')}
-                      className="text-xs font-bold text-emerald-700 hover:underline flex items-center gap-1"
+                      className="text-xs font-bold text-blue-700 hover:underline flex items-center gap-1"
                     >
                       అన్నీ చూడండి <ArrowRight className="h-3 w-3" />
                     </button>
@@ -767,19 +776,19 @@ END:VCARD`
                     {catalogServices.slice(0, 2).map((item, idx) => (
                       <div key={idx} className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 flex flex-col justify-between">
                         <div>
-                          <div className="flex items-center justify-between mb-1">
+                          <div className="flex items-center justify-between gap-2 mb-1">
                             <span className="text-xs font-black text-slate-900">{item.title}</span>
-                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">{item.tag}</span>
+                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 shrink-0">{item.tag}</span>
                           </div>
                           <p className="text-[11px] text-slate-500 line-clamp-2">{item.desc}</p>
                         </div>
                         <div className="mt-3 pt-2 border-t border-slate-200/60 flex items-center justify-between">
-                          <span className="text-xs font-black text-emerald-700">{item.price}</span>
+                          <span className="text-xs font-black text-blue-700">{item.price}</span>
                           <a
                             href={`https://wa.me/91${whatsappNum}?text=${encodeURIComponent(`నమస్కారం! నాకు ${listing.title} లోని "${item.title}" (${item.price || ''}) గురించి వివరాలు కావాలి.`)}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-[11px] font-bold text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1 rounded-lg border border-emerald-200 flex items-center gap-1 transition shadow-2xs"
+                            className="text-[11px] font-bold text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1 rounded-lg border border-emerald-200 flex items-center gap-1 transition shadow-sm"
                           >
                             <MessageCircle className="h-3.5 w-3.5 text-emerald-600" /> వాట్సాప్ ఎంక్వైరీ
                           </a>
@@ -793,11 +802,11 @@ END:VCARD`
 
             {/* TAB 2: SERVICES & CATALOG */}
             {activeTab === 'services' && (
-              <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-4">
+              <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
                 <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                   <div>
                     <h2 className="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
-                      <ShoppingBag className="h-5 w-5 text-emerald-600" />
+                      <ShoppingBag className="h-5 w-5 text-blue-600" />
                       సేవలు & ఉత్పత్తుల జాబితా (Services & Catalog)
                     </h2>
                     <p className="text-xs text-slate-500 mt-0.5">
@@ -810,14 +819,14 @@ END:VCARD`
                   {catalogServices.map((item, idx) => (
                     <div
                       key={idx}
-                      className="p-4 rounded-2xl border border-slate-200 hover:border-emerald-300 hover:shadow-xs transition bg-white flex flex-col justify-between"
+                      className="p-4 rounded-2xl border border-slate-200 hover:border-blue-300 hover:shadow-sm transition bg-white flex flex-col justify-between"
                     >
                       <div>
                         <div className="flex items-center justify-between mb-1.5">
-                          <span className="text-xs font-black uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100">
+                          <span className="text-xs font-black uppercase tracking-wider text-blue-800 bg-blue-50 px-2 py-0.5 rounded-md border border-blue-100">
                             {item.tag}
                           </span>
-                          <span className="text-xs font-black text-emerald-700">{item.price}</span>
+                          <span className="text-xs font-black text-blue-700">{item.price}</span>
                         </div>
                         <h3 className="text-sm font-black text-slate-900 mt-2">{item.title}</h3>
                         <p className="text-xs text-slate-600 mt-1 leading-relaxed">{item.desc}</p>
@@ -842,11 +851,11 @@ END:VCARD`
 
             {/* TAB 3: PHOTO GALLERY */}
             {activeTab === 'gallery' && (
-              <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-4">
+              <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
                 <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                   <div>
                     <h2 className="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
-                      <Layers className="h-5 w-5 text-emerald-600" />
+                      <Layers className="h-5 w-5 text-blue-600" />
                       షాప్ &amp; స్టోర్‌ఫ్రంట్ ఫోటోలు (Photo Gallery)
                     </h2>
                     <p className="text-xs text-slate-500 mt-0.5">
@@ -857,23 +866,30 @@ END:VCARD`
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
                   {galleryPhotos.map((imgUrl, idx) => (
-                    <div
+                    <button
                       key={idx}
-                      onClick={() => setActivePhoto(imgUrl)}
-                      className="relative aspect-video rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 cursor-pointer group"
+                      type="button"
+                      onClick={() => {
+                        setActivePhotoError(false)
+                        setActivePhoto(imgUrl)
+                      }}
+                      className="relative aspect-video w-full rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 cursor-pointer group text-left"
                     >
                       <Image
-                        src={sanitizeImageUrl(imgUrl)}
+                        src={failedGalleryImages[idx] ? FALLBACK_GALLERY_IMAGE : sanitizeImageUrl(imgUrl)}
                         alt={`${listing.title} photo ${idx + 1}`}
                         fill
                         className="object-cover group-hover:scale-105 transition-transform duration-300"
+                        onError={() =>
+                          setFailedGalleryImages((prev) => (prev[idx] ? prev : { ...prev, [idx]: true }))
+                        }
                       />
                       <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
                         <span className="opacity-0 group-hover:opacity-100 text-white text-xs font-bold bg-black/60 px-2.5 py-1 rounded-lg transition-opacity">
                           పెద్దదిగా చూడండి
                         </span>
                       </div>
-                    </div>
+                    </button>
                   ))}
                 </div>
               </div>
@@ -881,10 +897,10 @@ END:VCARD`
 
             {/* TAB 4: CUSTOMER REVIEWS */}
             {activeTab === 'reviews' && (
-              <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-6">
+              <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-6">
                 
                 {/* Rating Overview Scorecard */}
-                <div className="bg-gradient-to-br from-emerald-50 via-white to-teal-50/60 p-5 rounded-3xl border border-emerald-200 flex flex-col sm:flex-row items-center justify-between gap-5">
+                <div className="bg-gradient-to-br from-blue-50 via-white to-amber-50/60 p-5 rounded-3xl border border-blue-200 flex flex-col sm:flex-row items-center justify-between gap-5">
                   <div className="text-center sm:text-left">
                     <div className="flex items-center justify-center sm:justify-start gap-2">
                       <span className="text-4xl font-black text-slate-900">4.9</span>
@@ -897,7 +913,7 @@ END:VCARD`
                         <span className="text-xs font-semibold text-slate-500 mt-0.5">52 కస్టమర్ రేటింగ్‌లు</span>
                       </div>
                     </div>
-                    <p className="text-xs text-emerald-800 font-bold mt-2">
+                    <p className="text-xs text-blue-800 font-bold mt-2">
                       ✅ 98% మంది కస్టమర్లు ఈ వ్యాపారాన్ని సిఫార్సు చేస్తున్నారు
                     </p>
                   </div>
@@ -905,7 +921,7 @@ END:VCARD`
                   <button
                     type="button"
                     onClick={() => setShowReviewModal(true)}
-                    className="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-5 rounded-2xl text-xs sm:text-sm shadow-sm transition cursor-pointer"
+                    className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-5 rounded-2xl text-xs sm:text-sm shadow-sm transition cursor-pointer"
                   >
                     <Star className="h-4 w-4 fill-white" />
                     <span>మీ రివ్యూ రాయండి</span>
@@ -917,14 +933,14 @@ END:VCARD`
                   <div className="flex items-center gap-3">
                     <span className="w-12 font-bold text-slate-600">5 Star</span>
                     <div className="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
-                      <div className="bg-emerald-500 h-full rounded-full" style={{ width: '88%' }} />
+                      <div className="bg-blue-600 h-full rounded-full" style={{ width: '88%' }} />
                     </div>
                     <span className="w-8 text-right font-semibold text-slate-500">88%</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <span className="w-12 font-bold text-slate-600">4 Star</span>
                     <div className="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
-                      <div className="bg-emerald-400 h-full rounded-full" style={{ width: '10%' }} />
+                      <div className="bg-blue-400 h-full rounded-full" style={{ width: '10%' }} />
                     </div>
                     <span className="w-8 text-right font-semibold text-slate-500">10%</span>
                   </div>
@@ -947,7 +963,7 @@ END:VCARD`
                     <div key={rev.id} className="p-4 rounded-2xl bg-slate-50/70 border border-slate-200/80 space-y-2">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <div className="h-8 w-8 rounded-full bg-emerald-100 text-emerald-800 font-black text-xs grid place-items-center">
+                          <div className="h-8 w-8 rounded-full bg-blue-100 text-blue-800 font-black text-xs grid place-items-center">
                             {rev.name.slice(0, 1)}
                           </div>
                           <div>
@@ -972,10 +988,10 @@ END:VCARD`
 
             {/* TAB 5: LOCATION & TIMINGS */}
             {activeTab === 'location' && (
-              <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-5">
+              <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
                 <div>
                   <h2 className="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
-                    <Compass className="h-5 w-5 text-emerald-600" />
+                    <Compass className="h-5 w-5 text-blue-600" />
                     లొకేషన్ &amp; పని వేళలు (Location & Timings)
                   </h2>
                   <p className="text-xs text-slate-500 mt-0.5">
@@ -986,7 +1002,7 @@ END:VCARD`
                 {/* Address Card */}
                 <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-start justify-between gap-4">
                   <div className="space-y-1">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-emerald-700 block">షాప్ చిరునామా</span>
+                    <span className="text-[10px] font-black uppercase tracking-wider text-blue-700 block">షాప్ చిరునామా</span>
                     <p className="text-xs text-slate-800 font-semibold leading-relaxed">
                       {listing.address || 'చౌటుప్పల్ టౌన్ & మండల్, యాదాద్రి భువనగిరి జిల్లా, తెలంగాణ 508252'}
                     </p>
@@ -1029,14 +1045,14 @@ END:VCARD`
           <div className="space-y-6">
             
             {/* DIRECT WHATSAPP INQUIRY CARD */}
-            <div className="bg-gradient-to-br from-emerald-50 via-white to-teal-50/60 rounded-3xl p-5 sm:p-6 text-slate-900 shadow-xs border border-emerald-200/80">
+            <div className="bg-gradient-to-br from-blue-50 via-white to-amber-50/50 rounded-3xl p-5 sm:p-6 text-slate-900 shadow-sm border border-blue-200/80">
               <div className="flex items-center gap-2">
                 <span className="grid h-8 w-8 place-items-center rounded-xl bg-emerald-100 text-emerald-700 border border-emerald-200">
                   <MessageCircle className="h-4 w-4" />
                 </span>
                 <div>
                   <h3 className="font-extrabold text-sm text-slate-900">తక్షణ వాట్సాప్ విచారణ</h3>
-                  <p className="text-[10px] text-emerald-700 font-semibold">డైరెక్ట్‌గా షాప్ యజమానికి చేరుతుంది</p>
+                  <p className="text-[10px] text-blue-700 font-semibold">డైరెక్ట్‌గా షాప్ యజమానికి చేరుతుంది</p>
                 </div>
               </div>
 
@@ -1046,12 +1062,12 @@ END:VCARD`
                   value={inquiryText}
                   onChange={(e) => setInquiryText(e.target.value)}
                   placeholder={`${listing.title} వారికి మీ ప్రశ్నను ఇక్కడ రాయండి (ధర, లభ్యత, సమయాలు)...`}
-                  className="w-full bg-white border border-emerald-200/90 rounded-2xl p-3 text-xs text-slate-900 placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition resize-none shadow-2xs"
+                  className="w-full bg-white border border-blue-200/90 rounded-2xl p-3 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition resize-none shadow-sm"
                 />
 
                 <button
                   type="submit"
-                  className="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-xs shadow-xs transition cursor-pointer"
+                  className="w-full flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold py-2.5 rounded-xl text-xs shadow-sm transition cursor-pointer"
                 >
                   <Send className="h-3.5 w-3.5" />
                   <span>వాట్సాప్‌లో సందేశం పంపండి</span>
@@ -1060,14 +1076,14 @@ END:VCARD`
             </div>
 
             {/* ADDRESS & CONTACT INFO */}
-            <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-4">
+            <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
               <h3 className="font-black text-sm text-slate-900 border-b border-slate-100 pb-2">
                 సంప్రదింపు వివరాలు (Contact)
               </h3>
 
               <div className="space-y-3 text-xs">
                 <div className="flex items-start gap-2.5">
-                  <MapPin className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <MapPin className="h-4 w-4 text-blue-600 shrink-0 mt-0.5" />
                   <div>
                     <span className="font-bold text-slate-900 block">చిరునామా</span>
                     <span className="text-slate-600 leading-relaxed block mt-0.5">
@@ -1098,7 +1114,7 @@ END:VCARD`
                   <Clock className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
                   <div>
                     <span className="font-bold text-slate-900 block">పని వేళలు</span>
-                    <span className="inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">
+                    <span className="inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-blue-800 border border-blue-200/70">
                       ఉదయం 9:00 - రాత్రి 9:00 (రోజూ)
                     </span>
                   </div>
@@ -1120,9 +1136,9 @@ END:VCARD`
 
             {/* VERIFIED PLATFORM BADGE (Controlled by Admin Settings - Defaults to OFF) */}
             {showOfficialGuarantee && (
-              <div className="bg-emerald-50/60 rounded-3xl p-5 border border-emerald-200 text-xs text-slate-700 space-y-2">
-                <div className="flex items-center gap-2 font-black text-emerald-950">
-                  <BadgeCheck className="h-5 w-5 text-emerald-600" />
+              <div className="bg-blue-50/60 rounded-3xl p-5 border border-blue-200 text-xs text-slate-700 space-y-2">
+                <div className="flex items-center gap-2 font-black text-blue-950">
+                  <BadgeCheck className="h-5 w-5 text-blue-600" />
                   <span>చౌటుప్పల్ అధికారిక గ్యారంటీ</span>
                 </div>
                 <p className="text-[11px] text-slate-600 leading-relaxed">
@@ -1135,11 +1151,11 @@ END:VCARD`
 
         {/* 5. SIMILAR / RELATED BUSINESSES IN CHOUTUPPAL */}
         {relatedListings.length > 0 && (
-          <div className="mt-8 bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs">
-            <div className="flex items-center justify-between mb-4 border-b border-slate-100 pb-3">
+          <div className="mt-8 bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4 border-b border-slate-100 pb-3">
               <div>
                 <h2 className="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
-                  <Sparkles className="h-5 w-5 text-emerald-600" />
+                  <Sparkles className="h-5 w-5 text-blue-600" />
                   ఇలాంటి ఇతర వ్యాపారాలు (Similar Businesses in Choutuppal)
                 </h2>
                 <p className="text-xs text-slate-500 mt-0.5">
@@ -1148,7 +1164,7 @@ END:VCARD`
               </div>
               <Link
                 href="/listings"
-                className="text-xs font-bold text-emerald-700 hover:underline flex items-center gap-1"
+                className="text-xs font-bold text-blue-700 hover:underline flex items-center gap-1"
               >
                 అన్నీ చూడండి <ArrowRight className="h-3 w-3" />
               </Link>
@@ -1158,20 +1174,22 @@ END:VCARD`
               {relatedListings.map((rel) => {
                 const relCover = rel.coverImage || 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=400&q=80'
                 const relCleanPhone = (rel.phone || '').replace(/\D/g, '')
-                const relWaNum = (rel.whatsapp || rel.phone || '9494348175').replace(/\D/g, '')
 
                 return (
                   <div
                     key={rel.id}
-                    className="group rounded-2xl border border-slate-200 bg-white hover:border-emerald-300 hover:shadow-md transition overflow-hidden flex flex-col justify-between"
+                    className="group rounded-2xl border border-slate-200 bg-white hover:border-blue-300 hover:shadow-md transition overflow-hidden flex flex-col justify-between"
                   >
                     <div>
                       <Link href={`/business/${rel.slug || rel.id}`} className="block relative aspect-video bg-slate-100 overflow-hidden">
                         <Image
-                          src={sanitizeImageUrl(relCover)}
+                          src={failedRelatedImages[rel.id] ? FALLBACK_GALLERY_IMAGE : sanitizeImageUrl(relCover)}
                           alt={rel.title}
                           fill
                           className="object-cover group-hover:scale-105 transition duration-300"
+                          onError={() =>
+                            setFailedRelatedImages((prev) => (prev[rel.id] ? prev : { ...prev, [rel.id]: true }))
+                          }
                         />
                         <span className="absolute top-2 left-2 bg-black/60 backdrop-blur-md text-white text-[10px] font-bold px-2 py-0.5 rounded">
                           {rel.villageName || 'చౌటుప్పల్'}
@@ -1179,11 +1197,11 @@ END:VCARD`
                       </Link>
 
                       <div className="p-3">
-                        <span className="text-[10px] font-black uppercase text-emerald-700 block">
+                        <span className="text-[10px] font-black uppercase text-blue-700 block">
                           {rel.categoryName || 'వ్యాపారం'}
                         </span>
                         <Link href={`/business/${rel.slug || rel.id}`} className="block mt-0.5">
-                          <h3 className="text-xs font-black text-slate-900 group-hover:text-emerald-700 transition truncate">
+                          <h3 className="text-xs font-black text-slate-900 group-hover:text-blue-700 transition truncate">
                             {rel.title}
                           </h3>
                         </Link>
@@ -1219,16 +1237,16 @@ END:VCARD`
         )}
 
         {/* 5b. CHOUTUPPAL APP OFFICIAL SOCIAL MEDIA & COMMUNITY (Listings End) */}
-        <div className="mt-8 rounded-3xl bg-gradient-to-br from-slate-900 via-emerald-950 to-teal-950 text-white p-6 sm:p-8 shadow-md border border-emerald-800/40 relative overflow-hidden">
+        <div className="mt-8 rounded-3xl bg-gradient-to-br from-blue-700 via-blue-600 to-amber-500 text-white p-6 sm:p-8 shadow-md relative overflow-hidden">
           <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="space-y-1.5 max-w-xl">
-              <span className="inline-flex items-center gap-1.5 text-emerald-400 text-xs font-bold uppercase tracking-wider bg-emerald-500/20 px-3 py-1 rounded-full border border-emerald-500/30">
+              <span className="inline-flex items-center gap-1.5 text-amber-100 text-xs font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full border border-white/25">
                 <span>🌐</span> చౌటుప్పల్ యాప్ అధికారిక సోషల్ మీడియా &amp; కమ్యూనిటీ
               </span>
               <h3 className="text-lg sm:text-xl font-black text-white">
                 చౌటుప్పల్ యాప్‌తో కనెక్ట్ అవ్వండి (Stay Connected)
               </h3>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              <p className="text-xs sm:text-sm text-blue-50 leading-relaxed">
                 మన చౌటుప్పల్ పట్టణ తాజా వార్తలు, ప్రముఖ వ్యాపార ఆఫర్లు, ఉద్యోగ అవకాశాలు &amp; అత్యవసర సమాచారం కోసం మా అధికారిక సోషల్ మీడియా ఛానల్స్‌ను ఫాలో అవ్వండి.
               </p>
             </div>
@@ -1262,7 +1280,7 @@ END:VCARD`
                 href="https://chat.whatsapp.com/ItRGBPJJQSZF6x40IozSJe"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 text-white font-bold text-xs hover:bg-blue-700 transition shadow-sm active:scale-95 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-blue-700 font-bold text-xs hover:bg-blue-50 transition shadow-sm active:scale-95 cursor-pointer"
               >
                 <span>కమ్యూనిటీ గ్రూప్</span>
               </a>
@@ -1271,66 +1289,20 @@ END:VCARD`
         </div>
       </div>
 
-      {/* 6. PERSISTENT STICKY BOTTOM QUICK-ACTION DOCK (Mobile & Desktop) */}
-      <div className="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/90 shadow-2xl py-2 px-3 sm:px-6">
-        <div className="mx-auto max-w-4xl flex items-center justify-between gap-2">
-          {/* CALL BUTTON */}
-          <a
-            href={`tel:${cleanPhone || '9441348175'}`}
-            className="flex-1 flex items-center justify-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white font-black py-2.5 px-2 sm:px-4 rounded-2xl text-xs sm:text-sm shadow-sm transition"
-          >
-            <PhoneCall className="h-4 w-4 shrink-0" />
-            <span>కాల్ చేయండి</span>
-          </a>
-
-          {/* WHATSAPP BUTTON */}
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex-1 flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black py-2.5 px-2 sm:px-4 rounded-2xl text-xs sm:text-sm shadow-sm transition"
-          >
-            <MessageCircle className="h-4 w-4 shrink-0" />
-            <span>వాట్సాప్</span>
-          </a>
-
-          {/* DIRECTIONS BUTTON */}
-          <a
-            href={getDirectionsUrl()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden xs:flex flex-1 items-center justify-center gap-1.5 bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-bold py-2.5 px-2 sm:px-4 rounded-2xl text-xs sm:text-sm shadow-2xs transition"
-          >
-            <Navigation className="h-4 w-4 text-indigo-600 shrink-0" />
-            <span>రూట్ మ్యాప్</span>
-          </a>
-
-          {/* WHATSAPP RICH CARD SHARE BUTTON */}
-          <button
-            type="button"
-            onClick={handleWhatsAppShare}
-            className="flex-1 flex items-center justify-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 font-black py-2.5 px-2 sm:px-4 rounded-2xl text-xs sm:text-sm shadow-2xs transition cursor-pointer"
-          >
-            <Share2 className="h-4 w-4 text-emerald-600 shrink-0" />
-            <span>కార్డ్ షేర్</span>
-          </button>
-        </div>
-      </div>
-
       {/* 7. WRITE A REVIEW MODAL */}
       {showReviewModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto"
           onClick={() => setShowReviewModal(false)}
         >
           <div
-            className="bg-white rounded-3xl p-5 sm:p-6 max-w-md w-full shadow-2xl relative my-8"
+            className="bg-white rounded-3xl p-5 sm:p-6 max-w-md w-full shadow-2xl relative my-8 max-h-[90dvh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <span className="p-1 rounded-lg bg-emerald-50 text-emerald-700">
-                  <Star className="h-4 w-4 fill-emerald-600 text-emerald-600" />
+                <span className="p-1 rounded-lg bg-blue-50 text-blue-700">
+                  <Star className="h-4 w-4 fill-amber-400 text-amber-500" />
                 </span>
                 <h4 className="text-sm font-bold text-slate-900">
                   {listing.title} కి మీ రివ్యూ రాయండి
@@ -1385,7 +1357,7 @@ END:VCARD`
                   value={reviewName}
                   onChange={(e) => setReviewName(e.target.value)}
                   placeholder="ఉదా: రమేష్ కుమార్"
-                  className="w-full bg-white border border-slate-300 rounded-xl p-2.5 text-xs text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
+                  className="w-full bg-white border border-slate-300 rounded-xl p-2.5 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600"
                 />
               </div>
 
@@ -1400,13 +1372,13 @@ END:VCARD`
                   value={reviewComment}
                   onChange={(e) => setReviewComment(e.target.value)}
                   placeholder="ఈ వ్యాపారం యొక్క సర్వీస్, క్వాలిటీ, ధరల గురించి మీ అభిప్రాయం రాయండి..."
-                  className="w-full bg-white border border-slate-300 rounded-xl p-2.5 text-xs text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 resize-none"
+                  className="w-full bg-white border border-slate-300 rounded-xl p-2.5 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 resize-none"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs transition shadow-sm cursor-pointer"
+                className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs transition shadow-sm cursor-pointer"
               >
                 రివ్యూ ప్రచురించండి (Publish Review)
               </button>
@@ -1418,16 +1390,16 @@ END:VCARD`
       {/* 8. QR CODE STANDEE MODAL */}
       {showQrModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto"
           onClick={() => setShowQrModal(false)}
         >
           <div
-            className="bg-white rounded-3xl p-4 sm:p-6 max-w-lg w-full shadow-2xl relative my-8"
+            className="bg-white rounded-3xl p-4 sm:p-6 max-w-lg w-full shadow-2xl relative my-8 max-h-[90dvh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <span className="p-1 rounded-lg bg-emerald-50 text-emerald-700">
+                <span className="p-1 rounded-lg bg-blue-50 text-blue-700">
                   <QrCode className="h-4 w-4" />
                 </span>
                 <h4 className="text-sm font-bold text-slate-900">
@@ -1446,11 +1418,11 @@ END:VCARD`
 
             <ShopQrStandee listing={listing} isStandalonePage={false} />
 
-            <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+            <div className="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
               <Link
                 href={`/business/${listing.slug || listing.id}/qr`}
                 target="_blank"
-                className="text-xs font-bold text-emerald-600 hover:text-emerald-700 hover:underline flex items-center gap-1"
+                className="text-xs font-bold text-blue-600 hover:text-blue-700 hover:underline flex items-center gap-1"
               >
                 <ExternalLink className="h-3.5 w-3.5" />
                 <span>పూర్తి పేజీలో ఓపెన్ చేయండి (Print View)</span>
@@ -1475,19 +1447,20 @@ END:VCARD`
           onClick={() => setActivePhoto(null)}
         >
           <div
-            className="relative max-w-3xl w-full max-h-[85vh] aspect-video"
+            className="relative max-w-4xl max-h-[85vh] flex items-center justify-center"
             onClick={(e) => e.stopPropagation()}
           >
-            <Image
-              src={sanitizeImageUrl(activePhoto)}
+            <img
+              src={activePhotoError ? FALLBACK_GALLERY_IMAGE : sanitizeImageUrl(activePhoto)}
               alt="Preview photo"
-              fill
-              className="object-contain"
+              onError={() => setActivePhotoError(true)}
+              className="max-h-[80vh] w-auto max-w-full rounded-2xl object-contain shadow-2xl"
             />
             <button
               type="button"
               onClick={() => setActivePhoto(null)}
               className="absolute top-2 right-2 p-2 bg-black/60 hover:bg-black/80 text-white rounded-full transition cursor-pointer"
+              aria-label="Close preview"
             >
               <X className="h-5 w-5" />
             </button>
@@ -1495,15 +1468,15 @@ END:VCARD`
         </div>
       )}
 
-      {/* 10. STICKY CALL & WHATSAPP FLOATING ACTION BAR (Always visible on mobile & desktop) */}
-      <div className="fixed bottom-0 inset-x-0 z-40 border-t border-slate-200/90 bg-white/95 backdrop-blur-md px-3 py-2.5 sm:px-6 shadow-[0_-8px_30px_rgba(0,0,0,0.12)]">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 sm:gap-3">
+      {/* 6. SINGLE PERSISTENT STICKY BOTTOM QUICK-ACTION DOCK (Mobile & Desktop) */}
+      <div className="fixed bottom-0 inset-x-0 z-40 border-t border-slate-200/90 bg-white/95 backdrop-blur-md px-3 pt-2.5 pb-safe sm:px-6 shadow-[0_-8px_30px_rgba(0,0,0,0.12)]">
+        <div className="mx-auto flex max-w-4xl items-center justify-between gap-2 pb-2">
           {/* Quick Call Button */}
           <a
             href={`tel:${cleanPhone || '9441348175'}`}
-            className="flex-1 flex items-center justify-center gap-2 h-12 px-3 sm:px-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-sm sm:text-base shadow-md active:scale-95 transition"
+            className="flex-1 flex items-center justify-center gap-1.5 h-11 px-3 sm:px-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-sm active:scale-95 transition"
           >
-            <PhoneCall className="h-5 w-5 animate-pulse" />
+            <PhoneCall className="h-4 w-4 shrink-0" />
             <span>కాల్ చేయండి</span>
           </a>
 
@@ -1512,33 +1485,34 @@ END:VCARD`
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 flex items-center justify-center gap-2 h-12 px-3 sm:px-4 rounded-2xl bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold text-sm sm:text-base shadow-md active:scale-95 transition"
+            className="flex-1 flex items-center justify-center gap-1.5 h-11 px-3 sm:px-4 rounded-2xl bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold text-xs sm:text-sm shadow-sm active:scale-95 transition"
           >
-            <MessageCircle className="h-5 w-5" />
-            <span>వాట్సాప్ చాట్</span>
+            <MessageCircle className="h-4 w-4 shrink-0" />
+            <span>వాట్సాప్</span>
           </a>
-
-          {/* Save Contact vCard */}
-          <button
-            type="button"
-            onClick={handleSaveContact}
-            className="flex items-center justify-center h-12 px-3 sm:px-4 rounded-2xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 font-bold text-xs sm:text-sm active:scale-95 transition shrink-0 cursor-pointer"
-            title="కాంటాక్ట్ మొబైల్ లో సేవ్ చేయండి"
-          >
-            <UserPlus className="h-5 w-5 text-emerald-600 sm:mr-1.5" />
-            <span className="hidden sm:inline">సేవ్ కాంటాక్ట్</span>
-          </button>
 
           {/* Map Directions */}
           <a
             href={getDirectionsUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center h-12 w-12 rounded-2xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 active:scale-95 transition shrink-0"
+            className="flex items-center justify-center gap-1.5 h-11 px-3 sm:px-4 rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs sm:text-sm shadow-sm active:scale-95 transition shrink-0"
             title="గూగుల్ మ్యాప్స్ లొకేషన్"
           >
-            <Navigation className="h-5 w-5 text-blue-600" />
+            <Navigation className="h-4 w-4 text-blue-600 shrink-0" />
+            <span className="hidden sm:inline">రూట్ మ్యాప్</span>
           </a>
+
+          {/* Save Contact vCard */}
+          <button
+            type="button"
+            onClick={handleSaveContact}
+            className="flex items-center justify-center gap-1.5 h-11 px-3 sm:px-4 rounded-2xl border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold text-xs sm:text-sm shadow-sm active:scale-95 transition shrink-0 cursor-pointer"
+            title="కాంటాక్ట్ మొబైల్ లో సేవ్ చేయండి"
+          >
+            <UserPlus className="h-4 w-4 text-amber-600 shrink-0" />
+            <span className="hidden sm:inline">సేవ్</span>
+          </button>
         </div>
       </div>
     </div>

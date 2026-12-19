@@ -396,7 +396,7 @@ export function StoriesRail({ stories, viewer }: StoriesRailProps) {
           className="mr-2 flex shrink-0 flex-col items-center group cursor-pointer"
           aria-label="Add your story"
         >
-          <span className="relative grid h-16 w-16 place-items-center rounded-full border-2 border-dashed border-emerald-400 bg-emerald-50/60 text-emerald-600 transition group-hover:border-emerald-600 group-hover:scale-105 shadow-xs">
+          <span className="relative grid h-16 w-16 place-items-center rounded-full border-2 border-dashed border-emerald-400 bg-emerald-50/60 text-emerald-600 transition group-hover:border-emerald-600 group-hover:scale-105 shadow-sm">
             <Plus className="h-6 w-6" />
           </span>
           <span className="mt-1 w-16 truncate text-center text-xs font-bold text-slate-700">
@@ -413,7 +413,7 @@ export function StoriesRail({ stories, viewer }: StoriesRailProps) {
               onClick={() => setViewerIndex(index)}
               className="flex shrink-0 flex-col items-center group cursor-pointer"
             >
-              <div className="relative p-0.5 rounded-full bg-gradient-to-tr from-amber-400 via-emerald-500 to-teal-500 group-hover:scale-105 transition shadow-xs">
+              <div className="relative p-0.5 rounded-full bg-gradient-to-tr from-amber-400 via-emerald-500 to-teal-500 group-hover:scale-105 transition shadow-sm">
                 <div className="relative h-16 w-16 rounded-full overflow-hidden border-2 border-white bg-slate-100">
                   <Image
                     src={

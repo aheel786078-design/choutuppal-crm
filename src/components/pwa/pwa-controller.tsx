@@ -184,7 +184,7 @@ export function PWAController() {
     <>
       {/* 1. High-Converting Mobile Install Floating Banner (Android / Desktop Chrome) */}
       {showInstallBanner && !isStandalone && (
-        <div className="fixed bottom-20 left-4 right-4 z-50 max-w-md mx-auto animate-in slide-in-from-bottom duration-300">
+        <div className="fixed bottom-20 left-3 right-3 md:bottom-6 md:left-4 md:right-4 z-50 max-w-md mx-auto animate-in slide-in-from-bottom duration-300 print:hidden">
           <div className="bg-slate-950/95 backdrop-blur-md text-white rounded-2xl p-3.5 shadow-2xl border border-blue-500/30 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-11 h-11 rounded-xl bg-white p-1 shrink-0 shadow-md overflow-hidden">
@@ -199,7 +199,7 @@ export function PWAController() {
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
                   <h4 className="text-xs font-black tracking-tight text-white truncate">చౌటుప్పల్ యాప్</h4>
-                  <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-amber-500 text-slate-950">
+                  <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-500 text-slate-950 shrink-0">
                     ఆఫీషియల్
                   </span>
                 </div>
@@ -231,7 +231,7 @@ export function PWAController() {
 
       {/* 2. iOS Safari Add to Home Screen Tip */}
       {showIOSPrompt && !isStandalone && (
-        <div className="fixed bottom-20 left-4 right-4 z-50 max-w-sm mx-auto animate-in slide-in-from-bottom duration-300">
+        <div className="fixed bottom-20 left-3 right-3 md:bottom-6 md:left-4 md:right-4 z-50 max-w-sm mx-auto animate-in slide-in-from-bottom duration-300 print:hidden">
           <div className="bg-slate-900/95 backdrop-blur-md text-white rounded-2xl p-3.5 shadow-2xl border border-slate-700 text-xs flex items-start justify-between gap-3">
             <div className="flex items-start gap-2.5">
               <Smartphone className="w-5 h-5 text-blue-400 shrink-0 mt-0.5" />
@@ -260,7 +260,7 @@ export function PWAController() {
           onClick={(e) => {
             if (e.target === e.currentTarget) setShowPermissionsModal(false)
           }}
-          className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-in fade-in duration-200 print:hidden"
         >
           <div className="bg-white rounded-t-3xl sm:rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-5 relative overflow-hidden max-h-[88vh] overflow-y-auto">
             <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-blue-600 via-indigo-600 to-amber-500" />

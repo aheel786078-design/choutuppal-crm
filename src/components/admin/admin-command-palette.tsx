@@ -36,6 +36,8 @@ import {
   FileCheck,
   ShieldCheck,
   Search,
+  Workflow,
+  Zap,
 } from 'lucide-react'
 
 interface NavCommand {
@@ -64,7 +66,9 @@ const COMMAND_ROUTES: NavCommand[] = [
   { label: 'Broadcast Campaigns', href: '/admin/broadcasts', keywords: ['bulk messaging', 'marketing', 'sms', 'announcements'], icon: Send, group: 'CRM & Messaging' },
 
   // Automations & WhatsApp
+  { label: 'Flows Builder (Canvas)', href: '/admin/flows', keywords: ['flows', 'canvas', 'builder', 'nodes', 'whatsapp'], icon: Workflow, group: 'Automation & Network' },
   { label: 'WhatsApp Bot & Flows', href: '/admin/crm-flows', keywords: ['bot', 'flows', 'interactive', 'cards', 'menu'], icon: GitBranch, group: 'Automation & Network' },
+  { label: 'Automations (Rules Engine)', href: '/admin/automations', keywords: ['automations', 'rules', 'triggers', 'auto-reply'], icon: Zap, group: 'Automation & Network' },
   { label: 'Visual Flow Canvas (CRM)', href: '/crm/flows', keywords: ['builder', 'node', 'editor', 'logic'], icon: Sparkles, group: 'Automation & Network' },
   { label: 'Franchise Network', href: '/admin/franchise', keywords: ['tenants', 'territories', 'zones', 'mandal'], icon: Globe2, group: 'Automation & Network' },
   { label: 'Franchise Staff & Roles', href: '/admin/staff', keywords: ['rbac', 'users', 'permissions', 'team', 'employees'], icon: Users, group: 'Automation & Network' },
@@ -196,12 +200,12 @@ export function AdminCommandPalette() {
         })}
       </CommandList>
 
-      <div className="px-4 py-2 bg-slate-50 border-t border-slate-200 text-[11px] text-slate-500 flex items-center justify-between">
+      <div className="px-4 py-2 bg-slate-50 border-t border-slate-200 text-[11px] text-slate-600 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <span>Navigate with <kbd className="font-mono text-slate-400 font-semibold">↑</kbd> <kbd className="font-mono text-slate-400 font-semibold">↓</kbd></span>
-          <span>Select with <kbd className="font-mono text-slate-400 font-semibold">↵</kbd></span>
+          <span>Navigate with <kbd className="font-mono text-slate-700 font-semibold">↑</kbd> <kbd className="font-mono text-slate-700 font-semibold">↓</kbd></span>
+          <span>Select with <kbd className="font-mono text-slate-700 font-semibold">↵</kbd></span>
         </div>
-        <span className="text-emerald-400 font-medium">Choutuppal Admin Palette</span>
+        <span className="text-emerald-700 font-semibold">Choutuppal Admin Palette</span>
       </div>
     </CommandDialog>
   )

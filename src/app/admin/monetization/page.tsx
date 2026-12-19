@@ -21,6 +21,12 @@ import {
 } from 'lucide-react'
 import { AdminHeader } from '@/components/admin/admin-header'
 
+function formatMonetizationLabel(val: string) {
+  return (val || '')
+    .replace(/_/g, ' ')
+    .replace(/\b\w/g, (c) => c.toUpperCase())
+}
+
 export default function MonetizationAdminPage() {
   const [activeTab, setActiveTab] = useState<'plans' | 'subscriptions' | 'promotions' | 'orders'>('plans')
   const [loading, setLoading] = useState(true)
@@ -224,7 +230,10 @@ export default function MonetizationAdminPage() {
 
   return (
     <div className="min-h-screen bg-slate-50 pb-16">
-      <AdminHeader title="Monetization & Plans" />
+      <AdminHeader
+        title="Monetization & Plans"
+        subtitle="Manage listing subscription plans, featured promotions, and offline payment verification"
+      />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
         {/* Top Summary Cards */}
@@ -295,7 +304,7 @@ export default function MonetizationAdminPage() {
 
         {/* Tab Controls & Actions */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-3">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => setActiveTab('plans')}
               className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
@@ -338,7 +347,7 @@ export default function MonetizationAdminPage() {
             </button>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => setShowGrantSubModal(true)}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold rounded-lg shadow-sm"
@@ -462,7 +471,7 @@ export default function MonetizationAdminPage() {
                                   : 'bg-rose-100 text-rose-700'
                               }`}
                             >
-                              {isExpired ? 'expired' : sub.status}
+                              {isExpired ? 'Expired' : formatMonetizationLabel(sub.status)}
                             </span>
                           </td>
                           <td className="px-4 py-3 text-xs">{new Date(sub.startsAt).toLocaleDateString()}</td>
@@ -529,7 +538,7 @@ export default function MonetizationAdminPage() {
                                   : 'bg-slate-100 text-slate-700'
                               }`}
                             >
-                              {isExpired ? 'expired' : promo.status}
+                              {isExpired ? 'Expired' : formatMonetizationLabel(promo.status)}
                             </span>
                           </td>
                           <td className="px-4 py-3 text-xs">{new Date(promo.startsAt).toLocaleDateString()}</td>
@@ -591,7 +600,7 @@ export default function MonetizationAdminPage() {
                                 : 'bg-rose-100 text-rose-700'
                             }`}
                           >
-                            {order.status}
+                            {formatMonetizationLabel(order.status)}
                           </span>
                         </td>
                         <td className="px-4 py-3 text-xs">{new Date(order.createdAt).toLocaleDateString()}</td>

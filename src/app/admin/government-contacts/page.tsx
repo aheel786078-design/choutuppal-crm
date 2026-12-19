@@ -382,24 +382,24 @@ export default function GovernmentContactsAdminPage() {
       <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
         {/* TOP STATUS ALERTS */}
         {errorMsg && (
-          <div className="bg-red-500/10 border border-red-500/30 rounded-xl p-3.5 flex items-center justify-between text-red-300 text-sm">
+          <div className="bg-red-50 border border-red-200 rounded-xl p-3.5 flex items-center justify-between text-red-800 text-sm">
             <div className="flex items-center gap-2">
-              <AlertCircle className="h-4 w-4 shrink-0" />
+              <AlertCircle className="h-4 w-4 shrink-0 text-red-600" />
               <span>{errorMsg}</span>
             </div>
-            <button onClick={() => setErrorMsg(null)} className="text-red-400 hover:text-red-200">
+            <button onClick={() => setErrorMsg(null)} className="text-red-600 hover:text-red-900">
               <X className="h-4 w-4" />
             </button>
           </div>
         )}
 
         {actionSuccessMsg && (
-          <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-3.5 flex items-center justify-between text-emerald-300 text-sm">
+          <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 flex items-center justify-between text-emerald-800 text-sm">
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 shrink-0" />
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
               <span>{actionSuccessMsg}</span>
             </div>
-            <button onClick={() => setActionSuccessMsg(null)} className="text-emerald-400 hover:text-emerald-200">
+            <button onClick={() => setActionSuccessMsg(null)} className="text-emerald-600 hover:text-emerald-900">
               <X className="h-4 w-4" />
             </button>
           </div>
@@ -407,7 +407,7 @@ export default function GovernmentContactsAdminPage() {
 
         {/* METRICS CARDS */}
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-3.5 shadow-xs">
+          <div className="bg-white border border-slate-200/80 rounded-2xl p-3.5 shadow-sm">
             <div className="flex items-center justify-between text-slate-500 text-xs font-semibold">
               <span>Total Contacts</span>
               <Landmark className="h-4 w-4 text-emerald-600" />
@@ -415,7 +415,7 @@ export default function GovernmentContactsAdminPage() {
             <p className="mt-2 text-2xl font-black text-slate-900">{stats.total}</p>
           </div>
 
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-3.5 shadow-xs">
+          <div className="bg-white border border-slate-200/80 rounded-2xl p-3.5 shadow-sm">
             <div className="flex items-center justify-between text-emerald-600 text-xs font-semibold">
               <span>Published Live</span>
               <CheckCircle2 className="h-4 w-4" />
@@ -423,7 +423,7 @@ export default function GovernmentContactsAdminPage() {
             <p className="mt-2 text-2xl font-black text-emerald-700">{stats.published}</p>
           </div>
 
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-3.5 shadow-xs">
+          <div className="bg-white border border-slate-200/80 rounded-2xl p-3.5 shadow-sm">
             <div className="flex items-center justify-between text-blue-600 text-xs font-semibold">
               <span>Verified</span>
               <ShieldCheck className="h-4 w-4" />
@@ -431,7 +431,7 @@ export default function GovernmentContactsAdminPage() {
             <p className="mt-2 text-2xl font-black text-blue-700">{stats.verified}</p>
           </div>
 
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-3.5 shadow-xs">
+          <div className="bg-white border border-slate-200/80 rounded-2xl p-3.5 shadow-sm">
             <div className="flex items-center justify-between text-amber-600 text-xs font-semibold">
               <span>Pending Review</span>
               <Clock className="h-4 w-4" />
@@ -439,7 +439,7 @@ export default function GovernmentContactsAdminPage() {
             <p className="mt-2 text-2xl font-black text-amber-700">{stats.pending}</p>
           </div>
 
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-3.5 shadow-xs">
+          <div className="bg-white border border-slate-200/80 rounded-2xl p-3.5 shadow-sm">
             <div className="flex items-center justify-between text-red-600 text-xs font-semibold">
               <span>Overdue Check</span>
               <AlertTriangle className="h-4 w-4" />
@@ -447,7 +447,7 @@ export default function GovernmentContactsAdminPage() {
             <p className="mt-2 text-2xl font-black text-red-700">{stats.overdue}</p>
           </div>
 
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-3.5 shadow-xs">
+          <div className="bg-white border border-slate-200/80 rounded-2xl p-3.5 shadow-sm">
             <div className="flex items-center justify-between text-rose-600 text-xs font-semibold">
               <span>Emergency 24x7</span>
               <Flame className="h-4 w-4" />
@@ -457,7 +457,7 @@ export default function GovernmentContactsAdminPage() {
         </div>
 
         {/* CONTROLS & FILTER BAR */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-xs">
+        <div className="bg-white border border-slate-200/80 rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-sm">
           {/* Status Tabs */}
           <div className="flex flex-wrap gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/60 text-xs">
             {['all', 'published', 'verified', 'pending_verification', 'draft', 'archived'].map((st) => (
@@ -465,7 +465,7 @@ export default function GovernmentContactsAdminPage() {
                 key={st}
                 onClick={() => setStatusFilter(st)}
                 className={`px-3 py-1.5 rounded-lg font-semibold capitalize transition cursor-pointer ${
-                  statusFilter === st ? 'bg-emerald-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                  statusFilter === st ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 {st.replace('_', ' ')}
@@ -474,19 +474,19 @@ export default function GovernmentContactsAdminPage() {
           </div>
 
           {/* Action Buttons */}
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => {
                 resetForm()
                 setShowAddModal(true)
               }}
-              className="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition shadow-xs cursor-pointer"
+              className="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition shadow-sm cursor-pointer"
             >
               <Plus className="h-4 w-4" /> Add Contact
             </button>
             <button
               onClick={handleExportCsv}
-              className="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold text-xs px-3 py-2 rounded-xl transition shadow-2xs cursor-pointer"
+              className="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold text-xs px-3 py-2 rounded-xl transition shadow-sm cursor-pointer"
               title="Export all contacts to CSV"
             >
               <Download className="h-4 w-4 text-slate-500" /> Export CSV
@@ -497,7 +497,7 @@ export default function GovernmentContactsAdminPage() {
                 setImportResult(null)
                 setShowImportModal(true)
               }}
-              className="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold text-xs px-3 py-2 rounded-xl transition shadow-2xs cursor-pointer"
+              className="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold text-xs px-3 py-2 rounded-xl transition shadow-sm cursor-pointer"
               title="Import contacts from CSV"
             >
               <Upload className="h-4 w-4 text-slate-500" /> Import CSV
@@ -505,7 +505,7 @@ export default function GovernmentContactsAdminPage() {
             <button
               onClick={fetchData}
               disabled={loading}
-              className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 rounded-xl transition shadow-2xs cursor-pointer"
+              className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 rounded-xl transition shadow-sm cursor-pointer"
               title="Refresh data"
             >
               <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
@@ -515,21 +515,21 @@ export default function GovernmentContactsAdminPage() {
 
         {/* SEARCH & DROPDOWN FILTERS */}
         <form onSubmit={handleSearchSubmit} className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          <div className="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-800 shadow-2xs">
+          <div className="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-800 shadow-sm">
             <Search className="h-4 w-4 text-slate-400 shrink-0" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by name, designation, phone, or office..."
-              className="w-full text-xs bg-transparent focus:outline-hidden"
+              className="w-full text-xs bg-transparent focus:outline-none"
             />
           </div>
 
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="bg-white border border-slate-200 text-slate-800 rounded-xl px-3 py-2 text-xs focus:outline-hidden font-medium shadow-2xs"
+            className="bg-white border border-slate-200 text-slate-800 rounded-xl px-3 py-2 text-xs focus:outline-none font-medium shadow-sm"
           >
             <option value="all">All Categories</option>
             {GOVT_CONTACT_CATEGORIES.map((c) => (
@@ -542,7 +542,7 @@ export default function GovernmentContactsAdminPage() {
           <select
             value={villageFilter}
             onChange={(e) => setVillageFilter(e.target.value)}
-            className="bg-white border border-slate-200 text-slate-800 rounded-xl px-3 py-2 text-xs focus:outline-hidden font-medium shadow-2xs"
+            className="bg-white border border-slate-200 text-slate-800 rounded-xl px-3 py-2 text-xs focus:outline-none font-medium shadow-sm"
           >
             <option value="all">All Villages (Mandal-Wide)</option>
             {CHOUTUPPAL_MANDAL_VILLAGES.map((v) => (
@@ -554,7 +554,7 @@ export default function GovernmentContactsAdminPage() {
         </form>
 
         {/* DATA TABLE */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-xs">
+        <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs text-slate-700 border-collapse">
               <thead className="bg-slate-50 text-slate-500 uppercase text-[10px] font-bold tracking-wider border-b border-slate-200">
@@ -588,33 +588,33 @@ export default function GovernmentContactsAdminPage() {
                     const isOverdue = c.verificationDueAt && new Date(c.verificationDueAt) <= new Date()
 
                     return (
-                      <tr key={c.id} className="hover:bg-slate-700/40 transition">
+                      <tr key={c.id} className="hover:bg-slate-50 transition">
                         <td className="px-4 py-3.5">
-                          <div className="font-bold text-white text-xs flex items-center gap-1.5">
+                          <div className="font-bold text-slate-900 text-xs flex items-center gap-1.5">
                             {c.isEmergency && (
-                              <span className="p-0.5 rounded bg-red-500/20 text-red-400" title="Emergency Service">
+                              <span className="p-0.5 rounded bg-red-50 text-red-600 border border-red-200" title="Emergency Service">
                                 <AlertTriangle className="h-3 w-3" />
                               </span>
                             )}
                             <span>{c.name}</span>
                           </div>
-                          <div className="text-[11px] text-slate-400">{c.designation}</div>
+                          <div className="text-[11px] text-slate-600">{c.designation}</div>
                         </td>
 
                         <td className="px-3 py-3.5">
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-blue-300 bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 rounded-md">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">
                             {catMeta ? catMeta.name.split(' ')[0] : c.category}
                           </span>
                         </td>
 
-                        <td className="px-3 py-3.5 text-[11px] text-slate-300">
-                          <div>{c.village || 'Choutuppal'}</div>
-                          <div className="text-[10px] text-slate-400">{c.district}</div>
+                        <td className="px-3 py-3.5 text-[11px] text-slate-700">
+                          <div className="font-medium">{c.village || 'Choutuppal'}</div>
+                          <div className="text-[10px] text-slate-500">{c.district}</div>
                         </td>
 
                         <td className="px-3 py-3.5">
                           {c.phoneNumber ? (
-                            <div className="font-mono text-emerald-400 font-bold text-xs flex items-center gap-1">
+                            <div className="font-mono text-emerald-700 font-bold text-xs flex items-center gap-1">
                               <Phone className="h-3 w-3" /> {c.phoneNumber}
                             </div>
                           ) : (
@@ -625,17 +625,17 @@ export default function GovernmentContactsAdminPage() {
                         <td className="px-3 py-3.5">
                           {c.status === 'verified' || c.status === 'published' ? (
                             isOverdue ? (
-                              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-red-300 bg-red-500/10 border border-red-500/30 px-2 py-0.5 rounded-full">
-                                <AlertTriangle className="h-2.5 w-2.5 text-red-400" /> Overdue Review
+                              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-red-700 bg-red-50 border border-red-200 px-2 py-0.5 rounded-full">
+                                <AlertTriangle className="h-2.5 w-2.5 text-red-600" /> Overdue Review
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded-full">
-                                <ShieldCheck className="h-2.5 w-2.5 text-emerald-400" /> Verified
+                              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                                <ShieldCheck className="h-2.5 w-2.5 text-emerald-600" /> Verified
                               </span>
                             )
                           ) : (
-                            <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded-full">
-                              <Clock className="h-2.5 w-2.5 text-amber-400" /> Pending Review
+                            <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">
+                              <Clock className="h-2.5 w-2.5 text-amber-600" /> Pending Review
                             </span>
                           )}
                         </td>
@@ -644,14 +644,14 @@ export default function GovernmentContactsAdminPage() {
                           <span
                             className={`inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full capitalize ${
                               c.status === 'published'
-                                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                                ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
                                 : c.status === 'verified'
-                                ? 'bg-blue-500/20 text-blue-300 border border-blue-500/40'
+                                ? 'bg-blue-50 text-blue-800 border border-blue-200'
                                 : c.status === 'pending_verification'
-                                ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
+                                ? 'bg-amber-50 text-amber-800 border border-amber-200'
                                 : c.status === 'draft'
-                                ? 'bg-slate-600/30 text-slate-300 border border-slate-600'
-                                : 'bg-rose-900/30 text-rose-300 border border-rose-800'
+                                ? 'bg-slate-100 text-slate-700 border border-slate-200'
+                                : 'bg-rose-50 text-rose-800 border border-rose-200'
                             }`}
                           >
                             {c.status.replace('_', ' ')}
@@ -662,7 +662,7 @@ export default function GovernmentContactsAdminPage() {
                           {/* Preview Public Card */}
                           <button
                             onClick={() => openPreviewModal(c)}
-                            className="p-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-300 transition"
+                            className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition"
                             title="Preview Public Card"
                           >
                             <Eye className="h-3.5 w-3.5" />
@@ -671,7 +671,7 @@ export default function GovernmentContactsAdminPage() {
                           {/* Edit Contact */}
                           <button
                             onClick={() => openEditModal(c)}
-                            className="p-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-blue-400 transition"
+                            className="p-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 transition"
                             title="Edit Details"
                           >
                             <Edit2 className="h-3.5 w-3.5" />
@@ -681,7 +681,7 @@ export default function GovernmentContactsAdminPage() {
                           {c.status !== 'verified' && c.status !== 'published' && (
                             <button
                               onClick={() => openVerifyModal(c)}
-                              className="p-1.5 rounded-lg bg-emerald-600/30 hover:bg-emerald-600 text-emerald-300 hover:text-white transition"
+                              className="p-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition"
                               title="Verify Official Source"
                             >
                               <ShieldCheck className="h-3.5 w-3.5" />
@@ -693,7 +693,7 @@ export default function GovernmentContactsAdminPage() {
                             onClick={() => handleTogglePublish(c)}
                             className={`p-1.5 rounded-lg transition ${
                               c.status === 'published'
-                                ? 'bg-amber-600/30 hover:bg-amber-600 text-amber-300 hover:text-white'
+                                ? 'bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200'
                                 : 'bg-emerald-600 hover:bg-emerald-500 text-white'
                             }`}
                             title={c.status === 'published' ? 'Unpublish' : 'Publish to Live Directory'}
@@ -705,7 +705,7 @@ export default function GovernmentContactsAdminPage() {
                           {c.status !== 'archived' && (
                             <button
                               onClick={() => handleArchive(c)}
-                              className="p-1.5 rounded-lg bg-slate-700 hover:bg-red-700 text-slate-400 hover:text-white transition"
+                              className="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition"
                               title="Archive Contact"
                             >
                               <Archive className="h-3.5 w-3.5" />
@@ -723,11 +723,11 @@ export default function GovernmentContactsAdminPage() {
 
         {/* MODAL: ADD / EDIT CONTACT */}
         {(showAddModal || showEditModal) && (
-          <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-            <div className="bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 max-w-2xl w-full p-6 shadow-2xl space-y-4 my-8">
+          <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+            <div className="bg-white border border-slate-200/80 rounded-2xl text-slate-900 max-w-2xl w-full p-6 shadow-2xl space-y-4 my-8">
               <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-                <h3 className="text-base font-bold text-white flex items-center gap-2">
-                  <Landmark className="h-5 w-5 text-blue-400" />
+                <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
+                  <Landmark className="h-5 w-5 text-blue-600" />
                   {showAddModal ? 'Add Government Contact' : 'Edit Government Contact'}
                 </h3>
                 <button
@@ -736,16 +736,16 @@ export default function GovernmentContactsAdminPage() {
                     setShowEditModal(false)
                     setDuplicateWarning(null)
                   }}
-                  className="text-slate-400 hover:text-white"
+                  className="text-slate-500 hover:text-slate-900 p-1 rounded-lg hover:bg-slate-100"
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
 
               {duplicateWarning && (
-                <div className="bg-amber-500/15 border border-amber-500/40 rounded-xl p-3 text-xs text-amber-300">
+                <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900">
                   <p className="font-bold flex items-center gap-1.5">
-                    <AlertTriangle className="h-4 w-4 text-amber-400" /> Potential Duplicate Detected:
+                    <AlertTriangle className="h-4 w-4 text-amber-600" /> Potential Duplicate Detected:
                   </p>
                   <p className="mt-1">
                     Existing contacts share this phone number or name/category:
@@ -757,7 +757,7 @@ export default function GovernmentContactsAdminPage() {
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-2 text-slate-300">
+                  <p className="mt-2 text-slate-700">
                     Review above to ensure you are not creating a duplicate official entry.
                   </p>
                 </div>
@@ -766,37 +766,37 @@ export default function GovernmentContactsAdminPage() {
               <form onSubmit={showAddModal ? handleCreateContact : handleUpdateContact} className="space-y-4 text-xs">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-slate-300 font-semibold mb-1">Official / Service Name *</label>
+                    <label className="block text-slate-700 font-semibold mb-1">Official / Service Name *</label>
                     <input
                       type="text"
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="e.g. Police Control Room / Tahsildar"
-                      className="w-full bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 px-3 py-2 text-white focus:outline-hidden"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-xl shadow-sm text-slate-900 px-3 py-2 focus:outline-none focus:border-blue-500"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-slate-300 font-semibold mb-1">Designation / Role *</label>
+                    <label className="block text-slate-700 font-semibold mb-1">Designation / Role *</label>
                     <input
                       type="text"
                       required
                       value={formData.designation}
                       onChange={(e) => setFormData({ ...formData, designation: e.target.value })}
                       placeholder="e.g. Mandal Revenue Officer / CI of Police"
-                      className="w-full bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 px-3 py-2 text-white focus:outline-hidden"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-xl shadow-sm text-slate-900 px-3 py-2 focus:outline-none focus:border-blue-500"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-slate-300 font-semibold mb-1">Category *</label>
+                    <label className="block text-slate-700 font-semibold mb-1">Category *</label>
                     <select
                       value={formData.category}
                       onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                      className="w-full bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 px-3 py-2 text-white focus:outline-hidden"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-xl shadow-sm text-slate-900 px-3 py-2 focus:outline-none focus:border-blue-500"
                     >
                       {GOVT_CONTACT_CATEGORIES.map((cat) => (
                         <option key={cat.id} value={cat.id}>
@@ -807,48 +807,48 @@ export default function GovernmentContactsAdminPage() {
                   </div>
 
                   <div>
-                    <label className="block text-slate-300 font-semibold mb-1">Subcategory</label>
+                    <label className="block text-slate-700 font-semibold mb-1">Subcategory</label>
                     <input
                       type="text"
                       value={formData.subcategory}
                       onChange={(e) => setFormData({ ...formData, subcategory: e.target.value })}
                       placeholder="e.g. Traffic, Fire Safety, Land Records"
-                      className="w-full bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 px-3 py-2 text-white focus:outline-hidden"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-xl shadow-sm text-slate-900 px-3 py-2 focus:outline-none focus:border-blue-500"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-slate-300 font-semibold mb-1">Public Phone / Shortcode</label>
+                    <label className="block text-slate-700 font-semibold mb-1">Public Phone / Shortcode</label>
                     <input
                       type="text"
                       value={formData.phoneNumber}
                       onChange={(e) => setFormData({ ...formData, phoneNumber: e.target.value })}
                       placeholder="e.g. 112 / 100 / 9441348175"
-                      className="w-full bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 px-3 py-2 text-white focus:outline-hidden font-mono"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-xl shadow-sm text-slate-900 px-3 py-2 focus:outline-none focus:border-blue-500 font-mono"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-slate-300 font-semibold mb-1">Alternate Phone</label>
+                    <label className="block text-slate-700 font-semibold mb-1">Alternate Phone</label>
                     <input
                       type="text"
                       value={formData.alternatePhoneNumber}
                       onChange={(e) => setFormData({ ...formData, alternatePhoneNumber: e.target.value })}
                       placeholder="e.g. 08694-xxxxxx"
-                      className="w-full bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 px-3 py-2 text-white focus:outline-hidden font-mono"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-xl shadow-sm text-slate-900 px-3 py-2 focus:outline-none focus:border-blue-500 font-mono"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-slate-300 font-semibold mb-1">Village</label>
+                    <label className="block text-slate-700 font-semibold mb-1">Village</label>
                     <select
                       value={formData.village}
                       onChange={(e) => setFormData({ ...formData, village: e.target.value })}
-                      className="w-full bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 px-3 py-2 text-white focus:outline-hidden"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-xl shadow-sm text-slate-900 px-3 py-2 focus:outline-none focus:border-blue-500"
                     >
                       {CHOUTUPPAL_MANDAL_VILLAGES.map((v) => (
                         <option key={v} value={v}>
@@ -859,11 +859,11 @@ export default function GovernmentContactsAdminPage() {
                   </div>
 
                   <div>
-                    <label className="block text-slate-300 font-semibold mb-1">Availability</label>
+                    <label className="block text-slate-700 font-semibold mb-1">Availability</label>
                     <select
                       value={formData.availability}
                       onChange={(e) => setFormData({ ...formData, availability: e.target.value })}
-                      className="w-full bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 px-3 py-2 text-white focus:outline-hidden"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-xl shadow-sm text-slate-900 px-3 py-2 focus:outline-none focus:border-blue-500"
                     >
                       <option value="24x7">24x7 (Round the clock)</option>
                       <option value="office_hours">Office Hours (10 AM - 5 PM)</option>
@@ -873,23 +873,23 @@ export default function GovernmentContactsAdminPage() {
                 </div>
 
                 <div>
-                  <label className="block text-slate-300 font-semibold mb-1">Office Address</label>
+                  <label className="block text-slate-700 font-semibold mb-1">Office Address</label>
                   <input
                     type="text"
                     value={formData.officeAddress}
                     onChange={(e) => setFormData({ ...formData, officeAddress: e.target.value })}
                     placeholder="e.g. Near Bus Stand, Choutuppal, Yadadri Bhuvanagiri"
-                    className="w-full bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 px-3 py-2 text-white focus:outline-hidden"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl shadow-sm text-slate-900 px-3 py-2 focus:outline-none focus:border-blue-500"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-slate-300 font-semibold mb-1">Official Source Type</label>
+                    <label className="block text-slate-700 font-semibold mb-1">Official Source Type</label>
                     <select
                       value={formData.sourceType}
                       onChange={(e) => setFormData({ ...formData, sourceType: e.target.value })}
-                      className="w-full bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 px-3 py-2 text-white focus:outline-hidden"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-xl shadow-sm text-slate-900 px-3 py-2 focus:outline-none focus:border-blue-500"
                     >
                       <option value="official_website">Official Website (.gov.in / .nic.in)</option>
                       <option value="official_document">Official Gazette / Dept Order</option>
@@ -899,13 +899,13 @@ export default function GovernmentContactsAdminPage() {
                   </div>
 
                   <div>
-                    <label className="block text-slate-300 font-semibold mb-1">Official Source URL</label>
+                    <label className="block text-slate-700 font-semibold mb-1">Official Source URL</label>
                     <input
                       type="text"
                       value={formData.sourceUrl}
                       onChange={(e) => setFormData({ ...formData, sourceUrl: e.target.value })}
                       placeholder="e.g. https://112.gov.in"
-                      className="w-full bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 px-3 py-2 text-white focus:outline-hidden"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-xl shadow-sm text-slate-900 px-3 py-2 focus:outline-none focus:border-blue-500"
                     />
                   </div>
                 </div>
@@ -916,7 +916,7 @@ export default function GovernmentContactsAdminPage() {
                       type="checkbox"
                       checked={formData.isEmergency}
                       onChange={(e) => setFormData({ ...formData, isEmergency: e.target.checked })}
-                      className="rounded border-slate-600 bg-white text-red-500 focus:ring-0"
+                      className="rounded border-slate-300 bg-white text-red-500 focus:ring-0"
                     />
                     <span className="text-slate-900 font-semibold">Emergency 24x7 Helpline</span>
                   </label>
@@ -926,7 +926,7 @@ export default function GovernmentContactsAdminPage() {
                       type="checkbox"
                       checked={formData.isPublicContact}
                       onChange={(e) => setFormData({ ...formData, isPublicContact: e.target.checked })}
-                      className="rounded border-slate-600 bg-white text-blue-500 focus:ring-0"
+                      className="rounded border-slate-300 bg-white text-blue-500 focus:ring-0"
                     />
                     <span className="text-slate-900 font-semibold">Authorized for Public Release</span>
                   </label>
@@ -939,7 +939,7 @@ export default function GovernmentContactsAdminPage() {
                       setShowAddModal(false)
                       setShowEditModal(false)
                     }}
-                    className="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-slate-300 rounded-xl font-bold"
+                    className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 rounded-xl font-bold"
                   >
                     Cancel
                   </button>
@@ -959,29 +959,29 @@ export default function GovernmentContactsAdminPage() {
 
         {/* MODAL: VERIFY SOURCE */}
         {showVerifyModal && activeContact && (
-          <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 max-w-md w-full p-6 shadow-2xl space-y-4">
+          <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+            <div className="bg-white border border-slate-200/80 rounded-2xl text-slate-900 max-w-md w-full p-6 shadow-2xl space-y-4">
               <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-                <h3 className="text-base font-bold text-white flex items-center gap-2">
-                  <ShieldCheck className="h-5 w-5 text-emerald-400" />
+                <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
+                  <ShieldCheck className="h-5 w-5 text-emerald-600" />
                   Verify Contact Official Source
                 </h3>
-                <button onClick={() => setShowVerifyModal(false)} className="text-slate-400 hover:text-white">
+                <button onClick={() => setShowVerifyModal(false)} className="text-slate-500 hover:text-slate-900">
                   <X className="h-5 w-5" />
                 </button>
               </div>
 
-              <p className="text-xs text-slate-300">
-                To verify <strong className="text-white">{activeContact.name}</strong>, document the official government portal or authorized evidence before enabling publication.
+              <p className="text-xs text-slate-600">
+                To verify <strong className="text-slate-900">{activeContact.name}</strong>, document the official government portal or authorized evidence before enabling publication.
               </p>
 
               <form onSubmit={handleVerifyContact} className="space-y-3 text-xs">
                 <div>
-                  <label className="block text-slate-300 font-semibold mb-1">Source Type *</label>
+                  <label className="block text-slate-700 font-semibold mb-1">Source Type *</label>
                   <select
                     value={verifySourceType}
                     onChange={(e) => setVerifySourceType(e.target.value)}
-                    className="w-full bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 px-3 py-2 text-white focus:outline-hidden"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl shadow-sm text-slate-900 px-3 py-2 focus:outline-none focus:border-emerald-500"
                   >
                     <option value="official_website">Official Website (.gov.in)</option>
                     <option value="official_document">Official Gazette / Dept Order</option>
@@ -990,33 +990,33 @@ export default function GovernmentContactsAdminPage() {
                 </div>
 
                 <div>
-                  <label className="block text-slate-300 font-semibold mb-1">Official Source URL</label>
+                  <label className="block text-slate-700 font-semibold mb-1">Official Source URL</label>
                   <input
                     type="text"
                     value={verifySourceUrl}
                     onChange={(e) => setVerifySourceUrl(e.target.value)}
                     placeholder="https://fire.telangana.gov.in"
-                    className="w-full bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 px-3 py-2 text-white focus:outline-hidden"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl shadow-sm text-slate-900 px-3 py-2 focus:outline-none focus:border-emerald-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-slate-300 font-semibold mb-1">Source Reference / Citation</label>
+                  <label className="block text-slate-700 font-semibold mb-1">Source Reference / Citation</label>
                   <input
                     type="text"
                     value={verifySourceRef}
                     onChange={(e) => setVerifySourceRef(e.target.value)}
                     placeholder="e.g. Telangana State Fire Control Directory 2026"
-                    className="w-full bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 px-3 py-2 text-white focus:outline-hidden"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl shadow-sm text-slate-900 px-3 py-2 focus:outline-none focus:border-emerald-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-slate-300 font-semibold mb-1">Re-Verification Policy Window</label>
+                  <label className="block text-slate-700 font-semibold mb-1">Re-Verification Policy Window</label>
                   <select
                     value={verifyReviewDays}
                     onChange={(e) => setVerifyReviewDays(Number(e.target.value))}
-                    className="w-full bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 px-3 py-2 text-white focus:outline-hidden"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl shadow-sm text-slate-900 px-3 py-2 focus:outline-none focus:border-emerald-500"
                   >
                     <option value={90}>90 Days (Quarterly)</option>
                     <option value={180}>180 Days (Semi-Annual — Recommended)</option>
@@ -1028,7 +1028,7 @@ export default function GovernmentContactsAdminPage() {
                   <button
                     type="button"
                     onClick={() => setShowVerifyModal(false)}
-                    className="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-slate-300 rounded-xl font-bold"
+                    className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 rounded-xl font-bold"
                   >
                     Cancel
                   </button>
@@ -1048,13 +1048,13 @@ export default function GovernmentContactsAdminPage() {
 
         {/* MODAL: PREVIEW CARD */}
         {showPreviewModal && activeContact && (
-          <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 max-w-md w-full p-6 shadow-2xl space-y-4">
+          <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+            <div className="bg-white border border-slate-200/80 rounded-2xl text-slate-900 max-w-md w-full p-6 shadow-2xl space-y-4">
               <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-                <h3 className="text-base font-bold text-white flex items-center gap-2">
-                  <Eye className="h-5 w-5 text-blue-400" /> Public Card Preview
+                <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
+                  <Eye className="h-5 w-5 text-blue-600" /> Public Card Preview
                 </h3>
-                <button onClick={() => setShowPreviewModal(false)} className="text-slate-400 hover:text-white">
+                <button onClick={() => setShowPreviewModal(false)} className="text-slate-500 hover:text-slate-900">
                   <X className="h-5 w-5" />
                 </button>
               </div>
@@ -1121,29 +1121,29 @@ export default function GovernmentContactsAdminPage() {
         {/* IMPORT CSV MODAL */}
         {showImportModal && (
           <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-            <div className="bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 max-w-2xl w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
-              <div className="flex items-center justify-between border-b border-slate-200/60 pb-3">
+            <div className="bg-white border border-slate-200/80 rounded-2xl text-slate-900 max-w-2xl w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+              <div className="flex items-center justify-between border-b border-slate-200 pb-3">
                 <div className="flex items-center gap-2">
-                  <Upload className="h-5 w-5 text-blue-400" />
-                  <h3 className="font-bold text-base text-white">Import Government Contacts via CSV</h3>
+                  <Upload className="h-5 w-5 text-blue-600" />
+                  <h3 className="font-bold text-base text-slate-900">Import Government Contacts via CSV</h3>
                 </div>
-                <button onClick={() => setShowImportModal(false)} className="text-slate-400 hover:text-white">
+                <button onClick={() => setShowImportModal(false)} className="text-slate-500 hover:text-slate-900">
                   <X className="h-5 w-5" />
                 </button>
               </div>
 
               <form onSubmit={handleImportCsv} className="space-y-4 text-xs">
                 <div>
-                  <p className="text-slate-300 mb-2">
+                  <p className="text-slate-700 mb-2">
                     Paste raw CSV data or choose a CSV file. Supported columns:
                   </p>
-                  <code className="block bg-slate-50 p-2.5 rounded-lg text-[11px] text-slate-300 font-mono overflow-x-auto">
+                  <code className="block bg-slate-50 p-2.5 rounded-lg text-[11px] text-slate-700 border border-slate-200 font-mono overflow-x-auto">
                     name,designation,category,phone_number,village,office_address,office_hours,availability,is_emergency
                   </code>
                 </div>
 
                 <div>
-                  <label className="block text-slate-300 font-semibold mb-1">Upload CSV File</label>
+                  <label className="block text-slate-700 font-semibold mb-1">Upload CSV File</label>
                   <input
                     type="file"
                     accept=".csv,text/csv"
@@ -1157,30 +1157,30 @@ export default function GovernmentContactsAdminPage() {
                         reader.readAsText(file)
                       }
                     }}
-                    className="w-full text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-500 cursor-pointer"
+                    className="w-full text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-500 cursor-pointer"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-slate-300 font-semibold mb-1">Or Paste CSV Content</label>
+                  <label className="block text-slate-700 font-semibold mb-1">Or Paste CSV Content</label>
                   <textarea
                     rows={8}
                     value={csvInput}
                     onChange={(e) => setCsvInput(e.target.value)}
                     placeholder="name,designation,category,phone_number,village&#10;Sub Inspector,Police SI,police,9848012345,Choutuppal Town"
-                    className="w-full bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 p-3 text-slate-800 font-mono text-xs focus:ring-1 focus:ring-blue-500 focus:outline-hidden"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl shadow-sm p-3 text-slate-900 font-mono text-xs focus:ring-1 focus:ring-blue-500 focus:outline-none"
                   />
                 </div>
 
-                <div className="flex items-center gap-2 bg-slate-100 p-3 rounded-xl border border-slate-200/60">
+                <div className="flex items-center gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200">
                   <input
                     type="checkbox"
                     id="dryRunCheck"
                     checked={importDryRun}
                     onChange={(e) => setImportDryRun(e.target.checked)}
-                    className="rounded border-slate-600 text-blue-600 focus:ring-blue-500"
+                    className="rounded border-slate-300 text-blue-600 focus:ring-blue-500"
                   />
-                  <label htmlFor="dryRunCheck" className="text-slate-300 font-medium">
+                  <label htmlFor="dryRunCheck" className="text-slate-700 font-medium">
                     Dry Run validation only (simulate import without saving to store)
                   </label>
                 </div>
@@ -1190,8 +1190,8 @@ export default function GovernmentContactsAdminPage() {
                   <div
                     className={`p-3.5 rounded-xl border text-xs space-y-1.5 ${
                       importResult.errorCount > 0
-                        ? 'bg-amber-500/10 border-amber-500/30 text-amber-200'
-                        : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-200'
+                        ? 'bg-amber-50 border-amber-200 text-amber-900'
+                        : 'bg-emerald-50 border-emerald-200 text-emerald-900'
                     }`}
                   >
                     <p className="font-bold">{importResult.message}</p>
@@ -1200,7 +1200,7 @@ export default function GovernmentContactsAdminPage() {
                       {importResult.duplicateCount} | Errors: {importResult.errorCount}
                     </p>
                     {importResult.duplicateWarnings?.length > 0 && (
-                      <div className="mt-2 text-amber-300">
+                      <div className="mt-2 text-amber-800">
                         <p className="font-semibold">Duplicate Warnings:</p>
                         <ul className="list-disc pl-4 space-y-0.5">
                           {importResult.duplicateWarnings.slice(0, 5).map((w: any, idx: number) => (
@@ -1212,7 +1212,7 @@ export default function GovernmentContactsAdminPage() {
                       </div>
                     )}
                     {importResult.errors?.length > 0 && (
-                      <div className="mt-2 text-red-300">
+                      <div className="mt-2 text-red-700">
                         <p className="font-semibold">Row Errors:</p>
                         <ul className="list-disc pl-4 space-y-0.5">
                           {importResult.errors.slice(0, 5).map((err: any, idx: number) => (
@@ -1230,7 +1230,7 @@ export default function GovernmentContactsAdminPage() {
                   <button
                     type="button"
                     onClick={() => setShowImportModal(false)}
-                    className="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-slate-300 rounded-xl font-bold transition"
+                    className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 rounded-xl font-bold transition"
                   >
                     Close
                   </button>

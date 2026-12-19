@@ -142,12 +142,12 @@ export function FlowImportModal({ isOpen, onClose, onSuccess }: FlowImportModalP
         {/* Header */}
         <div className="p-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/80">
           <div className="flex items-center gap-2">
-            <div className="p-2 bg-blue-500/10 text-blue-400 rounded-lg border border-blue-500/20">
+            <div className="p-2 bg-blue-50 text-blue-700 rounded-lg border border-blue-200">
               <FileSpreadsheet className="w-5 h-5" />
             </div>
             <div>
               <h3 className="font-bold text-slate-900 text-sm">Import WhatsApp Flows from CSV</h3>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] text-slate-600">
                 Bulk upload conversational flows with Telugu Unicode &amp; interactive buttons (Zero Template Overwrite).
               </p>
             </div>
@@ -182,16 +182,16 @@ export function FlowImportModal({ isOpen, onClose, onSuccess }: FlowImportModalP
             {file ? (
               <div>
                 <p className="font-semibold text-slate-900">{file.name}</p>
-                <p className="text-[11px] text-emerald-400 mt-1">
+                <p className="text-[11px] text-emerald-700 font-medium mt-1">
                   ✓ {parsedFlows.length} Valid flow(s) parsed with Telugu Unicode preserved
                 </p>
               </div>
             ) : (
               <div>
-                <p className="font-medium text-slate-200">
-                  Click to select or drop <span className="text-blue-400 font-mono">sample_flows.csv</span>
+                <p className="font-medium text-slate-700">
+                  Click to select or drop <span className="text-blue-600 font-mono">sample_flows.csv</span>
                 </p>
-                <p className="text-[11px] text-slate-500 mt-1">
+                <p className="text-[11px] text-slate-600 mt-1">
                   Supports columns: name, trigger_type, trigger_keywords, initial_message, button_options, template_slug
                 </p>
               </div>
@@ -199,12 +199,12 @@ export function FlowImportModal({ isOpen, onClose, onSuccess }: FlowImportModalP
           </div>
 
           {/* Import Posture Selector */}
-          <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 text-slate-800 flex items-center justify-between">
+          <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 text-slate-800 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <Shield className="w-4 h-4 text-blue-400" />
+              <Shield className="w-4 h-4 text-blue-600" />
               <div>
                 <div className="text-slate-900 font-medium text-xs">Import Status Mode</div>
-                <div className="text-[10px] text-slate-400">
+                <div className="text-[10px] text-slate-600">
                   {importStatus === 'draft'
                     ? 'Safe Mode: Newly imported flows stay in draft until reviewed'
                     : 'Active Mode: Flows will immediately be eligible for WhatsApp triggers'}
@@ -217,8 +217,8 @@ export function FlowImportModal({ isOpen, onClose, onSuccess }: FlowImportModalP
                 onClick={() => handleStatusChange('draft')}
                 className={`px-3 py-1 rounded text-[11px] font-bold transition-all ${
                   importStatus === 'draft'
-                    ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30'
-                    : 'text-slate-400 hover:text-slate-900'
+                    ? 'bg-amber-50 text-amber-800 border border-amber-200'
+                    : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 Draft (Safe)
@@ -228,8 +228,8 @@ export function FlowImportModal({ isOpen, onClose, onSuccess }: FlowImportModalP
                 onClick={() => handleStatusChange('published')}
                 className={`px-3 py-1 rounded text-[11px] font-bold transition-all ${
                   importStatus === 'published'
-                    ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
-                    : 'text-slate-400 hover:text-slate-900'
+                    ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                    : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 Published (Live)
@@ -238,7 +238,7 @@ export function FlowImportModal({ isOpen, onClose, onSuccess }: FlowImportModalP
           </div>
 
           {/* Download Sample Button */}
-          <div className="flex items-center justify-between bg-slate-50 p-3 rounded-xl border border-slate-200 text-slate-800">
+          <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200 text-slate-800">
             <div className="flex items-center gap-2 text-slate-600">
               <Sparkles className="w-4 h-4 text-emerald-600" />
               <span>Need the validated 39 Flows master dataset?</span>
@@ -246,7 +246,7 @@ export function FlowImportModal({ isOpen, onClose, onSuccess }: FlowImportModalP
             <button
               type="button"
               onClick={handleDownloadMasterCsv}
-              className="flex items-center gap-1.5 px-3 py-1 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-lg font-medium transition-colors shadow-2xs"
+              className="flex items-center gap-1.5 px-3 py-1 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-lg font-medium transition-colors shadow-sm"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Download Master CSV</span>
@@ -255,9 +255,9 @@ export function FlowImportModal({ isOpen, onClose, onSuccess }: FlowImportModalP
 
           {/* Post-Import Summary */}
           {importSummary && (
-            <div className="p-3 bg-emerald-950/50 border border-emerald-800/80 rounded-xl text-emerald-300 flex items-center justify-between text-xs">
+            <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 flex items-center justify-between text-xs">
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                 <span>
                   Import successful: <strong>{importSummary.created} created</strong>, <strong>{importSummary.updated} updated</strong>. (Total in CRM: {importSummary.total})
                 </span>
@@ -267,7 +267,7 @@ export function FlowImportModal({ isOpen, onClose, onSuccess }: FlowImportModalP
 
           {/* Dry Run Feedback */}
           {dryRunReport && (
-            <div className="p-3 bg-blue-950/40 border border-blue-800/60 rounded-xl text-blue-300 font-mono text-[11px]">
+            <div className="p-3 bg-blue-50 border border-blue-200 rounded-xl text-blue-800 font-mono text-[11px]">
               {dryRunReport}
             </div>
           )}
@@ -276,8 +276,8 @@ export function FlowImportModal({ isOpen, onClose, onSuccess }: FlowImportModalP
           {Object.keys(detectedMappings).length > 0 && (
             <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
               <div className="flex items-center justify-between text-[11px]">
-                <span className="font-semibold text-slate-300">Detected Column Mappings</span>
-                <span className="text-slate-500 font-mono text-[10px]">
+                <span className="font-semibold text-slate-700">Detected Column Mappings</span>
+                <span className="text-slate-600 font-mono text-[10px]">
                   {Object.values(detectedMappings).filter(Boolean).length} / {Object.keys(detectedMappings).length} mapped
                 </span>
               </div>
@@ -287,8 +287,8 @@ export function FlowImportModal({ isOpen, onClose, onSuccess }: FlowImportModalP
                     key={field}
                     className={`px-2 py-0.5 rounded text-[10px] font-mono flex items-center gap-1 ${
                       colName
-                        ? 'bg-emerald-950/40 border border-emerald-800/60 text-emerald-300'
-                        : 'bg-white border border-slate-200 text-slate-500'
+                        ? 'bg-emerald-50 border border-emerald-200 text-emerald-800'
+                        : 'bg-white border border-slate-200 text-slate-600'
                     }`}
                   >
                     <span className="font-semibold">{field}:</span>
@@ -301,12 +301,12 @@ export function FlowImportModal({ isOpen, onClose, onSuccess }: FlowImportModalP
 
           {/* Errors Notice */}
           {parseErrors.length > 0 && (
-            <div className="p-3 bg-red-950/50 border border-red-800/80 rounded-xl space-y-1">
-              <div className="flex items-center gap-1.5 text-red-400 font-bold text-xs">
-                <AlertTriangle className="w-4 h-4" />
+            <div className="p-3 bg-red-50 border border-red-200 rounded-xl space-y-1">
+              <div className="flex items-center gap-1.5 text-red-800 font-bold text-xs">
+                <AlertTriangle className="w-4 h-4 text-red-600" />
                 <span>Found {parseErrors.length} CSV error(s):</span>
               </div>
-              <ul className="list-disc list-inside text-[11px] text-red-300 space-y-0.5">
+              <ul className="list-disc list-inside text-[11px] text-red-700 space-y-0.5">
                 {parseErrors.slice(0, 5).map((err, i) => (
                   <li key={i}>Line {err.line}: {err.message}</li>
                 ))}
@@ -316,17 +316,17 @@ export function FlowImportModal({ isOpen, onClose, onSuccess }: FlowImportModalP
 
           {/* Warnings Notice */}
           {warnings.length > 0 && (
-            <div className="p-3 bg-amber-950/40 border border-amber-800/60 rounded-xl space-y-1">
-              <div className="flex items-center gap-1.5 text-amber-400 font-bold text-xs">
-                <AlertTriangle className="w-4 h-4" />
+            <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl space-y-1">
+              <div className="flex items-center gap-1.5 text-amber-800 font-bold text-xs">
+                <AlertTriangle className="w-4 h-4 text-amber-600" />
                 <span>Found {warnings.length} CSV warning(s) (non-fatal):</span>
               </div>
-              <ul className="list-disc list-inside text-[11px] text-amber-300/90 space-y-0.5 max-h-24 overflow-y-auto">
+              <ul className="list-disc list-inside text-[11px] text-amber-800 space-y-0.5 max-h-24 overflow-y-auto">
                 {warnings.slice(0, 5).map((w, i) => (
                   <li key={i}>Line {w.line}: {w.message}</li>
                 ))}
                 {warnings.length > 5 && (
-                  <li className="list-none text-[10px] text-amber-400 font-semibold mt-1">
+                  <li className="list-none text-[10px] text-amber-700 font-semibold mt-1">
                     + {warnings.length - 5} more warnings
                   </li>
                 )}
@@ -337,9 +337,9 @@ export function FlowImportModal({ isOpen, onClose, onSuccess }: FlowImportModalP
           {/* Parsed Preview Table */}
           {parsedFlows.length > 0 && (
             <div className="space-y-2">
-              <div className="flex items-center justify-between text-slate-400 font-semibold text-[11px]">
+              <div className="flex items-center justify-between text-slate-600 font-semibold text-[11px]">
                 <span>Previewing {parsedFlows.length} Flows to be imported:</span>
-                <span className="text-emerald-400 font-mono">100% Graph Auto-Linked</span>
+                <span className="text-emerald-700 font-mono">100% Graph Auto-Linked</span>
               </div>
               <div className="border border-slate-200 rounded-xl overflow-hidden divide-y divide-slate-100 max-h-48 overflow-y-auto bg-white">
                 {parsedFlows.slice(0, 10).map((f) => (
@@ -347,22 +347,22 @@ export function FlowImportModal({ isOpen, onClose, onSuccess }: FlowImportModalP
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
                         <span className="font-semibold text-slate-900 truncate">{f.name}</span>
-                        <span className="text-[9px] bg-blue-500/10 text-blue-400 px-1.5 py-0.2 rounded border border-blue-500/20">
+                        <span className="text-[9px] bg-blue-50 text-blue-700 px-1.5 py-0.5 rounded border border-blue-200">
                           {f.id}
                         </span>
                         {f.imageUrl && (
-                          <span className="text-[9px] bg-purple-500/10 text-purple-400 px-1.5 py-0.2 rounded flex items-center gap-1">
+                          <span className="text-[9px] bg-purple-50 text-purple-700 px-1.5 py-0.5 rounded border border-purple-200 flex items-center gap-1">
                             <ImageIcon className="w-2.5 h-2.5" />
                             Image
                           </span>
                         )}
                       </div>
-                      <p className="text-[11px] text-slate-400 line-clamp-1 mt-0.5">
+                      <p className="text-[11px] text-slate-600 line-clamp-1 mt-0.5">
                         {f.initial_message}
                       </p>
                     </div>
                     {f.button_options && f.button_options.length > 0 && (
-                      <span className="text-[10px] text-slate-600 shrink-0 ml-3 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded">
+                      <span className="text-[10px] text-slate-700 shrink-0 ml-3 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded">
                         {f.button_options.length} Buttons
                       </span>
                     )}
@@ -374,12 +374,12 @@ export function FlowImportModal({ isOpen, onClose, onSuccess }: FlowImportModalP
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-t border-slate-200 flex items-center justify-between bg-slate-50/80">
+        <div className="p-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-slate-50/80">
           <button
             type="button"
             onClick={handleDryRun}
             disabled={parsedFlows.length === 0 || isDryRunning}
-            className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 border border-slate-200 disabled:opacity-50 text-slate-700 hover:text-slate-900 rounded-xl font-medium text-xs flex items-center gap-1.5 transition-colors shadow-2xs"
+            className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 border border-slate-200 disabled:opacity-50 text-slate-700 hover:text-slate-900 rounded-xl font-medium text-xs flex items-center gap-1.5 transition-colors shadow-sm"
           >
             {isDryRunning ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />

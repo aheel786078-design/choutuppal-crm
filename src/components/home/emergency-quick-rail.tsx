@@ -111,7 +111,7 @@ export function EmergencyQuickRail() {
 
         <Link
           href="/government-contacts"
-          className="inline-flex items-center justify-center gap-1.5 self-start sm:self-auto rounded-xl bg-white/10 hover:bg-white/20 px-3.5 py-1.5 text-xs font-bold text-rose-200 hover:text-white border border-rose-500/30 transition shadow-xs"
+          className="inline-flex items-center justify-center gap-1.5 self-start sm:self-auto rounded-xl bg-white/10 hover:bg-white/20 px-3.5 py-1.5 text-xs font-bold text-rose-200 hover:text-white border border-rose-500/30 transition shadow-sm"
         >
           <span>మొత్తం 120+ నంబర్లు</span>
           <ArrowRight className="h-3.5 w-3.5" />
@@ -130,7 +130,7 @@ export function EmergencyQuickRail() {
               aria-label={`Call ${item.titleEnglish} at ${item.number}`}
             >
               <div className="flex items-center justify-between">
-                <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-white/10 text-white shadow-xs">
+                <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-white/10 text-white shadow-sm">
                   <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
                 </div>
                 <span className="rounded-md bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-slate-300">
@@ -169,7 +169,7 @@ export function EmergencyQuickRail() {
             href="https://wa.me/919494348175?text=Govt"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1 font-bold text-[11px] transition shadow-xs shrink-0"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1 font-bold text-[11px] transition shadow-sm shrink-0"
           >
             <MessageCircle className="h-3.5 w-3.5" />
             వాట్సాప్‌లో నంబర్లు

@@ -23,8 +23,8 @@ import { useAdminUI } from '@/components/admin/admin-ui-context'
 const CRM_LINKS = [
   { href: '/crm/dashboard', label: 'CRM Dashboard', icon: LayoutDashboard },
   { href: '/crm/inbox', label: 'WhatsApp Live Inbox (ఇన్‌బాక్స్)', icon: MessageSquare, badge: 'Live' },
-  { href: '/crm/flows', label: 'Interactive Flows', icon: Workflow, badge: '1 Flow' },
-  { href: '/crm/automations', label: 'Automations (Rules)', icon: Zap, badge: '179 Draft' },
+  { href: '/crm/flows', label: 'Interactive Flows', icon: Workflow },
+  { href: '/crm/automations', label: 'Automations (Rules)', icon: Zap },
   { href: '/crm/contacts', label: 'Contacts & Tags', icon: Users },
   { href: '/crm/broadcasts', label: 'Broadcast Campaigns', icon: Send },
   { href: '/crm/pipelines', label: 'Sales Pipelines', icon: Kanban },
@@ -48,8 +48,8 @@ export function CRMSidebar() {
               WhatsApp CRM
             </h1>
             <p className="text-[11px] text-blue-700 font-medium flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
-              Engine Active (9494348175)
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              WhatsApp Engine Active
             </p>
           </div>
         </div>
@@ -57,7 +57,8 @@ export function CRMSidebar() {
         <button
           type="button"
           onClick={closeMobileNav}
-          className="p-1 rounded-lg text-slate-400 hover:text-slate-700 md:hidden"
+          aria-label="Close menu"
+          className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200 transition-colors md:hidden cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
@@ -139,7 +140,7 @@ export function CRMSidebar() {
   return (
     <>
       {/* Desktop Sidebar */}
-      <aside className="w-64 bg-white text-slate-800 border-r border-slate-200 shadow-xs hidden md:flex flex-col shrink-0 min-h-screen">
+      <aside className="w-64 bg-white text-slate-800 border-r border-slate-200 shadow-sm hidden md:flex flex-col shrink-0 sticky top-0 h-screen">
         {sidebarContent}
       </aside>
 
@@ -147,7 +148,7 @@ export function CRMSidebar() {
       {isMobileNavOpen && (
         <div
           onClick={closeMobileNav}
-          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-xs md:hidden"
+          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm md:hidden"
         />
       )}
 

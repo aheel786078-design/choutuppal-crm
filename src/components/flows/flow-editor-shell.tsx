@@ -110,7 +110,7 @@ export function FlowEditorShell({ initialFlow, initialNodes, baseReturnPath = "/
         )}
 
         {/* ---- stage: active view ---- */}
-        <div className="relative mx-4 my-3 min-h-[520px] flex-1 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
+        <div className="relative mx-4 my-3 min-h-[520px] flex-1 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
           {effectiveView === "canvas" ? (
             <FlowCanvas />
           ) : (
@@ -163,7 +163,7 @@ function SegButton({
       className={cn(
         "inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors",
         active
-          ? "bg-emerald-600 text-white shadow-xs"
+          ? "bg-emerald-600 text-white shadow-sm"
           : "text-slate-600 hover:text-slate-900 hover:bg-white",
       )}
     >

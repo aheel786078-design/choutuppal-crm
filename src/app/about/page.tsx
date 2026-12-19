@@ -4,8 +4,8 @@ import { WHATSAPP_BOT_NUMBER } from '@/lib/constants'
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-slate-50/60 pb-16">
-      <div className="bg-gradient-to-r from-blue-900 to-indigo-900 text-white py-12 px-4 sm:px-6 lg:px-8">
+    <div className="bg-slate-50/60 pb-6 sm:pb-10">
+      <div className="bg-gradient-to-r from-blue-900 to-indigo-900 text-white py-10 sm:py-12 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-4xl">
           <Link
             href="/"
@@ -21,7 +21,7 @@ export default function AboutPage() {
       </div>
 
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 mt-8">
-        <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-xs border border-slate-200 space-y-6 text-slate-700 leading-relaxed text-sm">
+        <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6 text-slate-700 leading-relaxed text-sm">
           <div>
             <h2 className="text-xl font-black text-slate-900 mb-2">Our Mission</h2>
             <p>
@@ -55,11 +55,21 @@ export default function AboutPage() {
               For business listings, verification, or advertisement inquiries:
             </p>
             <div className="mt-3 flex flex-wrap gap-4 text-xs font-bold text-slate-800">
-              <span className="flex items-center gap-1.5">
-                <MessageCircle className="h-4 w-4 text-emerald-600" />
-                WhatsApp: +91 94943 48175
-              </span>
-              <span>Email: info@choutuppal.in</span>
+              <a
+                href={`https://wa.me/${WHATSAPP_BOT_NUMBER}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-emerald-700 hover:text-emerald-800 hover:underline"
+              >
+                <MessageCircle className="h-4 w-4 text-emerald-600 shrink-0" />
+                <span>WhatsApp: +91 94943 48175</span>
+              </a>
+              <a
+                href="mailto:info@choutuppal.in"
+                className="text-blue-700 hover:text-blue-800 hover:underline"
+              >
+                Email: info@choutuppal.in
+              </a>
               <span>Location: NH-65, Choutuppal, Yadadri Bhuvanagiri Dist, Telangana 508252</span>
             </div>
           </div>

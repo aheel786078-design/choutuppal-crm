@@ -46,7 +46,7 @@ export default function StoriesPage() {
   // Format stories for StoriesRail component
   const formattedStories = activeStories.map((s: any) => ({
     id: s.id,
-    mediaUrl: s.mediaUrl || 'https://images.unsplash.com/photo-1582650625119-3a31f8fa2699?w=800',
+    mediaUrl: sanitizeImageUrl(s.mediaUrl),
     mediaType: 'IMAGE',
     caption: s.caption || null,
     views: s.views || 48,
@@ -58,7 +58,7 @@ export default function StoriesPage() {
     owner: {
       username: s.businessName || 'Choutuppal Merchant',
       name: s.businessName || 'Local Business',
-      image: s.mediaUrl || 'https://images.unsplash.com/photo-1582650625119-3a31f8fa2699?w=800',
+      image: sanitizeImageUrl(s.mediaUrl),
     },
   }))
 
@@ -66,10 +66,10 @@ export default function StoriesPage() {
   const activeOffers = (store.offers || []).filter((o) => o.status === 'published')
 
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-900 pb-20">
+    <main className="min-h-screen bg-slate-50 text-slate-900 pb-6 sm:pb-10">
       {/* Top Header */}
-      <section className="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-2xs">
-        <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <section className="bg-white border-b border-slate-200 sticky top-16 z-30 shadow-sm">
+        <div className="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <Link
               href="/"
@@ -80,13 +80,13 @@ export default function StoriesPage() {
             </Link>
             <div>
               <div className="flex items-center gap-2">
-                <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="flex h-2 w-2 rounded-full bg-blue-600 animate-pulse" />
                 <h1 className="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-1.5">
-                  <Flame className="h-4 w-4 text-emerald-600" />
+                  <Flame className="h-4 w-4 text-amber-500" />
                   లోకల్ స్టోరీస్ & ఆఫర్స్
                 </h1>
               </div>
-              <p className="text-2xs sm:text-xs text-slate-500">
+              <p className="text-[10px] sm:text-xs text-slate-500">
                 చౌటుప్పల్ నేటి ప్రత్యేక డీల్స్ & 24 గంటల లైవ్ అప్‌డేట్స్
               </p>
             </div>
@@ -96,7 +96,7 @@ export default function StoriesPage() {
             href="https://wa.me/919494348175?text=Hello%20Choutuppal%20App,%20I%20want%20to%20post%20a%20Story%20or%20Offer%20for%20my%20business."
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs sm:text-sm font-semibold shadow-sm transition"
           >
             <Sparkles className="h-3.5 w-3.5" />
             <span>ఆఫర్ పోస్ట్ చేయండి</span>
@@ -106,17 +106,17 @@ export default function StoriesPage() {
 
       <div className="max-w-6xl mx-auto px-4 py-6 space-y-8">
         {/* Stories Rail Interactive Viewer Section */}
-        <section className="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-xs">
-          <div className="flex items-center justify-between mb-3">
+        <section className="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div className="flex items-center gap-2">
-              <span className="p-1 rounded-lg bg-emerald-50 text-emerald-700">
+              <span className="p-1 rounded-lg bg-blue-50 text-blue-600">
                 <Flame className="h-4 w-4" />
               </span>
               <h2 className="text-sm sm:text-base font-bold text-slate-900">
                 లైవ్ స్టేటస్ స్టోరీస్ (Tap to Watch)
               </h2>
             </div>
-            <span className="text-2xs text-slate-500 font-medium bg-slate-100 px-2.5 py-1 rounded-full">
+            <span className="text-[10px] text-blue-700 font-semibold bg-blue-50 border border-blue-200/70 px-2.5 py-1 rounded-full">
               {formattedStories.length} స్టోరీలు యాక్టివ్
             </span>
           </div>
@@ -147,7 +147,7 @@ export default function StoriesPage() {
               {activeOffers.map((off) => (
                 <div
                   key={off.id}
-                  className="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-xs flex flex-col justify-between hover:border-emerald-300 transition"
+                  className="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-sm flex flex-col justify-between hover:border-blue-300 transition"
                 >
                   <div className="flex items-start gap-4">
                     {off.imageUrl && (
@@ -162,7 +162,7 @@ export default function StoriesPage() {
                     )}
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-1">
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 text-2xs font-bold border border-amber-200">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 text-[10px] font-bold border border-amber-200">
                           <Tag className="h-3 w-3" />
                           {off.discount || 'Special Offer'}
                         </span>
@@ -175,15 +175,15 @@ export default function StoriesPage() {
                         {off.businessName}
                       </p>
                       {off.terms && (
-                        <p className="text-2xs text-slate-500 mt-2 line-clamp-2">
+                        <p className="text-[10px] text-slate-500 mt-2 line-clamp-2">
                           {off.terms}
                         </p>
                       )}
                     </div>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                    <span className="text-2xs text-slate-400 flex items-center gap-1">
+                  <div className="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[10px] text-slate-400 flex items-center gap-1">
                       <Clock className="h-3 w-3" />
                       ఈ రోజు మాత్రమే
                     </span>
@@ -201,7 +201,7 @@ export default function StoriesPage() {
                         href={`tel:${off.ownerPhone || '9441348175'}`}
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition"
                       >
-                        <Phone className="h-3.5 w-3.5" />
+                        <Phone className="h-3.5 w-3.5 text-blue-600" />
                         <span>కాల్</span>
                       </a>
                     </div>
@@ -216,7 +216,7 @@ export default function StoriesPage() {
         <section className="space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="p-1.5 rounded-lg bg-emerald-50 text-emerald-700">
+              <span className="p-1.5 rounded-lg bg-blue-50 text-blue-600">
                 <Store className="h-4 w-4" />
               </span>
               <h2 className="text-base sm:text-lg font-bold text-slate-900">
@@ -225,65 +225,86 @@ export default function StoriesPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-            {activeStories.map((st) => (
-              <div
-                key={st.id}
-                className="group relative bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-2xs hover:shadow-sm transition flex flex-col"
+          {activeStories.length === 0 ? (
+            <div className="bg-white rounded-2xl border border-slate-200/80 p-10 text-center shadow-sm">
+              <Flame className="h-10 w-10 text-blue-500 mx-auto mb-2 opacity-80" />
+              <h3 className="text-sm sm:text-base font-bold text-slate-800">
+                ప్రస్తుతం యాక్టివ్ స్టోరీలు లేవు (No active stories right now)
+              </h3>
+              <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
+                మీ షాప్ లేదా వ్యాపార ఆఫర్‌ను 24 గంటల స్టోరీగా పోస్ట్ చేయడానికి WhatsApp ద్వారా మాకు పంపండి.
+              </p>
+              <a
+                href="https://wa.me/919494348175?text=Hello%20Choutuppal%20App,%20I%20want%20to%20post%20a%20Story%20for%20my%20business."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs font-bold shadow-sm transition"
               >
-                <div className="relative aspect-4/5 w-full bg-slate-100 overflow-hidden">
-                  <Image
-                    src={sanitizeImageUrl(st.mediaUrl)}
-                    alt={st.businessName || 'Business Story'}
-                    fill
-                    className="object-cover group-hover:scale-105 transition duration-300"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                  
-                  {/* Status Badge */}
-                  <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-emerald-600/90 text-white text-3xs font-semibold backdrop-blur-xs flex items-center gap-1 shadow-2xs">
-                    <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
-                    Live Story
-                  </span>
+                <MessageCircle className="h-4 w-4" />
+                <span>WhatsApp లో స్టోరీ పంపండి</span>
+              </a>
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+              {activeStories.map((st) => (
+                <div
+                  key={st.id}
+                  className="group relative bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col"
+                >
+                  <div className="relative aspect-[4/5] w-full bg-slate-100 overflow-hidden">
+                    <Image
+                      src={sanitizeImageUrl(st.mediaUrl)}
+                      alt={st.businessName || 'Business Story'}
+                      fill
+                      className="object-cover group-hover:scale-105 transition duration-300"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                    
+                    {/* Status Badge */}
+                    <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-blue-600/90 text-white text-[9px] font-semibold backdrop-blur-sm flex items-center gap-1 shadow-sm">
+                      <span className="h-1.5 w-1.5 rounded-full bg-amber-300 animate-pulse" />
+                      Live Story
+                    </span>
 
-                  {/* Business Overlay info at bottom of card */}
-                  <div className="absolute bottom-2.5 left-2.5 right-2.5 text-white">
-                    <p className="text-xs font-bold line-clamp-1 drop-shadow-xs">
-                      {st.businessName}
-                    </p>
-                    {st.caption && (
-                      <p className="text-3xs text-white/90 line-clamp-2 mt-0.5 drop-shadow-xs">
-                        {st.caption}
+                    {/* Business Overlay info at bottom of card */}
+                    <div className="absolute bottom-2.5 left-2.5 right-2.5 text-white">
+                      <p className="text-xs font-bold line-clamp-1 drop-shadow-sm">
+                        {st.businessName}
                       </p>
-                    )}
+                      {st.caption && (
+                        <p className="text-[9px] text-white/90 line-clamp-2 mt-0.5 drop-shadow-sm">
+                          {st.caption}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="p-2.5 bg-white flex items-center justify-between gap-1 border-t border-slate-100">
+                    <a
+                      href={`https://wa.me/91${(st.ownerPhone || '9441348175').replace(/\D/g, '')}?text=Hello%20${encodeURIComponent(st.businessName || 'Business')},%20I%20saw%20your%20Story%20on%20Choutuppal.in.`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 inline-flex items-center justify-center gap-1 py-1.5 rounded-lg bg-[#25D366] hover:bg-[#20ba5a] text-white text-[10px] font-semibold transition"
+                    >
+                      <MessageCircle className="h-3 w-3" />
+                      <span>WhatsApp</span>
+                    </a>
+                    <a
+                      href={`tel:${st.ownerPhone || '9441348175'}`}
+                      className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition"
+                      aria-label="Call business"
+                    >
+                      <Phone className="h-3.5 w-3.5 text-blue-600" />
+                    </a>
                   </div>
                 </div>
-
-                <div className="p-2.5 bg-white flex items-center justify-between gap-1 border-t border-slate-100">
-                  <a
-                    href={`https://wa.me/91${(st.ownerPhone || '9441348175').replace(/\D/g, '')}?text=Hello%20${encodeURIComponent(st.businessName || 'Business')},%20I%20saw%20your%20Story%20on%20Choutuppal.in.`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 inline-flex items-center justify-center gap-1 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-2xs font-semibold transition"
-                  >
-                    <MessageCircle className="h-3 w-3" />
-                    <span>WhatsApp</span>
-                  </a>
-                  <a
-                    href={`tel:${st.ownerPhone || '9441348175'}`}
-                    className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition"
-                    aria-label="Call business"
-                  >
-                    <Phone className="h-3.5 w-3.5" />
-                  </a>
-                </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </section>
 
         {/* Promo Footer Callout */}
-        <section className="bg-gradient-to-r from-emerald-50 via-teal-50 to-white rounded-2xl border border-emerald-200/80 p-5 sm:p-6 text-center shadow-xs">
+        <section className="bg-gradient-to-r from-blue-50 via-amber-50/60 to-white rounded-2xl border border-blue-200/80 p-5 sm:p-6 text-center shadow-sm">
           <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-1">
             మీ షాప్ లేదా సర్వీస్ ఆఫర్‌ను ప్రమోట్ చేయాలనుకుంటున్నారా?
           </h3>
@@ -294,7 +315,7 @@ export default function StoriesPage() {
             href="https://wa.me/919494348175?text=Hello,%20I%20want%20to%20advertise%20my%20business%20offer%20on%20Choutuppal%20App."
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs sm:text-sm font-semibold shadow-sm transition"
           >
             <MessageCircle className="h-4 w-4" />
             <span>WhatsApp ద్వారా ఆఫర్ పంపండి (9494348175)</span>

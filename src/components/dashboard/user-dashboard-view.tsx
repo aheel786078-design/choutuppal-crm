@@ -50,6 +50,58 @@ interface UserDashboardProps {
 
 type TabType = 'overview' | 'listings' | 'stories' | 'realestate' | 'services' | 'profile'
 
+const ROLE_LABELS: Record<string, string> = {
+  SUPER_ADMIN: 'Super Admin',
+  PLATFORM_OPERATOR: 'Platform Operator',
+  FRANCHISE_ADMIN: 'Franchise Admin',
+  FRANCHISE_STAFF: 'Franchise Staff',
+  STAFF: 'Staff',
+  MERCHANT: 'Merchant',
+  USER: 'Citizen / User',
+}
+
+function formatRoleLabel(role?: string): string {
+  if (!role) return 'Merchant'
+  return ROLE_LABELS[role] || role.replace(/_/g, ' ').toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())
+}
+
+function formatTerritoryLabel(territoryId?: string): string {
+  if (!territoryId || territoryId === 'territory_choutuppal' || territoryId === 'choutuppal-default') {
+    return 'Choutuppal Mandal (Flagship Territory)'
+  }
+  return territoryId
+    .replace(/^territory_/, '')
+    .replace(/[-_]/g, ' ')
+    .replace(/\b\w/g, (c) => c.toUpperCase())
+}
+
+function formatStoryExpiry(expiresAt?: string | Date | null): string {
+  if (!expiresAt) return '24h Active'
+  const d = new Date(expiresAt)
+  return Number.isNaN(d.getTime()) ? '24h Active' : d.toLocaleDateString()
+}
+
+function formatCommentTime(createdAt?: string | Date | null): string {
+  if (!createdAt) return ''
+  const d = new Date(createdAt)
+  return Number.isNaN(d.getTime()) ? '' : d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+}
+
+function DashboardImage({ src, alt, sizes }: { src?: string | null; alt: string; sizes: string }) {
+  const [errored, setErrored] = useState(false)
+  const resolvedSrc = errored ? '/assets/choutuppal-app-banner.jpg' : sanitizeImageUrl(src)
+  return (
+    <Image
+      src={resolvedSrc}
+      alt={alt}
+      fill
+      sizes={sizes}
+      onError={() => setErrored(true)}
+      className="object-cover"
+    />
+  )
+}
+
 export function UserDashboardView({ user, listings = [], allListings = [], stories = [] }: UserDashboardProps) {
   const router = useRouter()
   const [activeTab, setActiveTab] = useState<TabType>('overview')
@@ -86,28 +138,30 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
     }
   }
 
-  const getListingWhatsAppUrl = (title: string, id: string) => {
-    const text = encodeURIComponent(`Hi, I am interested in your listing "${title}" on Choutuppal App (ID: ${id}). Please share more details.`)
-    return `https://wa.me/919494348175?text=${text}`
+  const getListingWhatsAppUrl = (item: Listing) => {
+    const rawPhone = (item.whatsapp || item.phone || '9494348175').replace(/\D/g, '')
+    const waPhone = rawPhone.length === 10 ? `91${rawPhone}` : rawPhone.length >= 10 ? rawPhone : '919494348175'
+    const text = encodeURIComponent(`Hi, I am interested in your listing "${item.title}" on Choutuppal App (ID: ${item.id}). Please share more details.`)
+    return `https://wa.me/${waPhone}?text=${text}`
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 pb-20 selection:bg-emerald-600 selection:text-white">
+    <div className="bg-slate-50 text-slate-900 pb-6 selection:bg-blue-600 selection:text-white">
       {/* 1. TOP HEADER & GREETING */}
-      <div className="bg-white border-b border-slate-200/80 shadow-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div className="bg-white border-b border-slate-200/80 shadow-sm">
+        <div className="max-w-7xl mx-auto px-3 py-4 sm:px-6 lg:px-8 sm:py-6">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-3.5">
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white font-black text-xl shadow-md shadow-emerald-600/20">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl gradient-brand text-white font-black text-xl shadow-md shadow-blue-600/20">
                 CP
               </span>
-              <div>
-                <div className="flex items-center gap-2">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
                   <h1 className="text-xl sm:text-2xl font-black text-slate-900">
                     Merchant Dashboard
                   </h1>
-                  <span className="bg-emerald-50 text-emerald-700 border border-emerald-300 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full flex items-center gap-1">
-                    <CheckCircle2 className="h-3 w-3 text-emerald-600" />
+                  <span className="bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full flex items-center gap-1">
+                    <CheckCircle2 className="h-3 w-3 text-blue-600" />
                     Verified
                   </span>
                   {isAdmin && (
@@ -116,35 +170,36 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-slate-500 mt-0.5">
-                  Logged in as <span className="text-slate-800 font-semibold">{user.phone}</span> • Mana Choutuppal Super App
+                <p className="text-xs text-slate-500 mt-0.5 truncate">
+                  Logged in as <span className="text-slate-800 font-semibold">{user.phone || 'Registered User'}</span> • Mana Choutuppal Super App
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2.5 w-full sm:w-auto">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 w-full sm:w-auto">
               {isAdmin && (
                 <Link
                   href="/admin/dashboard"
                   className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs font-bold px-4 py-2.5 rounded-xl transition"
                 >
-                  <Building className="h-3.5 w-3.5 text-emerald-600" />
+                  <Building className="h-3.5 w-3.5 text-blue-600" />
                   <span>Admin CRM Console</span>
                 </Link>
               )}
               <Link
                 href="/register"
-                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-md shadow-emerald-600/20"
+                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 gradient-brand hover:opacity-95 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-md shadow-blue-600/20"
               >
                 <Plus className="h-3.5 w-3.5" />
-                <span>+ Post New Ad</span>
+                <span>Post New Ad</span>
               </Link>
               <button
                 type="button"
                 onClick={handleLogout}
                 disabled={loggingOut}
-                className="p-2.5 bg-slate-100 hover:bg-red-50 border border-slate-200 hover:border-red-200 text-slate-600 hover:text-red-600 rounded-xl transition cursor-pointer"
+                className="p-2.5 bg-slate-100 hover:bg-red-50 border border-slate-200 hover:border-red-200 text-slate-600 hover:text-red-600 rounded-xl transition cursor-pointer shrink-0"
                 title="Log Out"
+                aria-label="Log Out"
               >
                 <LogOut className="h-4 w-4" />
               </button>
@@ -152,7 +207,7 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
           </div>
 
           {/* TAB NAVIGATION STRIP */}
-          <div className="flex items-center gap-2 overflow-x-auto pt-6 scrollbar-none">
+          <div className="flex items-center gap-2 overflow-x-auto pt-5 sm:pt-6 no-scrollbar">
             {[
               { id: 'overview', label: 'Overview', icon: LayoutDashboard },
               { id: 'listings', label: `My Listings (${listings.length})`, icon: Store },
@@ -170,7 +225,7 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
                   onClick={() => setActiveTab(tab.id as TabType)}
                   className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer shrink-0 ${
                     isActive
-                      ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/20'
+                      ? 'gradient-brand text-white shadow-sm shadow-blue-600/20'
                       : 'bg-slate-100 hover:bg-slate-200/80 text-slate-600 hover:text-slate-900 border border-slate-200/60'
                   }`}
                 >
@@ -184,44 +239,44 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
       </div>
 
       {/* 2. MAIN CONTENT AREA */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 space-y-8">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 mt-5 sm:mt-8 space-y-6 sm:space-y-8">
         {/* KPI STAT CARDS */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-xs">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div className="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-sm">
             <div className="flex items-center justify-between text-slate-500 mb-2">
               <span className="text-xs font-semibold">Total Profile Views</span>
-              <Eye className="h-4 w-4 text-emerald-600" />
+              <Eye className="h-4 w-4 text-blue-600" />
             </div>
             <div className="text-2xl font-black text-slate-900">{totalViews.toLocaleString()}</div>
-            <p className="text-[11px] text-emerald-700 mt-1 flex items-center gap-1 font-semibold">
+            <p className="text-[11px] text-blue-700 mt-1 flex items-center gap-1 font-semibold">
               <TrendingUp className="h-3 w-3" /> +24% this week
             </p>
           </div>
 
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-xs">
+          <div className="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-sm">
             <div className="flex items-center justify-between text-slate-500 mb-2">
               <span className="text-xs font-semibold">WhatsApp Leads</span>
-              <MessageCircle className="h-4 w-4 text-emerald-600" />
+              <MessageCircle className="h-4 w-4 text-amber-500" />
             </div>
             <div className="text-2xl font-black text-slate-900">{totalLeads}</div>
             <p className="text-[11px] text-slate-500 mt-1">Direct click-to-chat inquiries</p>
           </div>
 
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-xs">
+          <div className="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-sm">
             <div className="flex items-center justify-between text-slate-500 mb-2">
               <span className="text-xs font-semibold">Active Listings</span>
-              <Store className="h-4 w-4 text-emerald-600" />
+              <Store className="h-4 w-4 text-blue-600" />
             </div>
             <div className="text-2xl font-black text-slate-900">{listings.length}</div>
-            <p className="text-[11px] text-emerald-700 mt-1 font-semibold">Live on Choutuppal.in</p>
+            <p className="text-[11px] text-blue-700 mt-1 font-semibold">Live on Choutuppal.in</p>
           </div>
 
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-xs">
+          <div className="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-sm">
             <div className="flex items-center justify-between text-slate-500 mb-2">
               <span className="text-xs font-semibold">Trust &amp; Verification</span>
-              <ShieldCheck className="h-4 w-4 text-emerald-600" />
+              <ShieldCheck className="h-4 w-4 text-amber-500" />
             </div>
-            <div className="text-2xl font-black text-emerald-600">100%</div>
+            <div className="text-2xl font-black text-blue-700">100%</div>
             <p className="text-[11px] text-slate-500 mt-1">Full franchise verified badge</p>
           </div>
         </div>
@@ -230,16 +285,16 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
         {activeTab === 'overview' && (
           <div className="space-y-6">
             {/* Private Story Engagement Banner & Stats */}
-            <div className="bg-gradient-to-r from-emerald-950 via-slate-900 to-teal-950 text-white rounded-3xl p-6 sm:p-7 shadow-sm border border-emerald-800/40 space-y-4">
+            <div className="bg-gradient-to-r from-blue-950 via-slate-900 to-indigo-950 text-white rounded-3xl p-4 sm:p-6 shadow-sm border border-blue-800/40 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
-                  <span className="p-2 bg-emerald-500/20 text-emerald-400 rounded-xl border border-emerald-400/30">
+                  <span className="p-2 bg-amber-500/20 text-amber-400 rounded-xl border border-amber-400/30 shrink-0">
                     <Flame className="w-5 h-5" />
                   </span>
                   <div>
-                    <h3 className="text-base font-bold flex items-center gap-2">
+                    <h3 className="text-base font-bold flex flex-wrap items-center gap-2">
                       <span>Stories Engagement Analytics</span>
-                      <span className="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full flex items-center gap-1">
+                      <span className="bg-blue-500/20 text-blue-200 border border-blue-400/30 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full flex items-center gap-1">
                         <Lock className="w-3 h-3" />
                         Private to Owner
                       </span>
@@ -252,7 +307,7 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
                 <button
                   type="button"
                   onClick={() => setActiveTab('stories')}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl transition shadow cursor-pointer self-start sm:self-auto shrink-0"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 gradient-brand hover:opacity-95 text-white text-xs font-bold rounded-xl transition shadow cursor-pointer self-start sm:self-auto shrink-0"
                 >
                   <span>View All Story Details</span>
                   <ChevronRight className="w-4 h-4" />
@@ -262,7 +317,7 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
                 <div className="bg-white/10 backdrop-blur-md rounded-2xl p-3 border border-white/15">
                   <span className="text-[11px] text-slate-300 flex items-center gap-1 font-medium">
-                    <Eye className="w-3.5 h-3.5 text-emerald-400" />
+                    <Eye className="w-3.5 h-3.5 text-blue-300" />
                     Story Views
                   </span>
                   <div className="text-xl font-black mt-1 text-white">{totalStoryViews}</div>
@@ -283,7 +338,7 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
                 </div>
                 <div className="bg-white/10 backdrop-blur-md rounded-2xl p-3 border border-white/15">
                   <span className="text-[11px] text-slate-300 flex items-center gap-1 font-medium">
-                    <Share2 className="w-3.5 h-3.5 text-teal-400" />
+                    <Share2 className="w-3.5 h-3.5 text-amber-300" />
                     WhatsApp Shares
                   </span>
                   <div className="text-xl font-black mt-1 text-white">{totalStoryShares}</div>
@@ -291,9 +346,9 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
               </div>
             </div>
 
-            <div className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-xs">
+            <div className="bg-white border border-slate-200/80 rounded-3xl p-4 sm:p-6 shadow-sm">
               <h2 className="text-lg font-black text-slate-900 flex items-center gap-2 mb-2">
-                <Sparkles className="h-5 w-5 text-emerald-600" />
+                <Sparkles className="h-5 w-5 text-amber-500" />
                 Quick Actions &amp; Growth Tools
               </h2>
               <p className="text-xs text-slate-500 mb-6">
@@ -303,7 +358,7 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="bg-slate-50/80 border border-slate-200/80 rounded-2xl p-4 flex flex-col justify-between">
                   <div>
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 font-bold mb-3">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-100 text-blue-700 font-bold mb-3">
                       <QrCode className="h-5 w-5" />
                     </span>
                     <h3 className="text-sm font-bold text-slate-900">Shop Counter QR Code</h3>
@@ -320,7 +375,7 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
                         toast.info('Create a listing first to generate your counter QR.')
                       }
                     }}
-                    className="mt-4 text-xs font-bold text-emerald-700 hover:text-emerald-800 flex items-center gap-1 cursor-pointer"
+                    className="mt-4 text-xs font-bold text-blue-700 hover:text-blue-800 flex items-center gap-1 cursor-pointer"
                   >
                     <span>View &amp; Print QR</span>
                     <ChevronRight className="h-3.5 w-3.5" />
@@ -375,13 +430,13 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
             </div>
 
             {/* RECENT BUSINESS LISTINGS SNAPSHOT */}
-            <div className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center justify-between mb-4">
+            <div className="bg-white border border-slate-200/80 rounded-3xl p-4 sm:p-6 shadow-sm">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <h3 className="text-base font-black text-slate-900">Your Listed Businesses</h3>
                 <button
                   type="button"
                   onClick={() => setActiveTab('listings')}
-                  className="text-xs font-bold text-emerald-700 hover:underline cursor-pointer"
+                  className="text-xs font-bold text-blue-700 hover:underline cursor-pointer"
                 >
                   View All ({listings.length})
                 </button>
@@ -393,7 +448,7 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
                   <p className="text-xs text-slate-500">No listings posted yet.</p>
                   <Link
                     href="/register"
-                    className="inline-flex items-center gap-1.5 mt-3 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2 rounded-xl transition"
+                    className="inline-flex items-center gap-1.5 mt-3 gradient-brand hover:opacity-95 text-white text-xs font-bold px-4 py-2 rounded-xl transition shadow-sm"
                   >
                     <Plus className="h-3.5 w-3.5" /> Post Your First Listing
                   </Link>
@@ -405,27 +460,22 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
                       key={item.id}
                       className="bg-slate-50/70 border border-slate-200/80 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
                     >
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-center gap-3 min-w-0">
                         <div className="relative h-14 w-14 rounded-xl overflow-hidden bg-slate-200 shrink-0">
-                          <Image
-                            src={sanitizeImageUrl(item.coverImage)}
-                            alt={item.title}
-                            fill
-                            className="object-cover"
-                          />
+                          <DashboardImage src={item.coverImage} alt={item.title} sizes="56px" />
                         </div>
-                        <div>
+                        <div className="min-w-0">
                           <h4 className="text-sm font-bold text-slate-900 line-clamp-1">{item.title}</h4>
                           <p className="text-xs text-slate-500 mt-0.5">{item.categoryName || 'Directory'} • {item.villageName || 'Choutuppal'}</p>
-                          <div className="flex items-center gap-2 mt-1 text-[11px] text-emerald-700 font-semibold">
+                          <div className="flex flex-wrap items-center gap-2 mt-1 text-[11px] text-blue-700 font-semibold">
                             <span>{item.views || 48} Views</span>
                             <span>•</span>
-                            <span>{item.phone}</span>
+                            <span>{item.phone || 'Not listed'}</span>
                           </div>
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-2 w-full sm:w-auto">
+                      <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                         <Link
                           href={`/business/${item.slug || item.id}`}
                           className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold px-3 py-2 rounded-xl transition"
@@ -434,10 +484,10 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
                           <span>View Public Page</span>
                         </Link>
                         <a
-                          href={getListingWhatsAppUrl(item.title, item.id)}
+                          href={getListingWhatsAppUrl(item)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-xl transition shadow-xs"
+                          className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 gradient-brand hover:opacity-95 text-white text-xs font-bold px-3 py-2 rounded-xl transition shadow-sm"
                         >
                           <MessageCircle className="h-3.5 w-3.5" />
                           <span>Test WA Bot</span>
@@ -453,8 +503,8 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
 
         {/* TAB 2: MY LISTINGS */}
         {activeTab === 'listings' && (
-          <div className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xs">
-            <div className="flex items-center justify-between">
+          <div className="bg-white border border-slate-200/80 rounded-3xl p-4 sm:p-6 space-y-6 shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="text-lg font-black text-slate-900">My Business Listings</h2>
                 <p className="text-xs text-slate-500 mt-0.5">
@@ -463,92 +513,103 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
               </div>
               <Link
                 href="/register"
-                className="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2 rounded-xl transition shadow-sm"
+                className="inline-flex items-center gap-1.5 gradient-brand hover:opacity-95 text-white text-xs font-bold px-4 py-2 rounded-xl transition shadow-sm"
               >
                 <Plus className="h-3.5 w-3.5" /> Add Listing
               </Link>
             </div>
 
-            <div className="space-y-4">
-              {listings.map((item) => (
-                <div
-                  key={item.id}
-                  className="bg-slate-50/70 border border-slate-200/80 rounded-2xl p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
+            {listings.length === 0 ? (
+              <div className="text-center py-10 bg-slate-50 rounded-2xl border border-dashed border-slate-200">
+                <Store className="h-10 w-10 text-slate-400 mx-auto mb-3" />
+                <h3 className="text-sm font-bold text-slate-800">No Business Listings Yet</h3>
+                <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
+                  Add your shop, clinic, or local service to appear in Choutuppal directory &amp; WhatsApp Bot.
+                </p>
+                <Link
+                  href="/register"
+                  className="inline-flex items-center gap-1.5 mt-4 gradient-brand hover:opacity-95 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition shadow-sm"
                 >
-                  <div className="flex items-start gap-4">
-                    <div className="relative h-16 w-16 rounded-2xl overflow-hidden bg-slate-200 shrink-0">
-                      <Image
-                        src={sanitizeImageUrl(item.coverImage)}
-                        alt={item.title}
-                        fill
-                        className="object-cover"
-                      />
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <h3 className="text-base font-bold text-slate-900">{item.title}</h3>
-                        <span className="bg-emerald-100 text-emerald-800 text-[10px] font-black px-2 py-0.5 rounded-full uppercase">
-                          Active
-                        </span>
+                  <Plus className="h-4 w-4" /> Post Your First Listing
+                </Link>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {listings.map((item) => (
+                  <div
+                    key={item.id}
+                    className="bg-slate-50/70 border border-slate-200/80 rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
+                  >
+                    <div className="flex items-start gap-3.5 sm:gap-4 min-w-0">
+                      <div className="relative h-16 w-16 rounded-2xl overflow-hidden bg-slate-200 shrink-0">
+                        <DashboardImage src={item.coverImage} alt={item.title} sizes="64px" />
                       </div>
-                      <p className="text-xs text-slate-600 mt-1 max-w-xl line-clamp-2">
-                        {item.description || 'Verified local listing in Choutuppal.'}
-                      </p>
-                      <div className="flex items-center gap-3 mt-2 text-xs text-slate-500">
-                        <span className="flex items-center gap-1">
-                          <MapPin className="h-3 w-3 text-emerald-600" />
-                          {item.address || 'Choutuppal Mandal'}
-                        </span>
-                        <span>•</span>
-                        <span className="flex items-center gap-1">
-                          <Phone className="h-3 w-3 text-emerald-600" />
-                          {item.phone}
-                        </span>
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h3 className="text-base font-bold text-slate-900">{item.title}</h3>
+                          <span className="bg-blue-100 text-blue-800 text-[10px] font-black px-2 py-0.5 rounded-full uppercase">
+                            Active
+                          </span>
+                        </div>
+                        <p className="text-xs text-slate-600 mt-1 max-w-xl line-clamp-2">
+                          {item.description || 'Verified local listing in Choutuppal.'}
+                        </p>
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2 text-xs text-slate-500">
+                          <span className="flex items-center gap-1">
+                            <MapPin className="h-3 w-3 text-blue-600 shrink-0" />
+                            {item.address || 'Choutuppal Mandal'}
+                          </span>
+                          <span>•</span>
+                          <span className="flex items-center gap-1">
+                            <Phone className="h-3 w-3 text-blue-600 shrink-0" />
+                            {item.phone || 'Not listed'}
+                          </span>
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  <div className="flex items-center flex-wrap gap-2 w-full md:w-auto">
-                    <Link
-                      href={`/business/${item.slug || item.id}/qr`}
-                      target="_blank"
-                      className="flex-1 md:flex-initial inline-flex items-center justify-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-bold px-3.5 py-2.5 rounded-xl transition shadow-2xs"
-                      title="షాప్ కౌంటర్ QR స్టాండీ పోస్టర్ డౌన్‌లోడ్ / ప్రింట్ చేయండి"
-                    >
-                      <QrCode className="h-3.5 w-3.5 text-emerald-600" />
-                      <span>కౌంటర్ QR స్టాండీ</span>
-                    </Link>
-                    <Link
-                      href={`/business/${item.slug || item.id}`}
-                      className="flex-1 md:flex-initial inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold px-4 py-2.5 rounded-xl transition"
-                    >
-                      <Eye className="h-3.5 w-3.5" />
-                      <span>View</span>
-                    </Link>
-                    <a
-                      href={getListingWhatsAppUrl(item.title, item.id)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1 md:flex-initial inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-xs"
-                    >
-                      <MessageCircle className="h-3.5 w-3.5" />
-                      <span>WhatsApp Link</span>
-                    </a>
+                    <div className="flex items-center flex-wrap gap-2 w-full md:w-auto">
+                      <Link
+                        href={`/business/${item.slug || item.id}/qr`}
+                        target="_blank"
+                        className="flex-1 md:flex-initial inline-flex items-center justify-center gap-1.5 bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-800 text-xs font-bold px-3.5 py-2.5 rounded-xl transition shadow-sm"
+                        title="షాప్ కౌంటర్ QR స్టాండీ పోస్టర్ డౌన్‌లోడ్ / ప్రింట్ చేయండి"
+                      >
+                        <QrCode className="h-3.5 w-3.5 text-blue-600" />
+                        <span>కౌంటర్ QR స్టాండీ</span>
+                      </Link>
+                      <Link
+                        href={`/business/${item.slug || item.id}`}
+                        className="flex-1 md:flex-initial inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold px-4 py-2.5 rounded-xl transition"
+                      >
+                        <Eye className="h-3.5 w-3.5" />
+                        <span>View</span>
+                      </Link>
+                      <a
+                        href={getListingWhatsAppUrl(item)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 md:flex-initial inline-flex items-center justify-center gap-1.5 gradient-brand hover:opacity-95 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-sm"
+                      >
+                        <MessageCircle className="h-3.5 w-3.5" />
+                        <span>WhatsApp Link</span>
+                      </a>
+                    </div>
                   </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </div>
         )}
 
         {/* TAB 3: STORIES & PRIVATE ENGAGEMENT */}
         {activeTab === 'stories' && (
-          <div className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xs">
+          <div className="bg-white border border-slate-200/80 rounded-3xl p-4 sm:p-6 space-y-6 shadow-sm">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h2 className="text-lg font-black text-slate-900 flex items-center gap-2">
-                  <Flame className="h-5 w-5 text-emerald-600" />
-                  My Stories &amp; Customer Inquiries
+                <h2 className="text-lg font-black text-slate-900 flex flex-wrap items-center gap-2">
+                  <Flame className="h-5 w-5 text-amber-500" />
+                  <span>My Stories &amp; Customer Inquiries</span>
                 </h2>
                 <p className="text-xs text-slate-500 mt-0.5">
                   🔒 ప్రైవేట్ అనలిటిక్స్: ఈ లైక్స్, కమెంట్స్ &amp; షేర్స్ కౌంటింగ్ కేవలం మీ డ్యాష్‌బోర్డ్‌లో మాత్రమే కనిపిస్తుంది.
@@ -558,7 +619,7 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
                 href="https://wa.me/919494348175?text=Hello%20Choutuppal%20App,%20I%20want%20to%20post%20a%20Story%20or%20Offer"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2 rounded-xl transition shadow-xs"
+                className="inline-flex items-center gap-1.5 gradient-brand hover:opacity-95 text-white text-xs font-bold px-4 py-2 rounded-xl transition shadow-sm self-start sm:self-auto"
               >
                 <Plus className="h-3.5 w-3.5" /> Post New Story
               </a>
@@ -573,30 +634,25 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
                 </p>
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
                 {stories.map((st) => {
                   const commentsList = Array.isArray(st.comments) ? st.comments : []
                   return (
                     <div
                       key={st.id}
-                      className="bg-slate-50/70 border border-slate-200/90 rounded-2xl p-5 flex flex-col justify-between space-y-4 hover:border-emerald-300 transition"
+                      className="bg-slate-50/70 border border-slate-200/90 rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-4 hover:border-blue-300 transition"
                     >
                       <div className="space-y-3">
                         <div className="flex items-start gap-3.5">
                           <div className="relative h-20 w-20 rounded-xl overflow-hidden bg-slate-200 shrink-0 border border-slate-300">
-                            <Image
-                              src={sanitizeImageUrl(st.mediaUrl)}
-                              alt={st.businessName || 'Story'}
-                              fill
-                              className="object-cover"
-                            />
+                            <DashboardImage src={st.mediaUrl} alt={st.businessName || 'Story'} sizes="80px" />
                           </div>
                           <div className="flex-1 min-w-0">
-                            <div className="flex items-center justify-between gap-2">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
                               <h4 className="text-sm font-bold text-slate-900 truncate">
                                 {st.businessName || 'Local Business'}
                               </h4>
-                              <span className="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0">
+                              <span className="bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0">
                                 Active 24h
                               </span>
                             </div>
@@ -604,13 +660,13 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
                               {st.caption || 'Live promotional offer story'}
                             </p>
                             <span className="text-[10px] text-slate-400 block mt-1">
-                              Expires: {new Date(st.expiresAt).toLocaleDateString()}
+                              Expires: {formatStoryExpiry(st.expiresAt)}
                             </span>
                           </div>
                         </div>
 
                         {/* Private Analytics Numbers */}
-                        <div className="grid grid-cols-4 gap-2 bg-white rounded-xl p-3 border border-slate-200/80">
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-white rounded-xl p-3 border border-slate-200/80">
                           <div className="text-center">
                             <span className="text-[10px] text-slate-500 block font-medium">Views</span>
                             <span className="text-xs font-bold text-slate-900">{st.viewsCount || st.views || 48}</span>
@@ -620,11 +676,11 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
                             <span className="text-xs font-bold text-slate-900">{st.likesCount || 12}</span>
                           </div>
                           <div className="text-center">
-                            <span className="text-[10px] text-blue-500 block font-medium">💬 Questions</span>
+                            <span className="text-[10px] text-blue-600 block font-medium">💬 Questions</span>
                             <span className="text-xs font-bold text-slate-900">{commentsList.length || st.commentsCount || 0}</span>
                           </div>
                           <div className="text-center">
-                            <span className="text-[10px] text-teal-600 block font-medium">📤 Shares</span>
+                            <span className="text-[10px] text-amber-600 block font-medium">📤 Shares</span>
                             <span className="text-xs font-bold text-slate-900">{st.sharesCount || 0}</span>
                           </div>
                         </div>
@@ -633,30 +689,31 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
                         {commentsList.length > 0 && (
                           <div className="space-y-2 pt-2 border-t border-slate-200">
                             <span className="text-xs font-bold text-slate-800 flex items-center gap-1">
-                              <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
+                              <MessageSquare className="w-3.5 h-3.5 text-blue-600" />
                               Customer Questions ({commentsList.length})
                             </span>
                             <div className="max-h-36 overflow-y-auto space-y-1.5 pr-1">
-                              {commentsList.map((c) => (
-                                <div key={c.id} className="bg-white p-2.5 rounded-xl border border-slate-200 text-xs space-y-0.5">
-                                  <div className="flex items-center justify-between text-[11px]">
-                                    <span className="font-bold text-emerald-700">{c.userName}</span>
-                                    <span className="text-slate-400 text-[10px]">
-                                      {new Date(c.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                                    </span>
+                              {commentsList.map((c) => {
+                                const timeStr = formatCommentTime(c.createdAt)
+                                return (
+                                  <div key={c.id} className="bg-white p-2.5 rounded-xl border border-slate-200 text-xs space-y-0.5">
+                                    <div className="flex items-center justify-between text-[11px]">
+                                      <span className="font-bold text-blue-700">{c.userName}</span>
+                                      {timeStr && <span className="text-slate-400 text-[10px]">{timeStr}</span>}
+                                    </div>
+                                    <p className="text-slate-700 leading-snug">{c.text}</p>
                                   </div>
-                                  <p className="text-slate-700 leading-snug">{c.text}</p>
-                                </div>
-                              ))}
+                                )
+                              })}
                             </div>
                           </div>
                         )}
                       </div>
 
-                      <div className="pt-3 border-t border-slate-200 flex items-center justify-between">
+                      <div className="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
                         <Link
                           href="/stories"
-                          className="text-xs font-bold text-emerald-700 hover:underline flex items-center gap-1"
+                          className="text-xs font-bold text-blue-700 hover:underline flex items-center gap-1"
                         >
                           <span>Open Public Story Viewer</span>
                           <ExternalLink className="h-3.5 w-3.5" />
@@ -665,9 +722,9 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
                           href={`https://wa.me/919494348175?text=${encodeURIComponent(`Hi Choutuppal, regarding my story "${st.caption || ''}" (ID: ${st.id})`)}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-emerald-700"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-blue-700"
                         >
-                          <MessageCircle className="h-3.5 w-3.5 text-emerald-600" />
+                          <MessageCircle className="h-3.5 w-3.5 text-blue-600" />
                           <span>WhatsApp Support</span>
                         </a>
                       </div>
@@ -681,8 +738,8 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
 
         {/* TAB 4: REAL ESTATE */}
         {activeTab === 'realestate' && (
-          <div className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xs">
-            <div className="flex items-center justify-between">
+          <div className="bg-white border border-slate-200/80 rounded-3xl p-4 sm:p-6 space-y-6 shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="text-lg font-black text-slate-900">My Real Estate Listings</h2>
                 <p className="text-xs text-slate-500 mt-0.5">
@@ -691,7 +748,7 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
               </div>
               <Link
                 href="/register"
-                className="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2 rounded-xl transition"
+                className="inline-flex items-center gap-1.5 gradient-brand hover:opacity-95 text-white text-xs font-bold px-4 py-2 rounded-xl transition shadow-sm"
               >
                 <Plus className="h-3.5 w-3.5" /> Post Property
               </Link>
@@ -706,7 +763,7 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
                 </p>
                 <Link
                   href="/register"
-                  className="inline-flex items-center gap-2 mt-4 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition"
+                  className="inline-flex items-center gap-2 mt-4 gradient-brand hover:opacity-95 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition shadow-sm"
                 >
                   <Plus className="h-4 w-4" /> Post Property Ad Free
                 </Link>
@@ -720,13 +777,12 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
                   >
                     <div>
                       <div className="relative h-40 w-full rounded-xl overflow-hidden bg-slate-200 mb-3">
-                        <Image
-                          src={sanitizeImageUrl(prop.coverImage)}
+                        <DashboardImage
+                          src={prop.coverImage}
                           alt={prop.title}
-                          fill
-                          className="object-cover"
+                          sizes="(max-width: 768px) 100vw, 480px"
                         />
-                        <div className="absolute top-2 right-2 bg-emerald-600 text-white text-xs font-black px-2.5 py-1 rounded-lg">
+                        <div className="absolute top-2 right-2 gradient-brand text-white text-xs font-black px-2.5 py-1 rounded-lg shadow-sm">
                           {prop.price || 'Price on Request'}
                         </div>
                       </div>
@@ -734,11 +790,11 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
                       <p className="text-xs text-slate-600 mt-1 line-clamp-2">{prop.description}</p>
                     </div>
 
-                    <div className="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between">
+                    <div className="mt-4 pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs text-slate-500">{prop.address || 'Choutuppal'}</span>
                       <Link
                         href={`/business/${prop.slug || prop.id}`}
-                        className="text-xs font-bold text-emerald-700 hover:underline flex items-center gap-1"
+                        className="text-xs font-bold text-blue-700 hover:underline flex items-center gap-1"
                       >
                         <span>View Ad</span>
                         <ChevronRight className="h-3.5 w-3.5" />
@@ -753,7 +809,7 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
 
         {/* TAB 4: SERVICES */}
         {activeTab === 'services' && (
-          <div className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xs">
+          <div className="bg-white border border-slate-200/80 rounded-3xl p-4 sm:p-6 space-y-6 shadow-sm">
             <div>
               <h2 className="text-lg font-black text-slate-900">Technician Services &amp; Bookings</h2>
               <p className="text-xs text-slate-500 mt-0.5">
@@ -761,17 +817,17 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
               </p>
             </div>
 
-            <div className="bg-slate-50/70 border border-slate-200/80 rounded-2xl p-6">
-              <div className="flex items-start gap-4">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700 shrink-0">
+            <div className="bg-slate-50/70 border border-slate-200/80 rounded-2xl p-4 sm:p-6">
+              <div className="flex items-start gap-3.5 sm:gap-4">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-100 text-blue-700 shrink-0">
                   <Wrench className="h-6 w-6" />
                 </span>
-                <div>
+                <div className="min-w-0">
                   <h3 className="text-base font-bold text-slate-900">24/7 WhatsApp Service Dispatch</h3>
                   <p className="text-xs text-slate-600 mt-1 leading-relaxed">
                     Whenever a customer requests taxi, plumbing, or electrician services in Choutuppal, our automated bot sends instant customer phone numbers and location directly to your registered WhatsApp.
                   </p>
-                  <div className="mt-4 flex items-center gap-3">
+                  <div className="mt-4 flex flex-wrap items-center gap-3">
                     <Link
                       href="/services"
                       className="inline-flex items-center gap-2 bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold px-4 py-2 rounded-xl transition"
@@ -782,7 +838,7 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
                       href="https://wa.me/919494348175?text=Hi%20Choutuppal%2C%20I%20am%20available%20for%20service%20bookings"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2 rounded-xl transition shadow-sm"
+                      className="inline-flex items-center gap-2 gradient-brand hover:opacity-95 text-white text-xs font-bold px-4 py-2 rounded-xl transition shadow-sm"
                     >
                       <MessageCircle className="h-3.5 w-3.5" /> Test Dispatch Ping
                     </a>
@@ -795,7 +851,7 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
 
         {/* TAB 5: PROFILE */}
         {activeTab === 'profile' && (
-          <div className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 space-y-6 max-w-2xl shadow-xs">
+          <div className="bg-white border border-slate-200/80 rounded-3xl p-4 sm:p-6 space-y-6 max-w-2xl shadow-sm">
             <div>
               <h2 className="text-lg font-black text-slate-900">Merchant Account &amp; WhatsApp Settings</h2>
               <p className="text-xs text-slate-500 mt-0.5">
@@ -811,7 +867,7 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
                 <input
                   type="text"
                   readOnly
-                  value={user.phone}
+                  value={user.phone || 'Not provided'}
                   className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 font-mono"
                 />
               </div>
@@ -823,8 +879,8 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
                 <input
                   type="text"
                   readOnly
-                  value={user.role}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-emerald-700 font-bold"
+                  value={formatRoleLabel(user.role)}
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-blue-700 font-bold"
                 />
               </div>
 
@@ -835,18 +891,18 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
                 <input
                   type="text"
                   readOnly
-                  value="Choutuppal Mandal (Flagship Territory)"
+                  value={formatTerritoryLabel(user.territoryId)}
                   className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-900"
                 />
               </div>
 
-              <div className="pt-4 border-t border-slate-200 flex items-center justify-between">
+              <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs text-slate-500">Need to update phone or ownership?</span>
                 <a
                   href="https://wa.me/919494348175?text=Hi%20Choutuppal%2C%20I%20want%20to%20update%20my%20merchant%20profile"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs font-bold text-emerald-700 hover:underline"
+                  className="text-xs font-bold text-blue-700 hover:underline"
                 >
                   Contact Super Admin
                 </a>

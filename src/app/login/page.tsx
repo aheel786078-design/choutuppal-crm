@@ -179,17 +179,17 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-emerald-50/70 via-white to-slate-50 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 selection:bg-emerald-600 selection:text-white">
+    <div className="bg-gradient-to-br from-blue-50/70 via-white to-amber-50/50 flex flex-col justify-center py-6 sm:py-10 px-3 sm:px-4 lg:px-8 selection:bg-blue-600 selection:text-white">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:text-emerald-800 mb-6 transition"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-800 mb-6 transition"
         >
           <ArrowLeft className="h-3.5 w-3.5" /> Back to Choutuppal.in
         </Link>
 
         <div className="flex items-center justify-center gap-2.5">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white border border-slate-200/80 p-1 shadow-md shadow-emerald-600/10 shrink-0">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white border border-slate-200/80 p-1 shadow-md shadow-blue-600/10 shrink-0">
             <Image
               src="/assets/choutuppal-favicon.png"
               alt="Choutuppal Pin"
@@ -200,7 +200,7 @@ export default function LoginPage() {
             />
           </div>
           <span className="text-2xl font-black text-slate-900 tracking-tight">
-            Choutuppal<span className="text-emerald-600">.in</span>
+            Choutuppal<span className="text-blue-700">.in</span>
           </span>
         </div>
         <h2 className="mt-3 text-center text-xl font-black text-slate-900">
@@ -220,7 +220,7 @@ export default function LoginPage() {
               onClick={() => setTab('email')}
               className={`py-2 text-xs font-bold rounded-xl transition cursor-pointer ${
                 tab === 'email'
-                  ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/30'
+                  ? 'gradient-brand text-white shadow-sm shadow-blue-600/25'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -231,7 +231,7 @@ export default function LoginPage() {
               onClick={() => setTab('whatsapp')}
               className={`py-2 text-xs font-bold rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer ${
                 tab === 'whatsapp'
-                  ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/30'
+                  ? 'gradient-brand text-white shadow-sm shadow-blue-600/25'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -254,8 +254,8 @@ export default function LoginPage() {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="admin@choutuppal.in"
-                    className="w-full bg-slate-50/50 border border-slate-200 rounded-xl pl-9 pr-3 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-hidden focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 transition"
+                    placeholder="admin@example.com"
+                    className="w-full bg-slate-50/50 border border-slate-200 rounded-xl pl-9 pr-3 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 transition"
                   />
                 </div>
               </div>
@@ -272,7 +272,7 @@ export default function LoginPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full bg-slate-50/50 border border-slate-200 rounded-xl pl-9 pr-3 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-hidden focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 transition"
+                    className="w-full bg-slate-50/50 border border-slate-200 rounded-xl pl-9 pr-3 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 transition"
                   />
                 </div>
               </div>
@@ -282,7 +282,7 @@ export default function LoginPage() {
                   <input
                     type="checkbox"
                     defaultChecked
-                    className="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+                    className="rounded border-slate-300 text-blue-600 focus:ring-blue-500"
                   />
                   <span>Remember me on this device</span>
                 </label>
@@ -291,7 +291,7 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-md shadow-emerald-600/25 transition-all cursor-pointer disabled:opacity-60 active:scale-98"
+                className="w-full py-2.5 px-4 gradient-brand hover:opacity-95 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-md shadow-blue-600/25 transition-all cursor-pointer disabled:opacity-60 active:scale-[0.98]"
               >
                 {loading ? (
                   <>
@@ -323,8 +323,8 @@ export default function LoginPage() {
                     maxLength={10}
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="9848012345"
-                    className="w-full bg-slate-50/50 border border-slate-200 rounded-r-xl px-3 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-hidden focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 transition"
+                    placeholder="Enter 10-digit mobile number"
+                    className="w-full bg-slate-50/50 border border-slate-200 rounded-r-xl px-3 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 transition"
                   />
                 </div>
                 <p className="text-[11px] text-slate-500 mt-1">
@@ -335,7 +335,7 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-md shadow-emerald-600/25 transition-all cursor-pointer disabled:opacity-60 active:scale-98"
+                className="w-full py-2.5 px-4 gradient-brand hover:opacity-95 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-md shadow-blue-600/25 transition-all cursor-pointer disabled:opacity-60 active:scale-[0.98]"
               >
                 {loading ? (
                   <>
@@ -351,12 +351,12 @@ export default function LoginPage() {
               </button>
 
               {magicSent && (
-                <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800 space-y-1">
+                <div className="p-3 bg-blue-50 border border-blue-200 rounded-xl text-xs text-blue-900 space-y-1">
                   <div className="flex items-center gap-1.5 font-bold">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                    <CheckCircle2 className="h-4 w-4 text-blue-600" />
                     <span>WhatsApp Link Generated!</span>
                   </div>
-                  <p className="text-[11px] text-emerald-700">
+                  <p className="text-[11px] text-blue-700">
                     Your session has been validated and you are being redirected automatically.
                   </p>
                 </div>
@@ -370,7 +370,7 @@ export default function LoginPage() {
               New business owner or citizen in Choutuppal?{' '}
               <Link
                 href="/register"
-                className="font-bold text-emerald-700 hover:text-emerald-800 underline decoration-emerald-500/50 hover:decoration-emerald-700"
+                className="font-bold text-blue-700 hover:text-blue-800 underline decoration-blue-500/50 hover:decoration-blue-700"
               >
                 Register Your Shop Free &rarr;
               </Link>

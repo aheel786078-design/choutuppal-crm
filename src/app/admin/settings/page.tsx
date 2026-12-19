@@ -267,10 +267,10 @@ export default function SettingsAdminPage() {
         onRefresh={fetchSettings}
       />
 
-      <div className="p-6 space-y-6 max-w-4xl mx-auto w-full">
+      <div className="p-4 sm:p-6 space-y-6 max-w-6xl mx-auto w-full">
         {/* Saved Confirmation Alert */}
         {savedAt && (
-          <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl text-emerald-800 text-xs font-semibold flex items-center justify-between shadow-xs">
+          <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl text-emerald-800 text-xs font-semibold flex items-center justify-between shadow-sm">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-600" />
               <span>కాన్ఫిగరేషన్ విజయవంతంగా సేవ్ చేయబడింది! ({savedAt})</span>
@@ -286,7 +286,7 @@ export default function SettingsAdminPage() {
 
         {/* Error Alert */}
         {errorMsg && (
-          <div className="p-4 bg-red-50 border border-red-200 rounded-2xl text-red-800 text-xs font-semibold flex items-center gap-2 shadow-xs">
+          <div className="p-4 bg-red-50 border border-red-200 rounded-2xl text-red-800 text-xs font-semibold flex items-center gap-2 shadow-sm">
             <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
             <span>{errorMsg}</span>
           </div>
@@ -295,7 +295,7 @@ export default function SettingsAdminPage() {
         {/* WhatsApp Live Inbox Direct Action Banner */}
         <div className="p-5 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white rounded-2xl shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-xl bg-white/15 backdrop-blur-xs flex items-center justify-center shrink-0 border border-white/20">
+            <div className="w-11 h-11 rounded-xl bg-white/15 backdrop-blur-sm flex items-center justify-center shrink-0 border border-white/20">
               <MessageSquare className="w-6 h-6 text-white" />
             </div>
             <div>
@@ -312,7 +312,7 @@ export default function SettingsAdminPage() {
           </div>
           <Link
             href="/admin/inbox"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white text-emerald-800 hover:bg-emerald-50 active:bg-emerald-100 rounded-xl font-bold text-xs shadow-xs transition-all shrink-0 cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white text-emerald-800 hover:bg-emerald-50 active:bg-emerald-100 rounded-xl font-bold text-xs shadow-sm transition-all shrink-0 cursor-pointer"
           >
             <MessageSquare className="w-4 h-4 text-emerald-600" />
             <span>ఓపెన్ లైవ్ ఇన్‌బాక్స్ (Open Inbox) →</span>
@@ -320,7 +320,7 @@ export default function SettingsAdminPage() {
         </div>
 
         {/* 1. CREDENTIALS CONFIGURATION FORM */}
-        <form onSubmit={handleSave} className="bg-white border border-slate-200/80 rounded-2xl p-6 space-y-5 shadow-xs">
+        <form onSubmit={handleSave} className="bg-white border border-slate-200/80 rounded-2xl p-6 space-y-5 shadow-sm">
           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
             <div className="flex items-center gap-2">
               <Key className="w-4 h-4 text-emerald-600" />
@@ -428,7 +428,7 @@ export default function SettingsAdminPage() {
                   setCopiedUrl(true)
                   setTimeout(() => setCopiedUrl(false), 2000)
                 }}
-                className="px-3 py-1 bg-white hover:bg-slate-100 border border-slate-200 rounded-lg text-[11px] font-medium text-slate-700 flex items-center gap-1 shrink-0 cursor-pointer transition-all shadow-2xs"
+                className="px-3 py-1 bg-white hover:bg-slate-100 border border-slate-200 rounded-lg text-[11px] font-medium text-slate-700 flex items-center gap-1 shrink-0 cursor-pointer transition-all shadow-sm"
               >
                 {copiedUrl ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{copiedUrl ? 'Copied URL!' : 'Copy URL'}</span>
@@ -494,8 +494,8 @@ export default function SettingsAdminPage() {
         </form>
 
         {/* 2. TEST API CONNECTION & LIVE DIAGNOSTICS */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-6 space-y-5 shadow-xs">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div className="bg-white border border-slate-200/80 rounded-2xl p-6 space-y-5 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
             <div className="flex items-center gap-2">
               <Radio className="w-4 h-4 text-blue-600 animate-pulse" />
               <h3 className="font-bold text-sm text-slate-900">API Connection Test &amp; Live Diagnostics</h3>
@@ -674,13 +674,13 @@ export default function SettingsAdminPage() {
         </div>
 
         {/* 3. RECENT WHATSAPP ACTIVITY & LOGS MONITOR */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-6 space-y-4 shadow-xs">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div className="bg-white border border-slate-200/80 rounded-2xl p-6 space-y-4 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
             <div className="flex items-center gap-2">
               <Activity className="w-4 h-4 text-emerald-600" />
               <h3 className="font-bold text-sm text-slate-900">ఇటీవలి WhatsApp సందేశాలు &amp; వెబ్‌హుక్ లాగ్‌లు</h3>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/admin/inbox"
                 className="text-xs font-bold text-emerald-700 hover:text-emerald-900 flex items-center gap-1.5 cursor-pointer bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-lg border border-emerald-200 transition-colors"
@@ -743,7 +743,7 @@ export default function SettingsAdminPage() {
         </div>
 
         {/* 4. META PORTAL SETUP STEP-BY-STEP CHECKLIST */}
-        <div className="p-5 bg-blue-50/80 border border-blue-200 rounded-2xl space-y-3 text-xs text-blue-900 shadow-xs">
+        <div className="p-5 bg-blue-50/80 border border-blue-200 rounded-2xl space-y-3 text-xs text-blue-900 shadow-sm">
           <div className="flex items-center gap-2 font-bold text-blue-950 text-sm">
             <Info className="w-4 h-4 text-blue-600 shrink-0" />
             <span>Meta Developer Portal లో మెసేజ్ రిప్లై రావడానికి ముఖ్యమైన 4 సెట్టింగ్‌లు:</span>

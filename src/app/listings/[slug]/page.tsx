@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { loadStore, isListingPublished } from '@/lib/store'
 import { resolveListingEntitlements } from '@/lib/entitlement-resolver'
 import { ListingDetailView } from '@/components/business/listing-detail-view'
-import { getBaseUrl, getListingSlug } from '@/lib/utils'
+import { getBaseUrl, getListingSlug, sanitizeImageUrl } from '@/lib/utils'
 
 export const dynamic = 'force-dynamic'
 
@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: ListingPageProps): Promise<Me
   const baseUrl = getBaseUrl()
   const fallbackImage =
     'https://images.unsplash.com/photo-1582650625119-3a31f8fa2699?auto=format&fit=crop&w=1200&h=630&q=80'
-  let rawImage = listing.coverImage || listing.logo || fallbackImage
+  let rawImage = sanitizeImageUrl(listing.coverImage || listing.logo || fallbackImage)
   if (rawImage.includes('unsplash.com') && !rawImage.includes('w=1200')) {
     rawImage = `${rawImage.split('?')[0]}?auto=format&fit=crop&w=1200&h=630&q=80`
   }

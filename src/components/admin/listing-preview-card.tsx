@@ -52,12 +52,12 @@ export function ListingDualPreview({
   const activeImage = coverImage && coverImage.trim().length > 0 ? coverImage : fallbackImage
 
   return (
-    <div className="bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 p-4 space-y-4">
+    <div className="bg-white border border-slate-200/80 rounded-2xl shadow-sm text-slate-900 p-4 space-y-4">
       {/* Top Header & Tab Toggle */}
-      <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+      <div className="flex items-center justify-between border-b border-slate-200 pb-3 flex-wrap gap-2">
         <div className="flex items-center gap-2">
-          <Sparkles className="w-4 h-4 text-emerald-400" />
-          <h3 className="text-xs font-semibold text-white uppercase tracking-wider">
+          <Sparkles className="w-4 h-4 text-emerald-600" />
+          <h3 className="text-xs font-semibold text-slate-900 uppercase tracking-wider">
             Live Output Preview
           </h3>
         </div>
@@ -70,7 +70,7 @@ export function ListingDualPreview({
             className={`flex items-center gap-1.5 px-3 py-1 rounded font-medium transition-colors ${
               tab === 'whatsapp'
                 ? 'bg-emerald-600 text-white font-semibold'
-                : 'text-slate-400 hover:text-slate-200'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             <Smartphone className="w-3.5 h-3.5" />
@@ -82,7 +82,7 @@ export function ListingDualPreview({
             className={`flex items-center gap-1.5 px-3 py-1 rounded font-medium transition-colors ${
               tab === 'website'
                 ? 'bg-blue-600 text-white font-semibold'
-                : 'text-slate-400 hover:text-slate-200'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             <Globe className="w-3.5 h-3.5" />
@@ -94,9 +94,9 @@ export function ListingDualPreview({
       {/* Preset Photo Quick Picker */}
       {onSelectPreset && (
         <div className="space-y-1.5 bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-slate-800">
-          <div className="flex items-center justify-between text-[11px] text-slate-400">
+          <div className="flex items-center justify-between text-[11px] text-slate-600">
             <span className="flex items-center gap-1 font-medium">
-              <ImageIcon className="w-3 h-3 text-blue-400" />
+              <ImageIcon className="w-3 h-3 text-blue-600" />
               Quick Pick High-Res Cover Photo:
             </span>
           </div>
@@ -114,7 +114,7 @@ export function ListingDualPreview({
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={p.url} alt={p.label} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
-                <span className="absolute inset-x-0 bottom-0 bg-slate-50/80 text-[9px] text-white px-1 truncate py-0.5">
+                <span className="absolute inset-x-0 bottom-0 bg-slate-900/75 text-[9px] text-white px-1 truncate py-0.5">
                   {p.label.split('/')[0]}
                 </span>
               </button>
@@ -148,7 +148,7 @@ export function ListingDualPreview({
                 VERIFIED
               </div>
               {price && (
-                <div className="absolute bottom-2 left-2 bg-slate-50/80 backdrop-blur-sm text-emerald-400 font-semibold text-[11px] px-2 py-0.5 rounded">
+                <div className="absolute bottom-2 left-2 bg-white/90 backdrop-blur-sm text-emerald-700 font-semibold text-[11px] px-2 py-0.5 rounded shadow-sm">
                   {price}
                 </div>
               )}
@@ -202,7 +202,7 @@ export function ListingDualPreview({
       ) : (
         /* Tab 2: Website Card Mockup */
         <div className="bg-slate-50 rounded-xl p-3 border border-slate-200 text-slate-800">
-          <div className="flex items-center justify-between text-[11px] text-blue-400 pb-2 mb-2 border-b border-slate-200">
+          <div className="flex items-center justify-between text-[11px] text-blue-600 font-medium pb-2 mb-2 border-b border-slate-200">
             <span>Website Portal Card (User View)</span>
             <span className="text-[10px] text-slate-500">choutuppal.in</span>
           </div>
@@ -240,7 +240,7 @@ export function ListingDualPreview({
                   <Phone className="w-3 h-3 text-emerald-600" />
                   <span>Call</span>
                 </button>
-                <button className="py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold flex items-center justify-center gap-1 shadow-2xs">
+                <button className="py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold flex items-center justify-center gap-1 shadow-sm">
                   <MessageCircle className="w-3 h-3" />
                   <span>WhatsApp</span>
                 </button>

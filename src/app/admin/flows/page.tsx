@@ -175,11 +175,11 @@ export default function AdminFlowsPage() {
         onRefresh={loadFlows}
       />
 
-      <div className="p-6 space-y-6 max-w-7xl mx-auto w-full">
+      <div className="p-4 sm:p-6 space-y-6 max-w-7xl mx-auto w-full">
         {/* Top Control Bar */}
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 bg-white border border-slate-200/80 shadow-xs p-4 rounded-xl">
-          <div className="flex flex-1 items-center gap-3 w-full md:w-auto">
-            <div className="relative flex-1 md:max-w-md">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 bg-white border border-slate-200/80 shadow-sm p-4 rounded-xl">
+          <div className="flex flex-1 flex-wrap items-center gap-3 w-full md:w-auto">
+            <div className="relative flex-1 min-w-[200px] md:max-w-md">
               <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
               <Input
                 placeholder="Search flows, keywords, templates..."
@@ -188,7 +188,7 @@ export default function AdminFlowsPage() {
                 className="pl-9 bg-white border-slate-200 text-xs text-slate-900"
               />
             </div>
-            <div className="flex items-center gap-1 bg-slate-100 border border-slate-200 p-0.5 rounded-lg text-xs">
+            <div className="flex items-center flex-wrap gap-1 bg-slate-100 border border-slate-200 p-0.5 rounded-lg text-xs">
               {(['ALL', 'active', 'draft', 'archived'] as const).map((st) => (
                 <button
                   key={st}
@@ -203,7 +203,7 @@ export default function AdminFlowsPage() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 w-full md:w-auto justify-end">
+          <div className="flex flex-wrap items-center gap-2 w-full md:w-auto justify-end">
             <Link href="/admin/inbox">
               <Button
                 variant="outline"
@@ -235,7 +235,7 @@ export default function AdminFlowsPage() {
         </div>
 
         {/* Sync Guarantee Banner */}
-        <div className="bg-gradient-to-r from-emerald-50 via-white to-slate-50 border border-emerald-200 rounded-xl p-4 flex items-center justify-between gap-4">
+        <div className="bg-gradient-to-r from-emerald-50 via-white to-slate-50 border border-emerald-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="h-9 w-9 rounded-lg bg-emerald-100 border border-emerald-200 flex items-center justify-center text-emerald-700 shrink-0">
               <GitFork className="h-4 w-4" />
@@ -244,14 +244,14 @@ export default function AdminFlowsPage() {
               <p className="text-xs font-bold text-slate-900">
                 Dual Admin &amp; CRM Sync Engine Active
               </p>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] text-slate-600">
                 Any changes made here in Admin Panel or in the CRM Portal (/crm/flows) are automatically synchronized in real-time.
               </p>
             </div>
           </div>
           <Link
             href="/crm/flows"
-            className="text-xs text-emerald-400 hover:text-emerald-300 font-medium inline-flex items-center gap-1 shrink-0"
+            className="text-xs text-emerald-700 hover:text-emerald-900 font-semibold inline-flex items-center gap-1 shrink-0"
           >
             Open in CRM <ExternalLink className="h-3 w-3" />
           </Link>
@@ -259,15 +259,15 @@ export default function AdminFlowsPage() {
 
         {/* Flows Grid */}
         {loading ? (
-          <div className="py-20 flex flex-col items-center justify-center gap-3 text-slate-400">
-            <Loader2 className="h-8 w-8 animate-spin text-emerald-500" />
+          <div className="py-20 flex flex-col items-center justify-center gap-3 text-slate-500">
+            <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
             <span className="text-xs font-medium">Loading WhatsApp Flows...</span>
           </div>
         ) : filteredFlows.length === 0 ? (
           <div className="py-16 text-center border border-dashed border-slate-300 rounded-xl bg-white p-8">
             <Workflow className="h-10 w-10 text-slate-400 mx-auto mb-3" />
             <h3 className="text-sm font-bold text-slate-900">No WhatsApp Flows Found</h3>
-            <p className="text-xs text-slate-400 mt-1 max-w-md mx-auto">
+            <p className="text-xs text-slate-600 mt-1 max-w-md mx-auto">
               Create your first WhatsApp conversational flow or choose from pre-built templates for emergency services, business directory, or real estate inquiries.
             </p>
             <Button
@@ -290,7 +290,7 @@ export default function AdminFlowsPage() {
               return (
                 <div
                   key={flow.id}
-                  className="flex flex-col justify-between rounded-xl border border-slate-200/80 bg-white p-5 hover:border-emerald-300 shadow-xs transition-all shadow-sm group"
+                  className="flex flex-col justify-between rounded-xl border border-slate-200/80 bg-white p-5 hover:border-emerald-300 transition-all shadow-sm group"
                 >
                   <div className="space-y-3">
                     <div className="flex items-start justify-between gap-2">
@@ -302,12 +302,12 @@ export default function AdminFlowsPage() {
                       </div>
                       <Badge
                         variant="outline"
-                        className={`text-[10px] shrink-0 font-medium ${
+                        className={`text-[10px] shrink-0 font-semibold ${
                           isLive
-                            ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
+                            ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
                             : flow.status === 'archived'
-                            ? 'bg-slate-800 text-slate-400 border-slate-700'
-                            : 'bg-amber-500/10 text-amber-400 border-amber-500/30'
+                            ? 'bg-slate-100 text-slate-700 border-slate-200'
+                            : 'bg-amber-50 text-amber-800 border-amber-200'
                         }`}
                       >
                         {isLive ? 'Active' : flow.status === 'archived' ? 'Archived' : 'Draft'}
@@ -319,7 +319,7 @@ export default function AdminFlowsPage() {
                     </p>
 
                     <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                      <span className="text-[10px] font-medium text-slate-400">Trigger:</span>
+                      <span className="text-[10px] font-medium text-slate-500">Trigger:</span>
                       {keywords.length > 0 ? (
                         keywords.slice(0, 3).map((kw, i) => (
                           <span
@@ -330,13 +330,13 @@ export default function AdminFlowsPage() {
                           </span>
                         ))
                       ) : (
-                        <span className="text-[10px] text-slate-500">First Inbound Message</span>
+                        <span className="text-[10px] text-slate-600">First Inbound Message</span>
                       )}
                     </div>
                   </div>
 
                   <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between">
-                    <span className="text-[11px] text-slate-400 flex items-center gap-1">
+                    <span className="text-[11px] text-slate-500 flex items-center gap-1">
                       <MessageSquare className="h-3 w-3 text-slate-500" />
                       {flow.run_count ?? 0} runs
                     </span>
@@ -346,7 +346,7 @@ export default function AdminFlowsPage() {
                         variant="ghost"
                         size="sm"
                         onClick={() => handleDelete(flow.id, flow.name)}
-                        className="h-8 w-8 p-0 text-slate-400 hover:text-red-400 hover:bg-red-500/10"
+                        className="h-8 w-8 p-0 text-slate-500 hover:text-red-600 hover:bg-red-50"
                         title="Delete Flow"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
@@ -371,11 +371,11 @@ export default function AdminFlowsPage() {
       <Dialog open={createOpen} onOpenChange={setCreateOpen}>
         <DialogContent className="max-w-2xl bg-white border-slate-200 text-slate-900">
           <DialogHeader>
-            <DialogTitle className="text-base font-bold text-white flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-emerald-400" />
+            <DialogTitle className="text-base font-bold text-slate-900 flex items-center gap-2">
+              <Sparkles className="h-4 w-4 text-emerald-600" />
               Create WhatsApp Flow
             </DialogTitle>
-            <DialogDescription className="text-xs text-slate-400">
+            <DialogDescription className="text-xs text-slate-600">
               Pick a ready-made Choutuppal template or start with a blank flow canvas.
             </DialogDescription>
           </DialogHeader>
@@ -397,14 +397,14 @@ export default function AdminFlowsPage() {
                     >
                       <div>
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-slate-900 group-hover:text-emerald-400">
+                          <span className="text-xs font-bold text-slate-900 group-hover:text-emerald-700">
                             {tpl.name}
                           </span>
-                          <span className="text-[10px] text-slate-400 bg-white border border-slate-200 px-1.5 py-0.5 rounded">
+                          <span className="text-[10px] text-slate-600 bg-white border border-slate-200 px-1.5 py-0.5 rounded">
                             {tpl.node_count} nodes
                           </span>
                         </div>
-                        <p className="text-[11px] text-slate-400 mt-1 line-clamp-2">
+                        <p className="text-[11px] text-slate-600 mt-1 line-clamp-2">
                           {tpl.description}
                         </p>
                       </div>

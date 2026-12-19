@@ -76,7 +76,7 @@ export default async function ListingsPage({ searchParams }: ListingsPageProps) 
     listings = listings.filter((l) => {
       const vid = (l.villageId || '').toLowerCase()
       const vname = (l.villageName || '').toLowerCase()
-      return vid === village || vname.includes(village)
+      return vid === village || vid === `v-${village}` || vname.includes(village)
     })
   }
 
@@ -98,34 +98,39 @@ export default async function ListingsPage({ searchParams }: ListingsPageProps) 
   )
   const availableSubcategories = activeCategory?.subcategories || []
 
+  const activeVillage = STANDARD_VILLAGES.find(
+    (v) => v.slug.toLowerCase() === village || v.id.toLowerCase() === village || v.name.toLowerCase() === village
+  )
+
   return (
-    <div className="min-h-screen bg-slate-50/60 pb-16">
+    <div className="min-h-screen bg-slate-50/60 pb-6 sm:pb-10">
       {/* HEADER BANNER */}
-      <div className="bg-gradient-to-r from-blue-900 via-indigo-900 to-blue-950 text-white py-8 px-4 sm:px-6 lg:px-8">
+      <div className="bg-gradient-to-r from-blue-700 via-blue-600 to-amber-500 text-white py-8 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-white mb-3"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-100 hover:text-white mb-3 transition"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> Back to Home
           </Link>
           <h1 className="text-2xl sm:text-3xl font-black">
             చౌటుప్పల్ బిజినెస్ డైరెక్టరీ (Choutuppal Directory)
           </h1>
-          <p className="mt-1 text-xs sm:text-sm text-slate-300">
+          <p className="mt-1 text-xs sm:text-sm text-blue-50">
             Showing {listings.length} verified listings with phone numbers, photos, and instant WhatsApp chat
           </p>
 
           {/* FILTER CONTROLS */}
-          <form method="GET" action="/listings" className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-2 bg-white/10 p-2.5 rounded-2xl backdrop-blur-md border border-white/20">
-            <div className="flex items-center gap-2 bg-white rounded-xl px-3 py-2 text-slate-800">
+          <form method="GET" action="/listings" className="mt-6 grid grid-cols-1 sm:grid-cols-12 gap-2 bg-white/15 p-2.5 rounded-2xl backdrop-blur-md border border-white/25">
+            {territoryId ? <input type="hidden" name="territoryId" value={territoryId} /> : null}
+            <div className="sm:col-span-4 flex items-center gap-2 bg-white rounded-xl px-3 py-2 text-slate-800">
               <Search className="h-4 w-4 text-slate-400 shrink-0" />
               <input
                 type="text"
                 name="q"
                 defaultValue={params.q || ''}
                 placeholder="Search shop, doctor, plumber..."
-                className="w-full text-xs sm:text-sm focus:outline-hidden"
+                className="w-full text-xs sm:text-sm focus:outline-none"
               />
             </div>
 
@@ -136,7 +141,7 @@ export default async function ListingsPage({ searchParams }: ListingsPageProps) 
                   (c) => c.id === rawCat || c.id.replace(/^cat-/, '') === cleanCat
                 )?.id || 'all'
               }
-              className="bg-white text-slate-800 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-hidden"
+              className="sm:col-span-3 bg-white text-slate-800 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none"
             >
               <option value="all">All Categories (అన్ని విభాగాలు)</option>
               {STANDARD_CATEGORIES.map((c) => (
@@ -146,9 +151,22 @@ export default async function ListingsPage({ searchParams }: ListingsPageProps) 
               ))}
             </select>
 
+            <select
+              name="village"
+              defaultValue={activeVillage?.slug || 'all'}
+              className="sm:col-span-3 bg-white text-slate-800 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none"
+            >
+              <option value="all">All Villages (అన్ని గ్రామాలు)</option>
+              {STANDARD_VILLAGES.map((v) => (
+                <option key={v.id} value={v.slug}>
+                  {v.name}
+                </option>
+              ))}
+            </select>
+
             <button
               type="submit"
-              className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-black text-xs sm:text-sm py-2 px-4 rounded-xl shadow-md transition"
+              className="sm:col-span-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm py-2 px-4 rounded-xl shadow-md transition"
             >
               Filter Listings
             </button>
@@ -156,17 +174,17 @@ export default async function ListingsPage({ searchParams }: ListingsPageProps) 
 
           {/* SUBCATEGORIES CHIPS (ఉప-విభాగాలు) */}
           {availableSubcategories.length > 0 && (
-            <div className="mt-4 pt-3 border-t border-white/15 flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
-              <span className="text-xs text-amber-300 font-bold shrink-0 flex items-center gap-1">
+            <div className="mt-4 pt-3 border-t border-white/15 flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+              <span className="text-xs text-amber-200 font-bold shrink-0 flex items-center gap-1">
                 <Tag className="w-3.5 h-3.5" />
                 <span>విభాగాలు:</span>
               </span>
               <Link
-                href={`/listings?cat=${activeCategory.id}`}
+                href={`/listings?cat=${activeCategory.id}${village ? `&village=${encodeURIComponent(village)}` : ''}`}
                 className={cn(
                   'px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition border',
                   !sub
-                    ? 'bg-amber-400 text-slate-950 border-amber-300 font-bold shadow-xs'
+                    ? 'bg-amber-400 text-slate-950 border-amber-300 font-bold shadow-sm'
                     : 'bg-white/10 text-white border-white/20 hover:bg-white/20'
                 )}
               >
@@ -175,11 +193,11 @@ export default async function ListingsPage({ searchParams }: ListingsPageProps) 
               {availableSubcategories.map((sc) => (
                 <Link
                   key={sc.id}
-                  href={`/listings?cat=${activeCategory.id}&sub=${encodeURIComponent(sc.name)}`}
+                  href={`/listings?cat=${activeCategory.id}&sub=${encodeURIComponent(sc.name)}${village ? `&village=${encodeURIComponent(village)}` : ''}`}
                   className={cn(
                     'px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition border',
                     sub === sc.name.toLowerCase() || sub === sc.id
-                      ? 'bg-amber-400 text-slate-950 border-amber-300 font-bold shadow-xs'
+                      ? 'bg-amber-400 text-slate-950 border-amber-300 font-bold shadow-sm'
                       : 'bg-white/10 text-white border-white/20 hover:bg-white/20'
                   )}
                 >
@@ -211,7 +229,7 @@ export default async function ListingsPage({ searchParams }: ListingsPageProps) 
               return (
                 <div
                   key={item.id}
-                  className="bg-white rounded-2xl overflow-hidden shadow-xs border border-slate-200 hover:shadow-md transition flex flex-col justify-between"
+                  className="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 hover:shadow-md transition flex flex-col justify-between"
                 >
                   <div>
                     {/* PHOTO ROW */}
@@ -225,24 +243,24 @@ export default async function ListingsPage({ searchParams }: ListingsPageProps) 
                         fill
                         className="object-cover group-hover:scale-105 transition-transform duration-300"
                       />
-                      <div className="absolute top-2 left-2 flex items-center gap-1 bg-white/95 px-2 py-0.5 rounded-md text-[11px] font-bold text-slate-900 shadow-xs">
+                      <div className="absolute top-2 left-2 flex items-center gap-1 bg-white/95 px-2 py-0.5 rounded-md text-[11px] font-bold text-slate-900 shadow-sm">
                         <CheckCircle2 className="h-3.5 w-3.5 text-blue-600" />
                         <span>Verified</span>
                       </div>
                       <div className="absolute top-2 right-2 flex items-center gap-1">
                         {ent.isFeatured && (
-                          <div className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase shadow-xs flex items-center gap-1">
+                          <div className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase shadow-sm flex items-center gap-1">
                             <Star className="h-3 w-3 fill-white" />
                             Featured
                           </div>
                         )}
                         {ent.isPremium && (
-                          <div className="bg-gradient-to-r from-amber-500 to-amber-600 text-white px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase shadow-xs">
+                          <div className="bg-gradient-to-r from-amber-500 to-amber-600 text-white px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase shadow-sm">
                             Premium
                           </div>
                         )}
                       </div>
-                      <div className="absolute bottom-2 left-2 bg-black/60 backdrop-blur-xs text-white text-[10px] font-medium px-2 py-0.5 rounded">
+                      <div className="absolute bottom-2 left-2 bg-black/60 backdrop-blur-sm text-white text-[10px] font-medium px-2 py-0.5 rounded">
                         {item.categoryName || 'Business'}
                       </div>
                     </Link>
@@ -267,18 +285,27 @@ export default async function ListingsPage({ searchParams }: ListingsPageProps) 
 
                 {/* ACTION BUTTONS */}
                 <div className="p-4 pt-0 grid grid-cols-2 gap-2">
-                  <a
-                    href={`tel:${item.phone}`}
-                    className="flex items-center justify-center gap-1.5 border border-slate-200 hover:bg-slate-50 text-slate-700 py-2.5 rounded-xl text-xs font-bold transition"
-                  >
-                    <Phone className="h-3.5 w-3.5 text-blue-600" />
-                    Call
-                  </a>
+                  {item.phone ? (
+                    <a
+                      href={`tel:${item.phone}`}
+                      className="flex items-center justify-center gap-1.5 border border-slate-200 hover:bg-slate-50 text-slate-700 py-2.5 rounded-xl text-xs font-bold transition"
+                    >
+                      <Phone className="h-3.5 w-3.5 text-blue-600" />
+                      Call
+                    </a>
+                  ) : (
+                    <Link
+                      href={`/business/${item.slug || item.id}`}
+                      className="flex items-center justify-center gap-1.5 border border-blue-200 bg-blue-50/70 hover:bg-blue-100 text-blue-700 py-2.5 rounded-xl text-xs font-bold transition"
+                    >
+                      View Details
+                    </Link>
+                  )}
                   <a
                     href={getListingWhatsAppUrl(item.title, item.id)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-xl text-xs font-bold transition shadow-xs"
+                    className="flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-xl text-xs font-bold transition shadow-sm"
                   >
                     <MessageCircle className="h-3.5 w-3.5" />
                     WhatsApp

@@ -7,6 +7,13 @@ import { BannerItem } from '@/lib/types'
 import { PRESET_PHOTO_COVERS } from '@/lib/constants'
 import { MediaPickerModal } from '@/components/common/media-picker-modal'
 
+function formatBannerType(type: string) {
+  return (type || '')
+    .toLowerCase()
+    .replace(/_/g, ' ')
+    .replace(/\b\w/g, (c) => c.toUpperCase())
+}
+
 export default function BannersAdminPage() {
   const [banners, setBanners] = useState<BannerItem[]>([])
   const [loading, setLoading] = useState(true)
@@ -151,21 +158,21 @@ export default function BannersAdminPage() {
         addLabel="Add Banner"
       />
 
-      <div className="p-6 space-y-6 max-w-7xl mx-auto w-full">
+      <div className="p-4 sm:p-6 space-y-6 max-w-7xl mx-auto w-full">
         {actionMsg && (
-          <div className="bg-emerald-950/60 border border-emerald-800 text-emerald-300 px-4 py-2.5 rounded-xl text-xs flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+          <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-2.5 rounded-xl text-xs flex items-center gap-2 font-medium">
+            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
             <span>{actionMsg}</span>
           </div>
         )}
 
         {error && (
-          <div className="bg-red-950/60 border border-red-800 text-red-300 px-4 py-2.5 rounded-xl text-xs flex items-center justify-between">
+          <div className="bg-red-50 border border-red-200 text-red-800 px-4 py-2.5 rounded-xl text-xs flex items-center justify-between font-medium">
             <div className="flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 text-red-400" />
+              <AlertCircle className="w-4 h-4 text-red-600" />
               <span>{error}</span>
             </div>
-            <button onClick={fetchBanners} className="underline hover:text-white text-[11px]">Retry</button>
+            <button onClick={fetchBanners} className="underline hover:text-red-950 text-[11px]">Retry</button>
           </div>
         )}
 
@@ -175,8 +182,8 @@ export default function BannersAdminPage() {
             <span className="text-xs">Loading persisted banners...</span>
           </div>
         ) : banners.length === 0 ? (
-          <div className="text-center p-16 bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 space-y-3">
-            <ImageIcon className="w-10 h-10 text-slate-600 mx-auto" />
+          <div className="text-center p-16 bg-white border border-slate-200/80 rounded-2xl shadow-sm text-slate-900 space-y-3">
+            <ImageIcon className="w-10 h-10 text-slate-400 mx-auto" />
             <h4 className="text-sm font-semibold text-slate-700">No Banners Found</h4>
             <p className="text-xs text-slate-500 max-w-sm mx-auto">
               Promotional banners display on the homepage carousel and category headers.
@@ -191,16 +198,16 @@ export default function BannersAdminPage() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {banners.map((item) => (
-              <div key={item.id} className="bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 overflow-hidden shadow">
+              <div key={item.id} className="bg-white border border-slate-200/80 rounded-2xl shadow-sm text-slate-900 overflow-hidden">
                 <div className="relative h-44 bg-slate-100">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={item.imageUrl} alt={item.title} className="w-full h-full object-cover" />
-                  <span className="absolute top-2 left-2 bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-xs">
-                    {item.type}
+                  <span className="absolute top-2 left-2 bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-sm">
+                    {formatBannerType(item.type)}
                   </span>
                   <button
                     onClick={() => handleToggle(item.id)}
-                    className={`absolute top-2 right-2 px-2 py-0.5 rounded text-[10px] font-bold shadow-xs flex items-center gap-1 ${
+                    className={`absolute top-2 right-2 px-2 py-0.5 rounded text-[10px] font-bold shadow-sm flex items-center gap-1 ${
                       item.isActive ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700 border border-slate-200'
                     }`}
                   >
@@ -234,7 +241,7 @@ export default function BannersAdminPage() {
 
       {isModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 max-w-md w-full p-6 space-y-4 shadow-xl">
+          <div className="bg-white border border-slate-200/80 rounded-2xl shadow-sm text-slate-900 max-w-md w-full p-6 space-y-4 shadow-xl">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="text-sm font-bold text-slate-900">Create Banner Ad</h3>
               <button onClick={() => setIsModalOpen(false)}>
@@ -259,7 +266,7 @@ export default function BannersAdminPage() {
                   <button
                     type="button"
                     onClick={() => setIsMediaPickerOpen(true)}
-                    className="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
+                    className="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-sm"
                   >
                     <Upload className="w-3.5 h-3.5" />
                     <span>ఫోటో ఎంచుకోండి లేదా అప్‌లోడ్ చేయండి (Choose / Upload)</span>

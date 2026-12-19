@@ -124,7 +124,7 @@ export function ImageUploader({
               onClick={() => setTab('file')}
               className={cn(
                 'flex-1 flex items-center justify-center gap-1.5 rounded-md py-1 transition-all',
-                tab === 'file' ? 'bg-white text-slate-900 shadow-xs font-bold' : 'hover:text-slate-900',
+                tab === 'file' ? 'bg-white text-slate-900 shadow-sm font-bold' : 'hover:text-slate-900',
               )}
             >
               <UploadCloud className="h-3.5 w-3.5" />
@@ -135,7 +135,7 @@ export function ImageUploader({
               onClick={() => setTab('url')}
               className={cn(
                 'flex-1 flex items-center justify-center gap-1.5 rounded-md py-1 transition-all',
-                tab === 'url' ? 'bg-white text-slate-900 shadow-xs font-bold' : 'hover:text-slate-900',
+                tab === 'url' ? 'bg-white text-slate-900 shadow-sm font-bold' : 'hover:text-slate-900',
               )}
             >
               <LinkIcon className="h-3.5 w-3.5" />

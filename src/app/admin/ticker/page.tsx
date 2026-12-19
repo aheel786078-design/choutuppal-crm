@@ -121,10 +121,10 @@ export default function TickerAdminPage() {
         subtitle="Manage continuous marquee announcements displayed on website and app header"
       />
 
-      <div className="p-6 space-y-6 max-w-7xl mx-auto w-full">
+      <div className="p-4 sm:p-6 space-y-6 max-w-7xl mx-auto w-full">
         {actionMsg && (
           <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-2.5 rounded-xl text-xs flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
             <span>{actionMsg}</span>
           </div>
         )}
@@ -132,14 +132,14 @@ export default function TickerAdminPage() {
         {error && (
           <div className="bg-red-50 border border-red-200 text-red-800 px-4 py-2.5 rounded-xl text-xs flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 text-red-400" />
+              <AlertCircle className="w-4 h-4 text-red-600" />
               <span>{error}</span>
             </div>
             <button onClick={fetchTickers} className="underline hover:text-slate-900 text-[11px]">Retry</button>
           </div>
         )}
 
-        <form onSubmit={handleAdd} className="bg-white border border-slate-200/80 rounded-2xl p-4 flex gap-3 shadow-xs">
+        <form onSubmit={handleAdd} className="bg-white border border-slate-200/80 rounded-2xl p-4 flex flex-col sm:flex-row gap-3 shadow-sm">
           <input
             type="text"
             required
@@ -151,14 +151,14 @@ export default function TickerAdminPage() {
           <button
             type="submit"
             disabled={saving}
-            className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-slate-900 rounded-xl text-xs font-bold shrink-0 flex items-center gap-1.5"
+            className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shrink-0 flex items-center justify-center gap-1.5"
           >
             {saving && <Loader2 className="w-3 h-3 animate-spin" />}
             <span>{saving ? 'Adding...' : 'Add Ticker'}</span>
           </button>
         </form>
 
-        <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-xs text-slate-900">
+        <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-sm text-slate-900">
           <div className="p-4 border-b border-slate-100 flex items-center justify-between">
             <h3 className="font-semibold text-xs text-slate-900">Active & Draft Announcements ({tickers.length})</h3>
             <span className="text-[11px] text-slate-500">Live on header marquee when active</span>

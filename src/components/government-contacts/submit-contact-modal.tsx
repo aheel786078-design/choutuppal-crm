@@ -79,25 +79,25 @@ export function SubmitContactModal({ categories, villages }: SubmitModalProps) {
           setSuccessMsg(null)
           setErrorMsg(null)
         }}
-        className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs sm:text-sm px-4 py-2.5 transition shadow-md active:scale-95"
+        className="inline-flex items-center gap-2 rounded-xl gradient-brand hover:opacity-95 text-white font-bold text-xs sm:text-sm px-4 py-2.5 transition shadow-md active:scale-95 cursor-pointer"
       >
         <UserPlus className="h-4 w-4 shrink-0" />
         <span>అధికారులు / లీడర్లు వివరాలు చేర్చండి</span>
       </button>
 
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in">
-          <div className="relative w-full max-w-lg rounded-3xl bg-white border border-slate-200 p-6 shadow-2xl overflow-y-auto max-h-[90vh]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+          <div className="relative w-full max-w-lg rounded-3xl bg-white border border-slate-200 p-6 shadow-2xl overflow-y-auto max-h-[90dvh]">
             <button
               onClick={() => setIsOpen(false)}
-              className="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-700 rounded-full hover:bg-slate-100 transition"
+              className="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-700 rounded-full hover:bg-slate-100 transition cursor-pointer"
               aria-label="Close modal"
             >
               <X className="h-5 w-5" />
             </button>
 
-            <div className="flex items-center gap-3 pb-4 border-b border-slate-100">
-              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700">
+            <div className="flex items-center gap-3 pb-4 pr-10 border-b border-slate-100">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
                 <Building2 className="h-5 w-5" />
               </div>
               <div>
@@ -117,7 +117,7 @@ export function SubmitContactModal({ categories, villages }: SubmitModalProps) {
                 <p className="text-xs text-emerald-700 mt-1 leading-relaxed">{successMsg}</p>
                 <button
                   onClick={() => setIsOpen(false)}
-                  className="mt-4 inline-flex items-center justify-center px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs hover:bg-emerald-700 transition"
+                  className="mt-4 inline-flex items-center justify-center px-4 py-2 rounded-xl bg-blue-600 text-white font-bold text-xs hover:bg-blue-700 transition cursor-pointer"
                 >
                   పూర్తయింది (Close)
                 </button>
@@ -140,9 +140,9 @@ export function SubmitContactModal({ categories, villages }: SubmitModalProps) {
                     <button
                       type="button"
                       onClick={() => setFormData({ ...formData, requestType: 'new_contact' })}
-                      className={`p-2.5 rounded-xl border text-center font-bold transition flex items-center justify-center gap-1.5 ${
+                      className={`p-2.5 rounded-xl border text-center font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${
                         formData.requestType === 'new_contact'
-                          ? 'bg-emerald-50 border-emerald-500 text-emerald-800'
+                          ? 'bg-blue-50 border-blue-500 text-blue-800'
                           : 'bg-slate-50 border-slate-200 text-slate-600'
                       }`}
                     >
@@ -173,7 +173,7 @@ export function SubmitContactModal({ categories, villages }: SubmitModalProps) {
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="ఉదా: కె. యాదగిరి లేదా సర్పంచ్ పేరు"
-                    className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-900 focus:outline-hidden focus:border-emerald-500"
+                    className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-500"
                   />
                 </div>
 
@@ -189,7 +189,7 @@ export function SubmitContactModal({ categories, villages }: SubmitModalProps) {
                       value={formData.designation}
                       onChange={(e) => setFormData({ ...formData, designation: e.target.value })}
                       placeholder="ఉదా: సబ్-ఇన్‌స్పెక్టర్ / సర్పంచ్ / AE"
-                      className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-900 focus:outline-hidden focus:border-emerald-500"
+                      className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-500"
                     />
                   </div>
 
@@ -200,7 +200,7 @@ export function SubmitContactModal({ categories, villages }: SubmitModalProps) {
                     <select
                       value={formData.category}
                       onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                      className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-900 focus:outline-hidden focus:border-emerald-500 bg-white"
+                      className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-500 bg-white"
                     >
                       {categories.map((c) => (
                         <option key={c.id} value={c.id}>
@@ -224,7 +224,7 @@ export function SubmitContactModal({ categories, villages }: SubmitModalProps) {
                       value={formData.phoneNumber}
                       onChange={(e) => setFormData({ ...formData, phoneNumber: e.target.value })}
                       placeholder="ఉదా: 9492359110 లేదా 08694-272233"
-                      className="w-full rounded-xl border border-slate-200 pl-9 pr-3 py-2 text-xs text-slate-900 focus:outline-hidden focus:border-emerald-500"
+                      className="w-full rounded-xl border border-slate-200 pl-9 pr-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-500"
                     />
                   </div>
                 </div>
@@ -238,7 +238,7 @@ export function SubmitContactModal({ categories, villages }: SubmitModalProps) {
                     <select
                       value={formData.village}
                       onChange={(e) => setFormData({ ...formData, village: e.target.value })}
-                      className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-900 focus:outline-hidden focus:border-emerald-500 bg-white"
+                      className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-500 bg-white"
                     >
                       {villages.map((v) => (
                         <option key={v} value={v}>
@@ -257,7 +257,7 @@ export function SubmitContactModal({ categories, villages }: SubmitModalProps) {
                       value={formData.officeAddress}
                       onChange={(e) => setFormData({ ...formData, officeAddress: e.target.value })}
                       placeholder="ఉదా: తహశీల్దార్ ఆఫీస్ కాంప్లెక్స్"
-                      className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-900 focus:outline-hidden focus:border-emerald-500"
+                      className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-500"
                     />
                   </div>
                 </div>
@@ -272,7 +272,7 @@ export function SubmitContactModal({ categories, villages }: SubmitModalProps) {
                     value={formData.notes}
                     onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                     placeholder="సమర్పకుడి వివరాలు లేదా మార్పుకు గల కారణం..."
-                    className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-900 focus:outline-hidden focus:border-emerald-500"
+                    className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-500"
                   />
                 </div>
 
@@ -286,14 +286,14 @@ export function SubmitContactModal({ categories, villages }: SubmitModalProps) {
                   <button
                     type="button"
                     onClick={() => setIsOpen(false)}
-                    className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition"
+                    className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition cursor-pointer"
                   >
                     రద్దు (Cancel)
                   </button>
                   <button
                     type="submit"
                     disabled={loading}
-                    className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white font-bold text-xs transition shadow-sm"
+                    className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-bold text-xs transition shadow-sm cursor-pointer"
                   >
                     {loading ? (
                       <>

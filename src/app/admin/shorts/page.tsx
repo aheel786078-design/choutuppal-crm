@@ -150,7 +150,7 @@ export default function ShortsAdminPage() {
         addLabel="Add Video Short"
       />
 
-      <div className="p-6 space-y-6 max-w-7xl mx-auto w-full">
+      <div className="p-4 sm:p-6 space-y-6 max-w-7xl mx-auto w-full">
         {error && (
           <div className="bg-rose-50 border border-rose-200 text-rose-800 text-xs p-3 rounded-xl flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -169,14 +169,14 @@ export default function ShortsAdminPage() {
             <span className="text-sm">Loading video shorts...</span>
           </div>
         ) : shorts.length === 0 ? (
-          <div className="bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 p-8 text-center text-slate-500">
+          <div className="bg-white border border-slate-200/80 rounded-2xl shadow-sm text-slate-900 p-8 text-center text-slate-500">
             <Clapperboard className="w-10 h-10 mx-auto mb-2 opacity-50" />
             <p className="text-sm">No video shorts found.</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             {shorts.map((item) => (
-              <div key={item.id} className="bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 overflow-hidden shadow">
+              <div key={item.id} className="bg-white border border-slate-200/80 rounded-2xl shadow-sm text-slate-900 overflow-hidden shadow">
                 <div className="relative h-48 bg-slate-100">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={item.thumbnailUrl} alt={item.title} className="w-full h-full object-cover" />
@@ -211,7 +211,7 @@ export default function ShortsAdminPage() {
 
       {isModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 max-w-md w-full p-6 space-y-4 shadow-xl">
+          <div className="bg-white border border-slate-200/80 rounded-2xl shadow-sm text-slate-900 max-w-md w-full p-6 space-y-4 shadow-xl">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="text-sm font-bold text-slate-900">Add Video Short</h3>
               <button onClick={() => setIsModalOpen(false)}>
@@ -261,7 +261,7 @@ export default function ShortsAdminPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white rounded-xl text-xs font-bold shadow-xs"
+                  className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white rounded-xl text-xs font-bold shadow-sm"
                 >
                   {saving ? 'Saving...' : 'Save Short'}
                 </button>

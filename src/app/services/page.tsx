@@ -42,28 +42,28 @@ export default async function ServicesPage() {
   )
 
   return (
-    <div className="min-h-screen bg-slate-50/70 pb-20">
+    <div className="min-h-screen bg-slate-50/70 pb-6 sm:pb-10">
       {/* 1. HERO HEADER */}
-      <div className="bg-gradient-to-r from-emerald-950 via-slate-900 to-slate-950 text-white py-12 px-4 sm:px-6 lg:px-8 border-b border-emerald-900/40">
+      <div className="bg-gradient-to-r from-blue-700 via-blue-600 to-amber-500 text-white py-10 sm:py-12 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 mb-4 transition"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-100 hover:text-white mb-4 transition"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> Back to Home
           </Link>
 
-          <div className="flex items-center gap-2">
-            <span className="bg-emerald-500 text-slate-950 text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full shadow-xs">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="bg-amber-400 text-slate-950 text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full shadow-sm">
               24/7 Verified On-Demand
             </span>
-            <span className="text-slate-400 text-xs">Choutuppal Mandal &amp; NH-65</span>
+            <span className="text-blue-100 text-xs font-medium">Choutuppal Mandal &amp; NH-65</span>
           </div>
 
           <h1 className="text-2xl sm:text-4xl font-black mt-3 tracking-tight">
             చౌటుప్పల్ ఎమర్జెన్సీ &amp; డైలీ సర్వీసెస్ (Services)
           </h1>
-          <p className="mt-2 text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
+          <p className="mt-2 text-xs sm:text-sm text-blue-50 max-w-2xl leading-relaxed">
             Book 24/7 highway taxis, local autos, emergency plumbers, certified electricians, and appliance mechanics with 15–30 minute arrival and zero broker commission.
           </p>
         </div>
@@ -79,7 +79,7 @@ export default async function ServicesPage() {
                 <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 border border-amber-200">
                   <Car className="h-6 w-6" />
                 </span>
-                <span className="text-[10px] font-extrabold uppercase bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">
+                <span className="text-[10px] font-extrabold uppercase bg-blue-100 text-blue-800 px-2.5 py-1 rounded-full">
                   24/7 Live
                 </span>
               </div>
@@ -91,11 +91,11 @@ export default async function ServicesPage() {
               </p>
               <div className="mt-3 text-[11px] font-semibold text-slate-600 space-y-1">
                 <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-blue-600" />
                   <span>AC / Non-AC Vehicles</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <Clock className="h-3.5 w-3.5 text-emerald-600" />
+                  <Clock className="h-3.5 w-3.5 text-blue-600" />
                   <span>15-min Highway Pickup</span>
                 </div>
               </div>
@@ -105,7 +105,7 @@ export default async function ServicesPage() {
               href={getTaxiBookingWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 flex items-center justify-center gap-1.5 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-2xl text-xs transition shadow-sm"
+              className="mt-5 flex items-center justify-center gap-1.5 w-full bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold py-3 rounded-2xl text-xs transition shadow-sm"
             >
               <MessageCircle className="h-4 w-4" />
               Book Taxi on WhatsApp
@@ -119,7 +119,7 @@ export default async function ServicesPage() {
                 <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-50 text-orange-600 border border-orange-200 text-2xl">
                   🛺
                 </span>
-                <span className="text-[10px] font-extrabold uppercase bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">
+                <span className="text-[10px] font-extrabold uppercase bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">
                   Town Stand
                 </span>
               </div>
@@ -131,11 +131,11 @@ export default async function ServicesPage() {
               </p>
               <div className="mt-3 text-[11px] font-semibold text-slate-600 space-y-1">
                 <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-blue-600" />
                   <span>Verified Auto Drivers</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <Clock className="h-3.5 w-3.5 text-emerald-600" />
+                  <Clock className="h-3.5 w-3.5 text-blue-600" />
                   <span>Fair Local Meter Rates</span>
                 </div>
               </div>
@@ -145,7 +145,7 @@ export default async function ServicesPage() {
               href={getAutoBookingWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 flex items-center justify-center gap-1.5 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-2xl text-xs transition shadow-sm"
+              className="mt-5 flex items-center justify-center gap-1.5 w-full bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold py-3 rounded-2xl text-xs transition shadow-sm"
             >
               <MessageCircle className="h-4 w-4" />
               Call Auto on WhatsApp
@@ -171,11 +171,11 @@ export default async function ServicesPage() {
               </p>
               <div className="mt-3 text-[11px] font-semibold text-slate-600 space-y-1">
                 <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-blue-600" />
                   <span>20-minute Doorstep Arrival</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+                  <ShieldCheck className="h-3.5 w-3.5 text-blue-600" />
                   <span>Guaranteed Quality Work</span>
                 </div>
               </div>
@@ -185,7 +185,7 @@ export default async function ServicesPage() {
               href={getPlumberWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 flex items-center justify-center gap-1.5 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-2xl text-xs transition shadow-sm"
+              className="mt-5 flex items-center justify-center gap-1.5 w-full bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold py-3 rounded-2xl text-xs transition shadow-sm"
             >
               <MessageCircle className="h-4 w-4" />
               Request Plumber on WA
@@ -211,11 +211,11 @@ export default async function ServicesPage() {
               </p>
               <div className="mt-3 text-[11px] font-semibold text-slate-600 space-y-1">
                 <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-blue-600" />
                   <span>Certified Electricians</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <Clock className="h-3.5 w-3.5 text-emerald-600" />
+                  <Clock className="h-3.5 w-3.5 text-blue-600" />
                   <span>Same-Day Inspection</span>
                 </div>
               </div>
@@ -225,7 +225,7 @@ export default async function ServicesPage() {
               href={getElectricianWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 flex items-center justify-center gap-1.5 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-2xl text-xs transition shadow-sm"
+              className="mt-5 flex items-center justify-center gap-1.5 w-full bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold py-3 rounded-2xl text-xs transition shadow-sm"
             >
               <MessageCircle className="h-4 w-4" />
               Request Electrician on WA

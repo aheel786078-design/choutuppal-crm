@@ -71,7 +71,7 @@ export function FeaturedRail({ listings }: FeaturedRailProps) {
                   }
                   className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                 />
-                <span className="absolute left-2 top-2 z-10 flex items-center gap-1 rounded-full bg-white/95 px-2 py-0.5 text-[10px] font-bold text-amber-700 backdrop-blur shadow-xs">
+                <span className="absolute left-2 top-2 z-10 flex items-center gap-1 rounded-full bg-white/95 px-2 py-0.5 text-[10px] font-bold text-amber-700 backdrop-blur shadow-sm">
                   <BadgeCheck className="h-3 w-3 text-blue-600" />
                   Top
                 </span>

@@ -11,25 +11,25 @@ export default async function NewsPage() {
   const newsList = (store.news || []).filter((n) => n.isPublished !== false)
 
   return (
-    <div className="min-h-screen bg-slate-50/60 pb-16">
+    <div className="min-h-screen bg-slate-50/60 pb-6 sm:pb-10">
       {/* HEADER */}
-      <div className="bg-gradient-to-r from-emerald-700 via-teal-800 to-emerald-900 text-white py-10 px-4 sm:px-6 lg:px-8 shadow-sm">
+      <div className="bg-gradient-to-r from-blue-700 via-blue-600 to-amber-500 text-white py-10 px-4 sm:px-6 lg:px-8 shadow-sm">
         <div className="mx-auto max-w-7xl">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-100 hover:text-white mb-3"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-100 hover:text-white mb-3 transition"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> Back to Home
           </Link>
           <div className="flex items-center gap-2">
-            <span className="bg-amber-400 text-slate-900 text-[10px] font-black uppercase px-2 py-0.5 rounded shadow-2xs">
+            <span className="bg-amber-400 text-slate-900 text-[10px] font-black uppercase px-2.5 py-0.5 rounded shadow-sm">
               Local Bulletin
             </span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-black mt-2">
             చౌటుప్పల్ తాజా వార్తలు (News &amp; Updates)
           </h1>
-          <p className="mt-1 text-xs sm:text-sm text-emerald-100/90 max-w-2xl">
+          <p className="mt-1 text-xs sm:text-sm text-blue-50 max-w-2xl">
             Latest road expansions, municipal tenders, electricity schedules, and cultural events happening in and around Choutuppal Mandal.
           </p>
         </div>
@@ -37,7 +37,8 @@ export default async function NewsPage() {
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-8">
         {newsList.length === 0 ? (
-          <div className="bg-white rounded-2xl p-12 text-center border border-slate-200">
+          <div className="bg-white rounded-2xl p-12 text-center border border-slate-200 shadow-sm">
+            <Newspaper className="h-10 w-10 text-blue-500 mx-auto mb-2" />
             <h3 className="text-base font-bold text-slate-700">No news articles published yet.</h3>
           </div>
         ) : (
@@ -45,27 +46,33 @@ export default async function NewsPage() {
             {newsList.map((item) => (
               <article
                 key={item.id}
-                className="bg-white rounded-2xl overflow-hidden shadow-xs border border-slate-200 hover:shadow-md transition flex flex-col justify-between"
+                className="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 hover:border-blue-200 hover:shadow-md transition flex flex-col justify-between"
               >
                 <div>
                   <Link
                     href={`/news/${item.slug || item.id}`}
-                    className="block relative h-48 w-full bg-slate-100 group overflow-hidden"
+                    className="block relative h-48 w-full bg-gradient-to-br from-blue-50 to-amber-50 group overflow-hidden"
                   >
-                    <Image
-                      src={sanitizeImageUrl(item.coverImage)}
-                      alt={item.title}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                    <div className="absolute top-2 left-2 bg-blue-600 text-white text-[10px] font-black uppercase px-2 py-0.5 rounded shadow-xs">
+                    {item.coverImage ? (
+                      <Image
+                        src={sanitizeImageUrl(item.coverImage)}
+                        alt={item.title}
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                    ) : (
+                      <div className="grid h-full w-full place-items-center gradient-brand">
+                        <Newspaper className="h-10 w-10 text-white/90" />
+                      </div>
+                    )}
+                    <div className="absolute top-2.5 left-2.5 bg-blue-600 text-white text-[10px] font-black uppercase px-2.5 py-0.5 rounded shadow-sm">
                       {item.category}
                     </div>
                   </Link>
 
                   <div className="p-5">
                     <div className="flex items-center gap-2 text-xs text-slate-400 mb-2">
-                      <Calendar className="h-3.5 w-3.5" />
+                      <Calendar className="h-3.5 w-3.5 text-amber-500" />
                       <span>{new Date(item.createdAt).toLocaleDateString()}</span>
                       <span>•</span>
                       <span className="flex items-center gap-1">
@@ -90,12 +97,12 @@ export default async function NewsPage() {
                   </div>
                 </div>
 
-                <div className="p-5 pt-0 flex items-center justify-between border-t border-slate-100 mt-2">
+                <div className="px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100">
                   <a
                     href={`https://wa.me/?text=${encodeURIComponent(`Check out this news: "${item.title}" on https://choutuppal.in/news/${item.slug || item.id}`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs text-slate-500 hover:text-emerald-600 flex items-center gap-1 font-semibold"
+                    className="text-xs text-slate-500 hover:text-emerald-600 flex items-center gap-1 font-semibold transition"
                   >
                     <Share2 className="h-3.5 w-3.5" />
                     Share on WhatsApp

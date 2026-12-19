@@ -29,7 +29,7 @@ export default function NotFound() {
             type="text"
             name="q"
             placeholder="Search shops, services, doctors..."
-            className="w-full rounded-2xl border border-slate-200 py-3 pl-4 pr-12 text-xs text-slate-800 placeholder-slate-400 focus:border-blue-600 focus:outline-hidden"
+            className="w-full rounded-2xl border border-slate-200 py-3 pl-4 pr-12 text-xs text-slate-800 placeholder-slate-400 focus:border-blue-600 focus:outline-none"
           />
           <button
             type="submit"
@@ -44,7 +44,7 @@ export default function NotFound() {
         <div className="grid grid-cols-2 gap-2.5 pt-2">
           <Link
             href="/"
-            className="flex items-center justify-center gap-2 rounded-2xl bg-slate-100 border border-slate-200 py-3 px-4 text-xs font-bold text-slate-800 hover:bg-slate-200 transition shadow-xs"
+            className="flex items-center justify-center gap-2 rounded-2xl bg-slate-100 border border-slate-200 py-3 px-4 text-xs font-bold text-slate-800 hover:bg-slate-200 transition shadow-sm"
           >
             <Home className="h-4 w-4 text-blue-700" />
             Home (హోమ్)

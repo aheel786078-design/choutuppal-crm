@@ -43,7 +43,7 @@ export default async function BusinessQrPage({ params }: BusinessQrPageProps) {
   }
 
   return (
-    <main className="min-h-screen bg-slate-100 py-8 px-4 print:bg-white print:p-0 print:m-0">
+    <main className="min-h-screen bg-slate-50 py-8 px-4 print:bg-white print:p-0 print:m-0">
       <ShopQrStandee listing={listing} isStandalonePage={true} />
     </main>
   )

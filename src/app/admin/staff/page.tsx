@@ -28,9 +28,9 @@ import { AdminHeader } from '@/components/admin/admin-header'
 import type { FranchiseStaff } from '@/lib/types'
 
 const ROLE_LABELS: Record<string, { label: string; color: string }> = {
-  FRANCHISE_ADMIN: { label: 'Franchise Admin', color: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' },
-  FRANCHISE_REVIEWER: { label: 'Franchise Reviewer', color: 'bg-blue-500/10 text-blue-400 border-blue-500/30' },
-  FRANCHISE_STAFF: { label: 'Franchise Staff', color: 'bg-purple-500/10 text-purple-400 border-purple-500/30' },
+  FRANCHISE_ADMIN: { label: 'Franchise Admin', color: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+  FRANCHISE_REVIEWER: { label: 'Franchise Reviewer', color: 'bg-blue-50 text-blue-700 border-blue-200' },
+  FRANCHISE_STAFF: { label: 'Franchise Staff', color: 'bg-purple-50 text-purple-700 border-purple-200' },
 }
 
 const ALL_PERMISSIONS = [
@@ -270,21 +270,21 @@ export default function StaffManagementPage() {
         addLabel="Add Staff Member"
       />
 
-      <main className="p-6 max-w-7xl mx-auto w-full space-y-6">
+      <main className="p-4 sm:p-6 max-w-7xl mx-auto w-full space-y-6">
         {/* Toast Alert */}
         {toastMsg && (
           <div
-            className={`p-4 rounded-xl border text-sm flex items-center justify-between shadow-lg transition-all animate-in fade-in slide-in-from-top-2 ${
+            className={`p-4 rounded-xl border text-sm flex items-center justify-between shadow-sm transition-all animate-in fade-in slide-in-from-top-2 ${
               toastMsg.type === 'error'
-                ? 'bg-rose-500/10 border-rose-500/30 text-rose-300'
-                : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
+                ? 'bg-rose-50 border-rose-200 text-rose-800'
+                : 'bg-emerald-50 border-emerald-200 text-emerald-800'
             }`}
           >
             <div className="flex items-center gap-2">
               {toastMsg.type === 'error' ? (
-                <AlertTriangle className="w-5 h-5 text-rose-400 shrink-0" />
+                <AlertTriangle className="w-5 h-5 text-rose-600 shrink-0" />
               ) : (
-                <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
+                <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
               )}
               <span>{toastMsg.text}</span>
             </div>
@@ -298,10 +298,10 @@ export default function StaffManagementPage() {
         )}
 
         {/* Security & Authentication Info Banner */}
-        <div className="bg-blue-500/10 border border-blue-500/20 rounded-2xl p-4 flex items-start gap-3.5">
-          <Info className="w-5 h-5 text-blue-400 shrink-0 mt-0.5" />
-          <div className="text-xs text-blue-200/90 leading-relaxed space-y-1">
-            <p className="font-semibold text-blue-100">
+        <div className="bg-blue-50 border border-blue-200 rounded-2xl p-4 flex items-start gap-3.5">
+          <Info className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
+          <div className="text-xs text-blue-900 leading-relaxed space-y-1">
+            <p className="font-semibold text-blue-950">
               🔐 Phone-Based Authentication &amp; Zero SMTP Notice
             </p>
             <p>
@@ -312,49 +312,49 @@ export default function StaffManagementPage() {
 
         {/* Executive Stats Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 p-4 shadow-sm flex items-center justify-between">
+          <div className="bg-white border border-slate-200/80 rounded-2xl shadow-sm text-slate-900 p-4 flex items-center justify-between">
             <div>
-              <p className="text-xs text-slate-400 font-medium">Total Staff Accounts</p>
-              <h3 className="text-2xl font-bold text-white mt-1">{totalCount}</h3>
+              <p className="text-xs text-slate-600 font-medium">Total Staff Accounts</p>
+              <h3 className="text-2xl font-bold text-slate-900 mt-1">{totalCount}</h3>
             </div>
-            <div className="w-10 h-10 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center border border-blue-500/20">
+            <div className="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-200">
               <Users className="w-5 h-5" />
             </div>
           </div>
 
-          <div className="bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 p-4 shadow-sm flex items-center justify-between">
+          <div className="bg-white border border-slate-200/80 rounded-2xl shadow-sm text-slate-900 p-4 flex items-center justify-between">
             <div>
-              <p className="text-xs text-slate-400 font-medium">Active Staff</p>
-              <h3 className="text-2xl font-bold text-emerald-400 mt-1">{activeCount}</h3>
+              <p className="text-xs text-slate-600 font-medium">Active Staff</p>
+              <h3 className="text-2xl font-bold text-emerald-700 mt-1">{activeCount}</h3>
             </div>
-            <div className="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center border border-emerald-500/20">
+            <div className="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-200">
               <CheckCircle2 className="w-5 h-5" />
             </div>
           </div>
 
-          <div className="bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 p-4 shadow-sm flex items-center justify-between">
+          <div className="bg-white border border-slate-200/80 rounded-2xl shadow-sm text-slate-900 p-4 flex items-center justify-between">
             <div>
-              <p className="text-xs text-slate-400 font-medium">Suspended Accounts</p>
-              <h3 className="text-2xl font-bold text-rose-400 mt-1">{suspendedCount}</h3>
+              <p className="text-xs text-slate-600 font-medium">Suspended Accounts</p>
+              <h3 className="text-2xl font-bold text-rose-700 mt-1">{suspendedCount}</h3>
             </div>
-            <div className="w-10 h-10 rounded-lg bg-rose-500/10 text-rose-400 flex items-center justify-center border border-rose-500/20">
+            <div className="w-10 h-10 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center border border-rose-200">
               <XCircle className="w-5 h-5" />
             </div>
           </div>
 
-          <div className="bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 p-4 shadow-sm flex items-center justify-between">
+          <div className="bg-white border border-slate-200/80 rounded-2xl shadow-sm text-slate-900 p-4 flex items-center justify-between">
             <div>
-              <p className="text-xs text-slate-400 font-medium">Franchise Territories</p>
-              <h3 className="text-2xl font-bold text-purple-400 mt-1">{franchises.length || 1}</h3>
+              <p className="text-xs text-slate-600 font-medium">Franchise Territories</p>
+              <h3 className="text-2xl font-bold text-purple-700 mt-1">{franchises.length || 1}</h3>
             </div>
-            <div className="w-10 h-10 rounded-lg bg-purple-500/10 text-purple-400 flex items-center justify-center border border-purple-500/20">
+            <div className="w-10 h-10 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center border border-purple-200">
               <Building2 className="w-5 h-5" />
             </div>
           </div>
         </div>
 
         {/* Filter & Search Bar */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 p-4 flex flex-col md:flex-row gap-3 items-center justify-between">
+        <div className="bg-white border border-slate-200/80 rounded-2xl shadow-sm text-slate-900 p-4 flex flex-col md:flex-row gap-3 items-center justify-between">
           <div className="relative w-full md:w-80">
             <Search className="w-4 h-4 absolute left-3 top-3 text-slate-500" />
             <input
@@ -377,7 +377,7 @@ export default function StaffManagementPage() {
                 setRoleFilter(e.target.value)
                 setPage(1)
               }}
-              className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-300 focus:outline-none focus:border-blue-500"
+              className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-700 focus:outline-none focus:border-blue-500"
             >
               <option value="all">All Roles</option>
               <option value="FRANCHISE_ADMIN">Franchise Admin</option>
@@ -392,7 +392,7 @@ export default function StaffManagementPage() {
                 setStatusFilter(e.target.value)
                 setPage(1)
               }}
-              className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-300 focus:outline-none focus:border-blue-500"
+              className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-700 focus:outline-none focus:border-blue-500"
             >
               <option value="all">All Statuses</option>
               <option value="ACTIVE">Active</option>
@@ -408,7 +408,7 @@ export default function StaffManagementPage() {
                   setFranchiseFilter(e.target.value)
                   setPage(1)
                 }}
-                className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-300 focus:outline-none focus:border-blue-500"
+                className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-700 focus:outline-none focus:border-blue-500"
               >
                 <option value="all">All Franchises</option>
                 {franchises.map((f) => (
@@ -422,16 +422,16 @@ export default function StaffManagementPage() {
             <button
               onClick={fetchStaff}
               disabled={loading}
-              className="p-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-slate-300 hover:text-white transition-colors"
+              className="p-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-slate-600 hover:text-slate-900 transition-colors"
               title="Refresh"
             >
-              <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-blue-400' : ''}`} />
+              <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-blue-600' : ''}`} />
             </button>
           </div>
         </div>
 
         {/* Staff Table */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 overflow-hidden shadow">
+        <div className="bg-white border border-slate-200/80 rounded-2xl shadow-sm text-slate-900 overflow-hidden shadow">
           {loading ? (
             <div className="p-16 text-center text-slate-500 text-xs flex flex-col items-center gap-2">
               <RefreshCw className="w-6 h-6 animate-spin text-blue-500" />
@@ -543,17 +543,17 @@ export default function StaffManagementPage() {
                         {/* Status */}
                         <td className="py-3.5 px-4 align-top">
                           {staff.status === 'ACTIVE' ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                               Active
                             </span>
                           ) : staff.status === 'SUSPENDED' ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-rose-500/10 text-rose-400 border border-rose-500/20">
-                              <span className="w-1.5 h-1.5 rounded-full bg-rose-400" />
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">
+                              <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
                               Suspended
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">
                               <Clock className="w-3 h-3" />
                               Invited
                             </span>
@@ -561,7 +561,7 @@ export default function StaffManagementPage() {
                         </td>
 
                         {/* Created Date */}
-                        <td className="py-3.5 px-4 align-top text-slate-400 text-[11px]">
+                        <td className="py-3.5 px-4 align-top text-slate-600 text-[11px]">
                           {staff.createdAt ? new Date(staff.createdAt).toLocaleDateString() : 'N/A'}
                         </td>
 
@@ -569,7 +569,7 @@ export default function StaffManagementPage() {
                         <td className="py-3.5 px-4 align-top text-right space-x-1">
                           <button
                             onClick={() => setEditingStaff(staff)}
-                            className="p-1.5 rounded hover:bg-slate-100 text-blue-400 hover:text-blue-300 transition-colors"
+                            className="p-1.5 rounded hover:bg-blue-50 text-blue-600 hover:text-blue-800 transition-colors"
                             title="Edit Staff Account"
                           >
                             <Edit className="w-4 h-4" />
@@ -578,7 +578,7 @@ export default function StaffManagementPage() {
                           {staff.status === 'ACTIVE' ? (
                             <button
                               onClick={() => setConfirmAction({ type: 'suspend', staff })}
-                              className="p-1.5 rounded hover:bg-slate-100 text-amber-400 hover:text-amber-300 transition-colors"
+                              className="p-1.5 rounded hover:bg-amber-50 text-amber-600 hover:text-amber-800 transition-colors"
                               title="Suspend Account"
                             >
                               <ShieldAlert className="w-4 h-4" />
@@ -586,7 +586,7 @@ export default function StaffManagementPage() {
                           ) : (
                             <button
                               onClick={() => setConfirmAction({ type: 'activate', staff })}
-                              className="p-1.5 rounded hover:bg-slate-100 text-emerald-400 hover:text-emerald-300 transition-colors"
+                              className="p-1.5 rounded hover:bg-emerald-50 text-emerald-600 hover:text-emerald-800 transition-colors"
                               title="Activate Account"
                             >
                               <ShieldCheck className="w-4 h-4" />
@@ -595,7 +595,7 @@ export default function StaffManagementPage() {
 
                           <button
                             onClick={() => setConfirmAction({ type: 'delete', staff })}
-                            className="p-1.5 rounded hover:bg-slate-100 text-rose-400 hover:text-rose-300 transition-colors"
+                            className="p-1.5 rounded hover:bg-rose-50 text-rose-600 hover:text-rose-800 transition-colors"
                             title="Remove Staff Account"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -611,7 +611,7 @@ export default function StaffManagementPage() {
 
           {/* Pagination Controls */}
           {totalPages > 1 && (
-            <div className="p-4 border-t border-slate-200 bg-slate-50 flex items-center justify-between text-xs text-slate-400">
+            <div className="p-4 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
               <span>
                 Showing page {page} of {totalPages} ({totalCount} total staff)
               </span>
@@ -619,14 +619,14 @@ export default function StaffManagementPage() {
                 <button
                   disabled={page <= 1}
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
-                  className="px-2.5 py-1.5 bg-white border border-slate-200 rounded-xl text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 shadow-2xs text-xs"
+                  className="px-2.5 py-1.5 bg-white border border-slate-200 rounded-xl text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 shadow-sm text-xs"
                 >
                   <ChevronLeft className="w-3.5 h-3.5" /> Previous
                 </button>
                 <button
                   disabled={page >= totalPages}
                   onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                  className="px-2.5 py-1.5 bg-white border border-slate-200 rounded-xl text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 shadow-2xs text-xs"
+                  className="px-2.5 py-1.5 bg-white border border-slate-200 rounded-xl text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 shadow-sm text-xs"
                 >
                   Next <ChevronRight className="w-3.5 h-3.5" />
                 </button>
@@ -641,7 +641,7 @@ export default function StaffManagementPage() {
       {/* ============================================================ */}
       {isAddModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 max-w-lg w-full overflow-hidden shadow-2xl animate-in zoom-in-95">
+          <div className="bg-white border border-slate-200/80 rounded-2xl shadow-sm text-slate-900 max-w-lg w-full overflow-hidden shadow-2xl animate-in zoom-in-95">
             <div className="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
               <div className="flex items-center gap-2">
                 <UserPlus className="w-5 h-5 text-emerald-600" />
@@ -762,7 +762,7 @@ export default function StaffManagementPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-xs font-semibold text-white shadow-xs disabled:opacity-50"
+                  className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-xs font-semibold text-white shadow-sm disabled:opacity-50"
                 >
                   {isSubmitting ? 'Creating...' : 'Create Account'}
                 </button>
@@ -777,7 +777,7 @@ export default function StaffManagementPage() {
       {/* ============================================================ */}
       {editingStaff && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 max-w-lg w-full overflow-hidden shadow-2xl animate-in zoom-in-95">
+          <div className="bg-white border border-slate-200/80 rounded-2xl shadow-sm text-slate-900 max-w-lg w-full overflow-hidden shadow-2xl animate-in zoom-in-95">
             <div className="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
               <div className="flex items-center gap-2">
                 <Edit className="w-5 h-5 text-emerald-600" />
@@ -889,7 +889,7 @@ export default function StaffManagementPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-xs font-semibold text-white shadow-xs disabled:opacity-50"
+                  className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-xs font-semibold text-white shadow-sm disabled:opacity-50"
                 >
                   {isSubmitting ? 'Saving...' : 'Save Changes'}
                 </button>
@@ -904,7 +904,7 @@ export default function StaffManagementPage() {
       {/* ============================================================ */}
       {confirmAction && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 max-w-sm w-full p-5 space-y-4 shadow-2xl animate-in zoom-in-95">
+          <div className="bg-white border border-slate-200/80 rounded-2xl shadow-sm text-slate-900 max-w-sm w-full p-5 space-y-4 shadow-2xl animate-in zoom-in-95">
             <div className="flex items-center gap-3">
               {confirmAction.type === 'delete' ? (
                 <div className="w-10 h-10 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center border border-rose-200">
@@ -953,7 +953,7 @@ export default function StaffManagementPage() {
                 type="button"
                 disabled={isSubmitting}
                 onClick={handleExecuteConfirmAction}
-                className={`px-4 py-1.5 rounded-lg text-xs font-semibold text-white shadow-xs disabled:opacity-50 ${
+                className={`px-4 py-1.5 rounded-lg text-xs font-semibold text-white shadow-sm disabled:opacity-50 ${
                   confirmAction.type === 'delete'
                     ? 'bg-rose-600 hover:bg-rose-700'
                     : confirmAction.type === 'suspend'

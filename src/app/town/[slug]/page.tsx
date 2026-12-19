@@ -22,6 +22,7 @@ import {
 } from 'lucide-react'
 import { loadStore, FLAGSHIP_TERRITORY_ID, isListingPublished } from '@/lib/store'
 import { STANDARD_CATEGORIES } from '@/lib/constants'
+import { sanitizeImageUrl } from '@/lib/utils'
 
 interface TownPageProps {
   params: Promise<{
@@ -55,7 +56,7 @@ export default async function TownTerritoryPage({ params }: TownPageProps) {
               href={`https://wa.me/919494348175?text=${encodeURIComponent(`హలో! నేను '${slug}' పట్టణంలో సూపర్ యాప్ & వాట్సాప్ బాట్ ఫ్రాంచైజీ ప్రారంభించడానికి ఆసక్తిగా ఉన్నాను.`)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold flex items-center justify-center gap-2 shadow-xs transition-colors"
+              className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold flex items-center justify-center gap-2 shadow-sm transition-colors"
             >
               <MessageCircle className="w-4 h-4" />
               <span>Apply for {slug.toUpperCase()} Franchise</span>
@@ -111,7 +112,7 @@ export default async function TownTerritoryPage({ params }: TownPageProps) {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
       {/* Top Territory Bar */}
-      <div className="bg-white border-b border-slate-200 px-4 py-2 text-xs flex items-center justify-between text-slate-600 shadow-2xs">
+      <div className="bg-white border-b border-slate-200 px-4 py-2 text-xs flex items-center justify-between text-slate-600 shadow-sm">
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
           <span className="font-semibold text-slate-900">{territory.name}</span>
@@ -132,28 +133,28 @@ export default async function TownTerritoryPage({ params }: TownPageProps) {
       </div>
 
       {/* Main Town Header */}
-      <header className="border-b border-slate-200 bg-white/95 backdrop-blur sticky top-0 z-30 px-4 py-3.5 flex items-center justify-between max-w-7xl mx-auto w-full shadow-2xs">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-600 flex items-center justify-center text-white font-bold text-sm shadow-md">
+      <header className="border-b border-slate-200 bg-white/95 backdrop-blur sticky top-16 z-30 px-4 py-3.5 flex flex-wrap items-center justify-between gap-2 max-w-7xl mx-auto w-full shadow-sm">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-9 h-9 rounded-xl gradient-brand flex items-center justify-center text-white font-bold text-sm shadow-md shrink-0">
             {territory.slug.substring(0, 2).toUpperCase()}
           </div>
-          <div>
-            <div className="font-bold text-sm text-slate-900 flex items-center gap-1.5">
-              <span>{territory.name}</span>
-              <span className="text-[10px] bg-emerald-50 text-emerald-700 px-1.5 py-0.2 rounded border border-emerald-200">
+          <div className="min-w-0">
+            <div className="font-bold text-sm text-slate-900 flex items-center gap-1.5 flex-wrap">
+              <span className="truncate">{territory.name}</span>
+              <span className="text-[10px] bg-blue-50 text-blue-700 px-1.5 py-0.5 rounded border border-blue-200">
                 SuperApp
               </span>
             </div>
-            <p className="text-[11px] text-slate-500">{territory.branding?.tagline || 'Local Business & Services Hub'}</p>
+            <p className="text-[11px] text-slate-500 truncate">{territory.branding?.tagline || 'Local Business & Services Hub'}</p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           <a
             href={`https://wa.me/91${whatsappPhone}?text=${encodeURIComponent(`హలో! నా వ్యాపారాన్ని ${territory.name} వెబ్‌సైట్‌లో చేర్చాలనుకుంటున్నాను.`)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-xs transition-colors"
+            className="px-3.5 py-1.5 gradient-brand hover:opacity-95 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-opacity"
           >
             <Store className="w-3.5 h-3.5" />
             <span>+ Add Your Business</span>
@@ -162,15 +163,15 @@ export default async function TownTerritoryPage({ params }: TownPageProps) {
       </header>
 
       {/* Hero Section */}
-      <section className="bg-gradient-to-b from-emerald-50/60 via-slate-50 to-slate-50 border-b border-slate-200/80 py-12 px-4">
+      <section className="bg-gradient-to-b from-blue-50/70 via-slate-50 to-slate-50 border-b border-slate-200/80 py-10 sm:py-12 px-4">
         <div className="max-w-4xl mx-auto text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100/80 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100/80 border border-blue-200 text-blue-800 text-xs font-semibold">
             <Sparkles className="w-3.5 h-3.5" />
             <span>{territory.branding?.heroTitle || `${territory.name} లోకల్ బిజినెస్ & సర్వీసెస్`}</span>
           </div>
 
           <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Find Everything in <span className="text-emerald-600">{territory.name}</span>
+            Find Everything in <span className="gradient-text">{territory.name}</span>
           </h1>
 
           <p className="text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto">
@@ -184,7 +185,7 @@ export default async function TownTerritoryPage({ params }: TownPageProps) {
               {territory.localities.map((loc, i) => (
                 <span
                   key={i}
-                  className="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-slate-700 text-xs font-mono shadow-2xs"
+                  className="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-slate-700 text-xs font-mono shadow-sm"
                 >
                   {loc}
                 </span>
@@ -203,7 +204,7 @@ export default async function TownTerritoryPage({ params }: TownPageProps) {
               href={`https://wa.me/91${whatsappPhone}?text=${encodeURIComponent(`హలో! నాకు ${territory.name} లో ${cat.name} వివరాలు కావాలి.`)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-3 bg-white hover:bg-emerald-50/50 border border-slate-200 hover:border-emerald-300 rounded-2xl flex flex-col items-center text-center gap-1.5 transition-all shadow-xs group"
+              className="p-3 bg-white hover:bg-emerald-50/50 border border-slate-200 hover:border-emerald-300 rounded-2xl flex flex-col items-center text-center gap-1.5 transition-all shadow-sm group"
             >
               <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:scale-110 transition-transform">
                 <Store className="w-4 h-4" />
@@ -229,7 +230,7 @@ export default async function TownTerritoryPage({ params }: TownPageProps) {
         </div>
 
         {territoryListings.length === 0 ? (
-          <div className="p-12 text-center text-slate-500 space-y-3 bg-white rounded-3xl border border-slate-200 shadow-xs">
+          <div className="p-12 text-center text-slate-500 space-y-3 bg-white rounded-3xl border border-slate-200 shadow-sm">
             <Store className="w-8 h-8 mx-auto text-slate-400" />
             <p className="text-xs text-slate-600">
               New business listings are currently being onboarded in {territory.name}.
@@ -238,7 +239,7 @@ export default async function TownTerritoryPage({ params }: TownPageProps) {
               href={`https://wa.me/91${whatsappPhone}?text=${encodeURIComponent(`హలో! నా వ్యాపారాన్ని ${territory.name} వెబ్‌సైట్‌లో ఉచితంగా నమోదు చేయండి.`)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 shadow-xs transition-colors"
+              className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 shadow-sm transition-colors"
             >
               <MessageCircle className="w-3.5 h-3.5" />
               <span>Be the First Business to List Here</span>
@@ -249,17 +250,17 @@ export default async function TownTerritoryPage({ params }: TownPageProps) {
             {territoryListings.map((listing) => (
               <div
                 key={listing.id}
-                className="bg-white border border-slate-200 hover:border-slate-300 rounded-2xl overflow-hidden shadow-xs hover:shadow-md flex flex-col justify-between group transition-all"
+                className="bg-white border border-slate-200 hover:border-slate-300 rounded-2xl overflow-hidden shadow-sm hover:shadow-md flex flex-col justify-between group transition-all"
               >
                 <div>
                   <Link href={`/business/${listing.slug || listing.id}`} className="block">
                     <div className="relative h-40 w-full bg-slate-100 overflow-hidden">
                       <img
-                        src={listing.coverImage}
+                        src={sanitizeImageUrl(listing.coverImage)}
                         alt={listing.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
-                      <div className="absolute top-2 left-2 px-2 py-0.5 rounded bg-black/60 backdrop-blur-xs text-[10px] font-bold text-white">
+                      <div className="absolute top-2 left-2 px-2 py-0.5 rounded bg-black/60 backdrop-blur-sm text-[10px] font-bold text-white">
                         {listing.categoryName}
                       </div>
                     </div>

@@ -101,7 +101,7 @@ export function ShortsRail({ shorts }: ShortsRailProps) {
             <Button
               onClick={() => setUploadOpen(true)}
               size="sm"
-              className="gap-1.5 gradient-brand font-bold text-xs text-white shadow-xs"
+              className="gap-1.5 gradient-brand font-bold text-xs text-white shadow-sm"
             >
               <Plus className="h-3.5 w-3.5" /> Submit Reel
             </Button>

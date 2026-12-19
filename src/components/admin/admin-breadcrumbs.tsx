@@ -19,6 +19,7 @@ interface AdminBreadcrumbsProps {
 // Map route segments to human-readable names
 const SEGMENT_NAMES: Record<string, string> = {
   admin: 'Admin',
+  crm: 'CRM',
   dashboard: 'Overview',
   approvals: 'Approval Queue',
   listings: 'Listings & Businesses',
@@ -34,10 +35,13 @@ const SEGMENT_NAMES: Record<string, string> = {
   inbox: 'WhatsApp Inbox',
   contacts: 'Contacts & Leads',
   pipelines: 'Sales Pipelines',
-  'crm-flows': 'WhatsApp Flows',
+  'crm-flows': 'WhatsApp Bot & Simulator',
+  flows: 'Flows Builder',
+  automations: 'Automations',
   broadcasts: 'Campaigns',
   settings: 'System Settings',
   health: 'System Health',
+  'audit-logs': 'Audit Logs',
 }
 
 export function AdminBreadcrumbs({ customItems, className }: AdminBreadcrumbsProps) {
@@ -64,22 +68,25 @@ export function AdminBreadcrumbs({ customItems, className }: AdminBreadcrumbsPro
     })
   }
 
+  const isCrmRoute = pathname?.startsWith('/crm')
+  const homeHref = isCrmRoute ? '/crm/dashboard' : '/admin/dashboard'
+
   // Ensure Admin root is always at start if empty
   if (items.length === 0) {
-    items = [{ label: 'Admin', href: '/admin/dashboard' }, { label: 'Overview' }]
+    items = [{ label: isCrmRoute ? 'CRM' : 'Admin', href: homeHref }, { label: 'Overview' }]
   }
 
   return (
-    <nav aria-label="Breadcrumb" className={cn('flex items-center text-xs text-slate-400', className)}>
+    <nav aria-label="Breadcrumb" className={cn('flex items-center text-xs text-slate-500', className)}>
       <ol className="flex items-center gap-1.5 flex-wrap">
         <li>
           <Link
-            href="/admin/dashboard"
-            className="flex items-center gap-1 text-slate-400 hover:text-slate-200 transition-colors"
-            title="Admin Dashboard"
+            href={homeHref}
+            className="flex items-center gap-1 text-slate-500 hover:text-slate-900 transition-colors"
+            title={isCrmRoute ? 'CRM Dashboard' : 'Admin Dashboard'}
           >
             <Home className="w-3.5 h-3.5" />
-            <span className="sr-only">Admin Home</span>
+            <span className="sr-only">{isCrmRoute ? 'CRM Home' : 'Admin Home'}</span>
           </Link>
         </li>
 
@@ -87,21 +94,21 @@ export function AdminBreadcrumbs({ customItems, className }: AdminBreadcrumbsPro
           const isLast = idx === items.length - 1
           return (
             <React.Fragment key={idx}>
-              <li aria-hidden="true" className="text-slate-600">
+              <li aria-hidden="true" className="text-slate-400">
                 <ChevronRight className="w-3 h-3" />
               </li>
               <li>
                 {item.href && !isLast ? (
                   <Link
                     href={item.href}
-                    className="hover:text-slate-200 transition-colors font-medium text-slate-400"
+                    className="hover:text-slate-900 transition-colors font-medium text-slate-500"
                   >
                     {item.label}
                   </Link>
                 ) : (
                   <span
                     aria-current={isLast ? 'page' : undefined}
-                    className={cn('font-semibold truncate max-w-[180px] sm:max-w-none inline-block', isLast ? 'text-slate-200' : 'text-slate-400')}
+                    className={cn('font-semibold truncate max-w-[180px] sm:max-w-none inline-block', isLast ? 'text-slate-900 font-semibold' : 'text-slate-500')}
                   >
                     {item.label}
                   </span>

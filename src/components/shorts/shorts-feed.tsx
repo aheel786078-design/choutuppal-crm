@@ -62,11 +62,11 @@ export function ShortsFeed({ shorts: initialShorts }: ShortsFeedProps) {
 
   if (items.length === 0) {
     return (
-      <div className="flex h-screen flex-col items-center justify-center bg-black text-center text-white px-4">
+      <div className="relative flex h-[calc(100dvh-4rem)] flex-col items-center justify-center bg-black text-center text-white px-4">
         {/* Back button overlay */}
         <Link
           href="/"
-          className="fixed left-4 top-4 z-50 grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white backdrop-blur transition hover:bg-white/20"
+          className="absolute left-4 top-4 z-30 grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white backdrop-blur transition hover:bg-white/20"
           aria-label="Back to home"
         >
           <ChevronLeft className="h-5 w-5" />
@@ -79,7 +79,7 @@ export function ShortsFeed({ shorts: initialShorts }: ShortsFeedProps) {
           href={WHATSAPP_LINK}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-4 rounded-full bg-gradient-to-r from-blue-600 to-yellow-500 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-lg transition active:scale-95"
+          className="mt-4 rounded-full gradient-brand px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-lg transition active:scale-95"
         >
           వీడియో పోస్ట్ చేయండి
         </a>
@@ -88,81 +88,81 @@ export function ShortsFeed({ shorts: initialShorts }: ShortsFeedProps) {
   }
 
   return (
-    <div
-      className="h-screen overflow-y-auto snap-y snap-mandatory bg-black"
-      style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-      onScroll={(e) => {
-        const el = e.currentTarget
-        const idx = Math.round(el.scrollTop / el.clientHeight)
-        if (idx !== activeIndex) setActiveIndex(idx)
-      }}
-    >
+    <div className="relative h-[calc(100dvh-4rem)] w-full overflow-hidden bg-black">
       <Script src="https://www.instagram.com/embed.js" strategy="afterInteractive" />
-      <style>{`::-webkit-scrollbar { display: none; }`}</style>
 
-      {/* Back button overlay */}
+      {/* Back button overlay positioned cleanly inside feed container */}
       <Link
         href="/"
-        className="fixed left-4 top-4 z-50 grid h-10 w-10 place-items-center rounded-full bg-black/40 text-white backdrop-blur transition hover:bg-black/60"
+        className="absolute left-4 top-4 z-30 grid h-10 w-10 place-items-center rounded-full bg-black/50 text-white backdrop-blur transition hover:bg-black/70"
         aria-label="Back to home"
       >
         <ChevronLeft className="h-5 w-5" />
       </Link>
 
-      {items.map((s, i) => (
-        <div
-          key={s.id || i}
-          className="relative flex h-screen w-full snap-start items-center justify-center bg-black"
-        >
-          {s.platform === 'INSTAGRAM' ? (
-            i === activeIndex ? (
-              <div className="w-[320px] h-[560px] overflow-y-auto fancy-scroll bg-white rounded-xl p-1 flex items-center justify-center">
-                <blockquote
-                  className="instagram-media"
-                  data-instgrm-permalink={s.videoUrl}
-                  data-instgrm-version="14"
-                  style={{ width: '320px', minHeight: '480px', border: 'none', margin: '0 auto' }}
-                />
-              </div>
+      <div
+        className="h-full overflow-y-auto snap-y snap-mandatory no-scrollbar"
+        onScroll={(e) => {
+          const el = e.currentTarget
+          const idx = Math.round(el.scrollTop / el.clientHeight)
+          if (idx !== activeIndex) setActiveIndex(idx)
+        }}
+      >
+        {items.map((s, i) => (
+          <div
+            key={s.id || i}
+            className="relative flex h-[calc(100dvh-4rem)] w-full snap-start items-center justify-center bg-black"
+          >
+            {s.platform === 'INSTAGRAM' ? (
+              i === activeIndex ? (
+                <div className="w-[320px] h-[560px] max-h-[82%] overflow-y-auto fancy-scroll bg-white rounded-xl p-1 flex items-center justify-center">
+                  <blockquote
+                    className="instagram-media"
+                    data-instgrm-permalink={s.videoUrl}
+                    data-instgrm-version="14"
+                    style={{ width: '320px', minHeight: '480px', border: 'none', margin: '0 auto' }}
+                  />
+                </div>
+              ) : (
+                <div className="w-[320px] h-[560px] max-h-[82%] bg-slate-100 border border-slate-200 rounded-xl flex items-center justify-center text-slate-500 text-xs">
+                  Loading Reel...
+                </div>
+              )
             ) : (
-              <div className="w-[320px] h-[560px] bg-slate-100 border border-slate-200 rounded-xl flex items-center justify-center text-slate-500 text-xs">
-                Loading Reel...
-              </div>
-            )
-          ) : (
-            <iframe
-              src={i === activeIndex ? embedUrl(s.youtubeId, s.videoUrl) : undefined}
-              title={s.title ?? 'Short'}
-              className="h-full w-full max-w-lg border-0"
-              loading="lazy"
-              allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-              allowFullScreen
-            />
-          )}
+              <iframe
+                src={i === activeIndex ? embedUrl(s.youtubeId, s.videoUrl) : undefined}
+                title={s.title ?? 'Short'}
+                className="h-full w-full max-w-lg border-0"
+                loading="lazy"
+                allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+                allowFullScreen
+              />
+            )}
 
-          {/* Title + channel at bottom */}
-          <div className="pointer-events-none absolute bottom-24 left-4 right-20 z-10">
-            <p className="text-sm font-semibold text-white drop-shadow-lg line-clamp-2">
-              {s.title ?? 'Choutuppal Short Video'}
-            </p>
-            <p className="text-xs text-white/80 drop-shadow mt-0.5">
-              @{s.owner?.username ?? s.owner?.name ?? 'choutuppal'}
-            </p>
-          </div>
+            {/* Title + channel at bottom */}
+            <div className="pointer-events-none absolute bottom-20 left-4 right-16 z-10">
+              <p className="text-sm font-semibold text-white drop-shadow-lg line-clamp-2">
+                {s.title ?? 'Choutuppal Short Video'}
+              </p>
+              <p className="text-xs text-white/80 drop-shadow mt-0.5">
+                @{s.owner?.username ?? s.owner?.name ?? 'choutuppal'}
+              </p>
+            </div>
 
-          {/* WhatsApp CTA */}
-          <div className="absolute bottom-6 left-0 right-0 z-10 flex flex-col items-center gap-1.5 px-4">
-            <a
-              href={WHATSAPP_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full bg-gradient-to-r from-blue-600 to-yellow-500 px-5 py-2 text-xs font-bold text-white shadow-lg transition active:scale-95"
-            >
-              వీడియో పోస్ట్ చేయండి
-            </a>
+            {/* WhatsApp CTA */}
+            <div className="absolute bottom-6 left-0 right-0 z-10 flex flex-col items-center gap-1.5 px-4">
+              <a
+                href={WHATSAPP_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full gradient-brand px-5 py-2 text-xs font-bold text-white shadow-lg transition active:scale-95"
+              >
+                వీడియో పోస్ట్ చేయండి
+              </a>
+            </div>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   )
 }

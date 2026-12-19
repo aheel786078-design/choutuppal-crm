@@ -232,7 +232,7 @@ export function CategoriesGrid() {
             <button
               type="button"
               onClick={() => handleScroll('left')}
-              className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full border border-slate-200 bg-white/90 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors shadow-xs active:scale-95"
+              className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full border border-slate-200 bg-white/90 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors shadow-sm active:scale-95"
               aria-label="Scroll left categories"
             >
               <ChevronLeft size={18} />
@@ -240,7 +240,7 @@ export function CategoriesGrid() {
             <button
               type="button"
               onClick={() => handleScroll('right')}
-              className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full border border-slate-200 bg-white/90 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors shadow-xs active:scale-95"
+              className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full border border-slate-200 bg-white/90 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors shadow-sm active:scale-95"
               aria-label="Scroll right categories"
             >
               <ChevronRight size={18} />
@@ -285,7 +285,7 @@ export function CategoriesGrid() {
                   {cat.isEmergency && (
                     <span className="absolute -top-1.5 -right-1.5 flex h-4 w-4">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
-                      <span className="relative inline-flex rounded-full h-4 w-4 bg-red-600 text-[9px] font-bold text-white items-center justify-center shadow-xs">
+                      <span className="relative inline-flex rounded-full h-4 w-4 bg-red-600 text-[9px] font-bold text-white items-center justify-center shadow-sm">
                         !
                       </span>
                     </span>

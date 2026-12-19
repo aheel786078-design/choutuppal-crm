@@ -101,7 +101,7 @@ export function RealEstateRail({ properties }: RealEstateRailProps) {
                 >
                   For {p.listingType === 'SALE' ? 'Sale' : 'Rent'}
                 </Badge>
-                <span className="absolute bottom-2 right-2 z-10 rounded-lg bg-white/95 px-2 py-0.5 text-[10px] font-bold text-blue-700 backdrop-blur shadow-xs">
+                <span className="absolute bottom-2 right-2 z-10 rounded-lg bg-white/95 px-2 py-0.5 text-[10px] font-bold text-blue-700 backdrop-blur shadow-sm">
                   {formatPropertyType(p.type)}
                 </span>
               </div>

@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { AdminHeader } from '@/components/admin/admin-header'
 import {
   Workflow,
   Zap,
@@ -26,6 +28,8 @@ import {
 import { FlowImportModal } from '@/components/crm/flow-import-modal'
 
 export default function CRMDashboardPage() {
+  const pathname = usePathname()
+  const basePrefix = pathname?.startsWith('/crm') ? '/crm' : '/admin'
   const [isImportModalOpen, setIsImportModalOpen] = useState(false)
   const [flowsCount, setFlowsCount] = useState<number>(1)
   const [autosCount, setAutosCount] = useState<number>(179)
@@ -57,7 +61,12 @@ export default function CRMDashboardPage() {
   }, [])
 
   return (
-    <div className="p-4 sm:p-6 space-y-6 max-w-7xl mx-auto w-full bg-slate-50 text-slate-900">
+    <div className="flex-1 flex flex-col min-h-screen bg-slate-50 text-slate-900">
+      <AdminHeader
+        title="WhatsApp CRM & Automation Hub"
+        subtitle="Interactive flows, automation rules, contacts, deals, and shared team inbox"
+      />
+      <div className="p-4 sm:p-6 space-y-6 max-w-7xl mx-auto w-full">
       {/* 1. TOP HERO COMMAND BAR (Royal Blue & Amber Brand Identity) */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-950 p-6 sm:p-7 text-white shadow-lg border border-blue-700/50">
         <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-amber-500/15 blur-3xl" />
@@ -98,7 +107,7 @@ export default function CRMDashboardPage() {
               <span>ఇంపోర్ట్ CSV (Import)</span>
             </button>
             <Link
-              href="/admin/inbox"
+              href={`${basePrefix}/inbox`}
               className="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs flex items-center gap-2 border border-white/20 backdrop-blur-md transition-all active:scale-95"
               title="Open Team Inbox"
             >
@@ -118,7 +127,7 @@ export default function CRMDashboardPage() {
       </div>
 
       {/* 2. QUICK STARTER PRESET LAUNCHERS */}
-      <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-xs">
+      <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-amber-500" />
@@ -201,7 +210,7 @@ export default function CRMDashboardPage() {
       {/* 3. 5 KEY METRIC TILES */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         {/* Metric 1 */}
-        <div className="bg-white border border-slate-200/80 p-5 rounded-2xl space-y-2 shadow-xs hover:border-blue-300 transition-all">
+        <div className="bg-white border border-slate-200/80 p-5 rounded-2xl space-y-2 shadow-sm hover:border-blue-300 transition-all">
           <div className="flex items-center justify-between text-slate-500 text-xs font-bold">
             <span>ఇంటరాక్టివ్ ఫ్లోలు</span>
             <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center border border-blue-100">
@@ -216,7 +225,7 @@ export default function CRMDashboardPage() {
         </div>
 
         {/* Metric 2 */}
-        <div className="bg-white border border-slate-200/80 p-5 rounded-2xl space-y-2 shadow-xs hover:border-amber-300 transition-all">
+        <div className="bg-white border border-slate-200/80 p-5 rounded-2xl space-y-2 shadow-sm hover:border-amber-300 transition-all">
           <div className="flex items-center justify-between text-slate-500 text-xs font-bold">
             <span>ఆటోమేషన్ రూల్స్</span>
             <div className="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center border border-amber-200">
@@ -230,7 +239,7 @@ export default function CRMDashboardPage() {
         </div>
 
         {/* Metric 3 */}
-        <div className="bg-white border border-slate-200/80 p-5 rounded-2xl space-y-2 shadow-xs hover:border-blue-300 transition-all">
+        <div className="bg-white border border-slate-200/80 p-5 rounded-2xl space-y-2 shadow-sm hover:border-blue-300 transition-all">
           <div className="flex items-center justify-between text-slate-500 text-xs font-bold">
             <span>వెరిఫైడ్ కాంటాక్ట్స్</span>
             <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center border border-blue-100">
@@ -245,7 +254,7 @@ export default function CRMDashboardPage() {
         </div>
 
         {/* Metric 4 */}
-        <div className="bg-white border border-slate-200/80 p-5 rounded-2xl space-y-2 shadow-xs hover:border-indigo-300 transition-all">
+        <div className="bg-white border border-slate-200/80 p-5 rounded-2xl space-y-2 shadow-sm hover:border-indigo-300 transition-all">
           <div className="flex items-center justify-between text-slate-500 text-xs font-bold">
             <span>డీల్స్ &amp; పైప్‌లైన్</span>
             <div className="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-700 flex items-center justify-center border border-indigo-200">
@@ -261,7 +270,7 @@ export default function CRMDashboardPage() {
         </div>
 
         {/* Metric 5 */}
-        <div className="bg-white border border-slate-200/80 p-5 rounded-2xl space-y-2 shadow-xs hover:border-sky-300 transition-all">
+        <div className="bg-white border border-slate-200/80 p-5 rounded-2xl space-y-2 shadow-sm hover:border-sky-300 transition-all">
           <div className="flex items-center justify-between text-slate-500 text-xs font-bold">
             <span>బాట్ నంబర్లు (Bot Phone)</span>
             <div className="w-8 h-8 rounded-lg bg-sky-50 text-sky-700 flex items-center justify-center border border-sky-200">
@@ -278,7 +287,7 @@ export default function CRMDashboardPage() {
       {/* 4. 4 OPERATIONAL GRID MODULES */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Module 1: Interactive Flows */}
-        <div className="bg-white border border-slate-200/80 rounded-3xl p-5 sm:p-6 space-y-4 shadow-xs">
+        <div className="bg-white border border-slate-200/80 rounded-3xl p-5 sm:p-6 space-y-4 shadow-sm">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="p-2.5 bg-blue-50 text-blue-700 rounded-2xl border border-blue-200">
@@ -332,7 +341,7 @@ export default function CRMDashboardPage() {
         </div>
 
         {/* Module 2: Automations */}
-        <div className="bg-white border border-slate-200/80 rounded-3xl p-5 sm:p-6 space-y-4 shadow-xs">
+        <div className="bg-white border border-slate-200/80 rounded-3xl p-5 sm:p-6 space-y-4 shadow-sm">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="p-2.5 bg-amber-50 text-amber-700 rounded-2xl border border-amber-200">
@@ -386,7 +395,7 @@ export default function CRMDashboardPage() {
         </div>
 
         {/* Module 3: Deals & Pipeline */}
-        <div className="bg-white border border-slate-200/80 rounded-3xl p-5 sm:p-6 space-y-4 shadow-xs">
+        <div className="bg-white border border-slate-200/80 rounded-3xl p-5 sm:p-6 space-y-4 shadow-sm">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="p-2.5 bg-indigo-50 text-indigo-700 rounded-2xl border border-indigo-200">
@@ -431,7 +440,7 @@ export default function CRMDashboardPage() {
         </div>
 
         {/* Module 4: Broadcasts & Inbox */}
-        <div className="bg-white border border-slate-200/80 rounded-3xl p-5 sm:p-6 space-y-4 shadow-xs">
+        <div className="bg-white border border-slate-200/80 rounded-3xl p-5 sm:p-6 space-y-4 shadow-sm">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="p-2.5 bg-sky-50 text-sky-700 rounded-2xl border border-sky-200">
@@ -445,7 +454,7 @@ export default function CRMDashboardPage() {
               </div>
             </div>
             <Link
-              href="/admin/inbox"
+              href={`${basePrefix}/inbox`}
               className="text-xs text-sky-700 hover:text-sky-900 font-bold flex items-center gap-1"
             >
               <span>Open Inbox</span>
@@ -469,7 +478,7 @@ export default function CRMDashboardPage() {
                 <p className="text-[11px] text-slate-500">Phone-based chat assignment &amp; staff routing</p>
               </div>
               <Link
-                href="/admin/inbox"
+                href={`${basePrefix}/inbox`}
                 className="text-[10px] bg-blue-100 text-blue-800 hover:bg-blue-200 px-2.5 py-1 rounded-lg font-bold transition-colors"
               >
                 Launch Chat &rarr;
@@ -487,6 +496,7 @@ export default function CRMDashboardPage() {
           alert(`Successfully imported ${count} flows with custom buttons & images!`)
         }}
       />
+      </div>
     </div>
   )
 }

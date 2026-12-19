@@ -15,6 +15,7 @@ import {
 } from '@/components/ui/dialog'
 import { toast } from 'sonner'
 import Image from 'next/image'
+import { sanitizeImageUrl } from '@/lib/utils'
 
 interface StoryCreatorProps {
   open: boolean
@@ -55,6 +56,7 @@ export function StoryCreator({ open, onOpenChange, onCreated }: StoryCreatorProp
   const [caption, setCaption] = useState('')
   const [targetLink, setTargetLink] = useState('')
   const [posting, setPosting] = useState(false)
+  const [previewError, setPreviewError] = useState(false)
 
   async function postStory() {
     if (!mediaUrl.trim()) {
@@ -100,6 +102,7 @@ export function StoryCreator({ open, onOpenChange, onCreated }: StoryCreatorProp
 
   const handleMediaUrlChange = (val: string) => {
     setMediaUrl(val)
+    setPreviewError(false)
     if (val.match(/\.(mp4|webm|ogg|mov)(\?.*)?$/i)) {
       setMediaType('VIDEO')
     } else {
@@ -160,6 +163,7 @@ export function StoryCreator({ open, onOpenChange, onCreated }: StoryCreatorProp
                   onClick={() => {
                     setMediaUrl(sample.url)
                     setMediaType(sample.type as any)
+                    setPreviewError(false)
                   }}
                   className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-300 transition"
                 >
@@ -176,13 +180,20 @@ export function StoryCreator({ open, onOpenChange, onCreated }: StoryCreatorProp
               <div className="relative mx-auto aspect-[9/16] w-48 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-inner">
                 {mediaType === 'VIDEO' ? (
                   <video src={mediaUrl} className="h-full w-full object-cover" autoPlay muted loop playsInline />
+                ) : previewError ? (
+                  <div className="flex h-full w-full flex-col items-center justify-center p-4 text-center bg-slate-100">
+                    <ImageIcon className="h-8 w-8 text-slate-400 mb-2" />
+                    <p className="text-[11px] font-semibold text-slate-600">ఇమేజ్ లోడ్ కాలేదు</p>
+                    <p className="text-[10px] text-slate-400 mt-0.5">సరైన పబ్లిక్ ఇమేజ్ URL ఇవ్వండి</p>
+                  </div>
                 ) : (
                   <Image
-                    src={mediaUrl}
+                    src={sanitizeImageUrl(mediaUrl)}
                     alt="Story preview"
                     fill
                     className="object-cover"
                     onError={() => {
+                      setPreviewError(true)
                       toast.error('ఇమేజ్ లింక్ చెల్లదు. దయచేసి సరైన పబ్లిక్ ఇమేజ్ URL ఇవ్వండి.')
                     }}
                   />
@@ -227,7 +238,7 @@ export function StoryCreator({ open, onOpenChange, onCreated }: StoryCreatorProp
           </div>
 
           {/* WhatsApp Direct Help Button */}
-          <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3 flex items-center justify-between gap-2">
+          <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5">
             <div className="text-[11px] text-emerald-950">
               <p className="font-bold">స్టోరీ క్రియేషన్ కోసం WhatsApp సహాయం కావాలా?</p>
               <p className="text-emerald-700">మా సపోర్ట్ టీమ్ మీకు తక్షణ సహాయం అందిస్తుంది.</p>
@@ -244,7 +255,7 @@ export function StoryCreator({ open, onOpenChange, onCreated }: StoryCreatorProp
           </div>
 
           {/* Action Buttons */}
-          <div className="flex gap-2 pt-2">
+          <div className="flex flex-col sm:flex-row gap-2 pt-2">
             <Button
               type="button"
               variant="outline"

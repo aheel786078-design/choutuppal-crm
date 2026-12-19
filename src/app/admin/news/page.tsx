@@ -191,7 +191,7 @@ export default function NewsAdminPage() {
         addLabel="Add News Article"
       />
 
-      <div className="p-6 space-y-6 max-w-7xl mx-auto w-full">
+      <div className="p-4 sm:p-6 space-y-6 max-w-7xl mx-auto w-full">
         {actionMsg && (
           <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-2.5 rounded-xl text-xs flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
@@ -209,7 +209,7 @@ export default function NewsAdminPage() {
           </div>
         )}
 
-        <div className="bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 overflow-hidden shadow">
+        <div className="bg-white border border-slate-200/80 rounded-2xl shadow-sm text-slate-900 overflow-hidden shadow">
           <div className="p-4 border-b border-slate-100 flex items-center justify-between">
             <h3 className="font-semibold text-sm text-slate-900">Articles ({newsList.length})</h3>
             <span className="text-[11px] text-slate-500">Synced to web portal and news digest</span>
@@ -227,7 +227,7 @@ export default function NewsAdminPage() {
           ) : (
             <div className="divide-y divide-slate-100">
               {newsList.map((item) => (
-                <div key={item.id} className="p-4 flex items-center justify-between gap-4">
+                <div key={item.id} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="w-16 h-14 rounded-lg bg-slate-100 overflow-hidden shrink-0 border border-slate-200">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -287,7 +287,7 @@ export default function NewsAdminPage() {
 
       {isModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 max-w-lg w-full p-6 space-y-4 shadow-2xl">
+          <div className="bg-white border border-slate-200/80 rounded-2xl shadow-sm text-slate-900 max-w-lg w-full p-6 space-y-4 shadow-2xl">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="text-sm font-bold text-slate-900">{editingId ? 'Edit News Article' : 'Add News Article'}</h3>
               <button onClick={() => setIsModalOpen(false)}>

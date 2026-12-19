@@ -228,31 +228,31 @@ export default function StoriesOffersPage() {
         addLabel={activeTab === 'stories' ? 'Add Story' : 'Add Offer'}
       />
 
-      <div className="p-6 space-y-6 max-w-7xl mx-auto w-full">
+      <div className="p-4 sm:p-6 space-y-6 max-w-7xl mx-auto w-full">
         {actionMsg && (
-          <div className="bg-emerald-950/60 border border-emerald-800 text-emerald-300 px-4 py-2.5 rounded-xl text-xs flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+          <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-2.5 rounded-xl text-xs flex items-center gap-2 font-medium">
+            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
             <span>{actionMsg}</span>
           </div>
         )}
 
         {error && (
-          <div className="bg-red-950/60 border border-red-800 text-red-300 px-4 py-2.5 rounded-xl text-xs flex items-center justify-between">
+          <div className="bg-red-50 border border-red-200 text-red-800 px-4 py-2.5 rounded-xl text-xs flex items-center justify-between font-medium">
             <div className="flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 text-red-400" />
+              <AlertCircle className="w-4 h-4 text-red-600" />
               <span>{error}</span>
             </div>
-            <button onClick={fetchContent} className="underline hover:text-white text-[11px]">Retry</button>
+            <button onClick={fetchContent} className="underline hover:text-red-950 text-[11px]">Retry</button>
           </div>
         )}
 
         {/* Toggle Bar */}
-        <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-          <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => setActiveTab('stories')}
               className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors flex items-center gap-1.5 ${
-                activeTab === 'stories' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'
+                activeTab === 'stories' ? 'bg-blue-600 text-white' : 'text-slate-600 hover:text-slate-900 bg-white border border-slate-200'
               }`}
             >
               <Flame className="w-4 h-4" />
@@ -261,7 +261,7 @@ export default function StoriesOffersPage() {
             <button
               onClick={() => setActiveTab('offers')}
               className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors flex items-center gap-1.5 ${
-                activeTab === 'offers' ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-white'
+                activeTab === 'offers' ? 'bg-emerald-600 text-white' : 'text-slate-600 hover:text-slate-900 bg-white border border-slate-200'
               }`}
             >
               <Tag className="w-4 h-4" />
@@ -269,7 +269,7 @@ export default function StoriesOffersPage() {
             </button>
           </div>
 
-          <span className="text-xs text-slate-500">
+          <span className="text-xs text-slate-600">
             Auto-expiring queue active (24h–7d)
           </span>
         </div>
@@ -282,11 +282,11 @@ export default function StoriesOffersPage() {
         ) : activeTab === 'stories' ? (
           /* STORIES GRID */
           stories.length === 0 ? (
-            <div className="p-16 text-center bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 text-slate-500 text-xs space-y-2">
+            <div className="p-16 text-center bg-white border border-slate-200/80 rounded-2xl shadow-sm text-slate-600 text-xs space-y-2">
               <p>No active stories found.</p>
               <button
                 onClick={() => setIsStoryModalOpen(true)}
-                className="px-3 py-1.5 bg-pink-600 hover:bg-pink-500 text-slate-900 font-bold rounded-lg text-xs"
+                className="px-3 py-1.5 bg-pink-600 hover:bg-pink-500 text-white font-bold rounded-lg text-xs"
               >
                 Post Story
               </button>
@@ -294,14 +294,14 @@ export default function StoriesOffersPage() {
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
               {stories.map((st) => (
-                <div key={st.id} className="bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 overflow-hidden shadow">
+                <div key={st.id} className="bg-white border border-slate-200/80 rounded-2xl shadow-sm text-slate-900 overflow-hidden shadow">
                   <div className="relative h-64 bg-slate-800">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={st.mediaUrl} alt="Story" className="w-full h-full object-cover" />
                     <span className="absolute top-2 left-2 bg-gradient-to-r from-pink-500 to-rose-500 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">
                       {st.status.toUpperCase()}
                     </span>
-                    <div className="absolute bottom-2 left-2 right-2 bg-white/95 backdrop-blur-sm shadow-xs border border-slate-200/60 p-2 rounded-lg text-slate-800 text-xs">
+                    <div className="absolute bottom-2 left-2 right-2 bg-white/95 backdrop-blur-sm shadow-sm border border-slate-200/60 p-2 rounded-lg text-slate-800 text-xs">
                       <p className="line-clamp-2">{st.caption}</p>
                     </div>
                   </div>
@@ -332,19 +332,19 @@ export default function StoriesOffersPage() {
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1 border-t border-slate-100">
+                    <div className="flex items-center justify-between text-[11px] text-slate-600 pt-1 border-t border-slate-100">
                       <span className="flex items-center gap-1">
                         <Clock className="w-3 h-3 text-slate-500" />
                         {st.expiresAt ? `Expires ${new Date(st.expiresAt).toLocaleDateString()}` : 'Live'}
                       </span>
                       <div className="flex items-center gap-2">
-                        <span className="flex items-center gap-0.5 text-[9px] text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded font-mono">
+                        <span className="flex items-center gap-0.5 text-[9px] text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded font-mono">
                           <Lock className="w-2.5 h-2.5" />
                           Private Stats
                         </span>
                         <button
                           onClick={() => handleDeleteStory(st.id)}
-                          className="text-red-400 hover:text-red-600 p-1"
+                          className="text-rose-600 hover:text-rose-800 p-1"
                           title="Delete story"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -359,11 +359,11 @@ export default function StoriesOffersPage() {
         ) : (
           /* OFFERS GRID */
           offers.length === 0 ? (
-            <div className="p-16 text-center bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 text-slate-500 text-xs space-y-2">
+            <div className="p-16 text-center bg-white border border-slate-200/80 rounded-2xl shadow-sm text-slate-600 text-xs space-y-2">
               <p>No active promotional offers found.</p>
               <button
                 onClick={() => setIsOfferModalOpen(true)}
-                className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-slate-900 font-bold rounded-lg text-xs"
+                className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-lg text-xs"
               >
                 Create Offer
               </button>
@@ -371,9 +371,9 @@ export default function StoriesOffersPage() {
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               {offers.map((off) => (
-                <div key={off.id} className="bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 p-4 flex gap-4 shadow">
+                <div key={off.id} className="bg-white border border-slate-200/80 rounded-2xl shadow-sm text-slate-900 p-4 flex gap-4">
                   {off.imageUrl && (
-                    <div className="w-28 h-28 rounded-xl bg-slate-800 overflow-hidden shrink-0">
+                    <div className="w-28 h-28 rounded-xl bg-slate-100 overflow-hidden shrink-0 border border-slate-200">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={off.imageUrl} alt={off.title} className="w-full h-full object-cover" />
                     </div>
@@ -381,19 +381,19 @@ export default function StoriesOffersPage() {
                   <div className="flex-1 min-w-0 space-y-1.5 flex flex-col justify-between">
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] bg-emerald-500/20 text-emerald-400 font-bold px-2 py-0.5 rounded">
+                        <span className="text-[10px] bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold px-2 py-0.5 rounded">
                           {off.discount}
                         </span>
                         <h4 className="font-bold text-xs text-slate-900 truncate">{off.title}</h4>
                       </div>
-                      <p className="text-[11px] text-slate-400 line-clamp-2 mt-1">{off.terms}</p>
+                      <p className="text-[11px] text-slate-600 line-clamp-2 mt-1">{off.terms}</p>
                     </div>
 
-                    <div className="flex items-center justify-between text-[11px] text-slate-500 pt-2 border-t border-slate-100">
+                    <div className="flex items-center justify-between text-[11px] text-slate-600 pt-2 border-t border-slate-100">
                       <span className="truncate">{off.businessName}</span>
                       <button
                         onClick={() => handleDeleteOffer(off.id)}
-                        className="text-red-400 hover:text-red-300 p-1"
+                        className="text-rose-600 hover:text-rose-800 p-1"
                         title="Delete offer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -410,7 +410,7 @@ export default function StoriesOffersPage() {
       {/* CREATE STORY MODAL */}
       {isStoryModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 max-w-md w-full p-6 space-y-4 shadow-2xl">
+          <div className="bg-white border border-slate-200/80 rounded-2xl shadow-sm text-slate-900 max-w-md w-full p-6 space-y-4 shadow-2xl">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="font-bold text-sm text-slate-900">Post Business Story</h3>
               <button onClick={() => setIsStoryModalOpen(false)}>
@@ -484,7 +484,7 @@ export default function StoriesOffersPage() {
                   type="button"
                   disabled={saving}
                   onClick={() => setIsStoryModalOpen(false)}
-                  className="px-3 py-1.5 bg-slate-800 text-white rounded text-xs"
+                  className="px-3 py-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 rounded-lg text-xs font-medium"
                 >
                   Cancel
                 </button>
@@ -505,7 +505,7 @@ export default function StoriesOffersPage() {
       {/* CREATE OFFER MODAL */}
       {isOfferModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200/80 rounded-2xl shadow-xs text-slate-900 max-w-md w-full p-6 space-y-4 shadow-2xl">
+          <div className="bg-white border border-slate-200/80 rounded-2xl shadow-sm text-slate-900 max-w-md w-full p-6 space-y-4 shadow-2xl">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="font-bold text-sm text-slate-900">Create Promotional Offer</h3>
               <button onClick={() => setIsOfferModalOpen(false)}>
@@ -603,7 +603,7 @@ export default function StoriesOffersPage() {
                   type="button"
                   disabled={saving}
                   onClick={() => setIsOfferModalOpen(false)}
-                  className="px-3 py-1.5 bg-slate-800 text-white rounded text-xs"
+                  className="px-3 py-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 rounded-lg text-xs font-medium"
                 >
                   Cancel
                 </button>

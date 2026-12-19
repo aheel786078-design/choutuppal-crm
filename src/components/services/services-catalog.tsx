@@ -203,9 +203,13 @@ interface ServicesCatalogProps {
   initialStoreListings: Listing[]
 }
 
+const FALLBACK_SERVICE_IMAGE =
+  'https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=800&auto=format&fit=crop&q=80'
+
 export function ServicesCatalog({ initialStoreListings }: ServicesCatalogProps) {
   const [activeCategory, setActiveCategory] = useState<string>('all')
   const [searchQuery, setSearchQuery] = useState<string>('')
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({})
 
   // Map store listings into uniform ServiceItem structure
   const storeServiceItems: ServiceItem[] = useMemo(() => {
@@ -294,12 +298,12 @@ export function ServicesCatalog({ initialStoreListings }: ServicesCatalogProps) 
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search plumber, electrician, taxi, auto driver, AC repair in Choutuppal..."
-            className="w-full bg-slate-50 border border-slate-200 rounded-2xl pl-12 pr-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-emerald-500 focus:bg-white transition"
+            className="w-full bg-slate-50 border border-slate-200 rounded-2xl pl-12 pr-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition"
           />
         </div>
 
         {/* Categories Horizontal Scroll */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
           {categories.map((cat) => {
             const Icon = cat.icon
             const isActive = activeCategory === cat.id
@@ -310,7 +314,7 @@ export function ServicesCatalog({ initialStoreListings }: ServicesCatalogProps) 
                 onClick={() => setActiveCategory(cat.id)}
                 className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold whitespace-nowrap transition cursor-pointer shrink-0 ${
                   isActive
-                    ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
+                    ? 'bg-blue-600 text-white shadow-md shadow-blue-600/20'
                     : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
                 }`}
               >
@@ -331,34 +335,48 @@ export function ServicesCatalog({ initialStoreListings }: ServicesCatalogProps) 
 
       {/* 2. RESULTS GRID */}
       <div>
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-black text-slate-900 flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 className="text-lg font-black text-slate-900 flex flex-wrap items-center gap-2">
             <span>Verified Local Professionals</span>
             <span className="text-xs font-bold text-slate-400">
               ({filteredServices.length} {filteredServices.length === 1 ? 'technician' : 'technicians'} available)
             </span>
           </h2>
-          <span className="text-xs text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-xl font-bold border border-emerald-200">
+          <span className="text-xs text-blue-700 bg-blue-50 px-2.5 py-1 rounded-xl font-bold border border-blue-200">
             ⚡ Direct Owner / Tech Contact
           </span>
         </div>
 
         {filteredServices.length === 0 ? (
-          <div className="bg-white rounded-3xl p-12 text-center border border-slate-200">
+          <div className="bg-white rounded-3xl p-8 sm:p-12 text-center border border-slate-200">
             <Wrench className="h-10 w-10 text-slate-400 mx-auto mb-3" />
             <h3 className="text-base font-bold text-slate-800">No service technicians found</h3>
             <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
-              We couldn&apos;t find any service matching your query. Tap below to request any on-demand service directly via our WhatsApp desk.
+              We couldn&apos;t find any service matching your query. Reset filters or tap below to request any on-demand service directly via our WhatsApp desk.
             </p>
-            <a
-              href={getServiceWhatsAppUrl('Special Custom Request')}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 mt-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-5 py-2.5 rounded-xl transition shadow-md"
-            >
-              <MessageCircle className="h-4 w-4" />
-              Request on WhatsApp Desk
-            </a>
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+              {(activeCategory !== 'all' || searchQuery !== '') && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveCategory('all')
+                    setSearchQuery('')
+                  }}
+                  className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-5 py-2.5 rounded-xl transition shadow-sm cursor-pointer"
+                >
+                  Clear / Reset Filters
+                </button>
+              )}
+              <a
+                href={getServiceWhatsAppUrl('Special Custom Request')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold text-xs px-5 py-2.5 rounded-xl transition shadow-md"
+              >
+                <MessageCircle className="h-4 w-4" />
+                Request on WhatsApp Desk
+              </a>
+            </div>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -367,27 +385,30 @@ export function ServicesCatalog({ initialStoreListings }: ServicesCatalogProps) 
               return (
                 <div
                   key={service.id}
-                  className="bg-white rounded-3xl overflow-hidden shadow-xs border border-slate-200 hover:shadow-lg transition-all duration-300 flex flex-col justify-between group"
+                  className="bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-200 hover:shadow-lg transition-all duration-300 flex flex-col justify-between group"
                 >
                   <div>
                     {/* Cover & Badges */}
                     <div className="relative h-48 w-full bg-slate-100 overflow-hidden">
                       <Image
-                        src={service.coverImage}
+                        src={failedImages[service.id] ? FALLBACK_SERVICE_IMAGE : service.coverImage}
                         alt={service.title}
                         fill
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        onError={() =>
+                          setFailedImages((prev) => (prev[service.id] ? prev : { ...prev, [service.id]: true }))
+                        }
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
 
                       {/* Top Badges */}
                       <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                        <span className="bg-white/95 backdrop-blur-xs text-slate-900 font-extrabold text-[11px] px-2.5 py-1 rounded-xl shadow-xs flex items-center gap-1">
-                          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                        <span className="bg-white/95 backdrop-blur-sm text-slate-900 font-extrabold text-[11px] px-2.5 py-1 rounded-xl shadow-sm flex items-center gap-1">
+                          <CheckCircle2 className="h-3.5 w-3.5 text-blue-600" />
                           Verified
                         </span>
                         {service.isEmergency247 && (
-                          <span className="bg-amber-500 text-slate-950 font-black text-[10px] px-2.5 py-1 rounded-xl uppercase tracking-wider shadow-xs flex items-center gap-1">
+                          <span className="bg-amber-500 text-slate-950 font-black text-[10px] px-2.5 py-1 rounded-xl uppercase tracking-wider shadow-sm flex items-center gap-1">
                             <Clock className="h-3 w-3" />
                             24/7 Available
                           </span>
@@ -396,10 +417,10 @@ export function ServicesCatalog({ initialStoreListings }: ServicesCatalogProps) 
 
                       {/* Category tag */}
                       <div className="absolute bottom-3 left-3 right-3 text-white">
-                        <span className="text-[10px] font-bold uppercase tracking-wider bg-emerald-600/90 backdrop-blur-xs px-2 py-0.5 rounded-md">
+                        <span className="text-[10px] font-bold uppercase tracking-wider bg-blue-600/90 backdrop-blur-sm px-2 py-0.5 rounded-md">
                           {service.category}
                         </span>
-                        <h3 className="text-base font-black mt-1 line-clamp-1 group-hover:text-emerald-300 transition-colors">
+                        <h3 className="text-base font-black mt-1 line-clamp-1 group-hover:text-amber-300 transition-colors">
                           {service.title}
                         </h3>
                         {service.teluguTitle && (
@@ -446,7 +467,7 @@ export function ServicesCatalog({ initialStoreListings }: ServicesCatalogProps) 
 
                       {/* Coverage Area */}
                       <div className="pt-2 flex items-center gap-1.5 text-[11px] text-slate-500 border-t border-slate-100">
-                        <MapPin className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                        <MapPin className="h-3.5 w-3.5 text-blue-600 shrink-0" />
                         <span className="truncate">{service.coverageArea}</span>
                       </div>
                     </div>
@@ -456,16 +477,16 @@ export function ServicesCatalog({ initialStoreListings }: ServicesCatalogProps) 
                   <div className="p-5 pt-0 grid grid-cols-2 gap-2.5">
                     <a
                       href={`tel:${service.phone}`}
-                      className="flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 font-bold py-3 rounded-2xl text-xs transition cursor-pointer shadow-2xs"
+                      className="flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 font-bold py-3 rounded-2xl text-xs transition cursor-pointer shadow-sm"
                     >
-                      <PhoneCall className="h-3.5 w-3.5 text-emerald-600" />
+                      <PhoneCall className="h-3.5 w-3.5 text-blue-600" />
                       <span>Call Now</span>
                     </a>
                     <a
                       href={waUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-2xl text-xs transition cursor-pointer shadow-md shadow-emerald-600/20"
+                      className="flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold py-3 rounded-2xl text-xs transition cursor-pointer shadow-md shadow-emerald-600/20"
                     >
                       <MessageCircle className="h-4 w-4" />
                       <span>WhatsApp</span>
@@ -479,21 +500,21 @@ export function ServicesCatalog({ initialStoreListings }: ServicesCatalogProps) 
       </div>
 
       {/* 3. VERIFIED SERVICE GUARANTEE STRIP */}
-      <div className="bg-gradient-to-r from-emerald-950 via-slate-900 to-slate-950 text-white rounded-3xl p-6 sm:p-8 border border-emerald-800/40 shadow-xl">
+      <div className="bg-gradient-to-r from-blue-700 via-blue-600 to-amber-500 text-white rounded-3xl p-6 sm:p-8 shadow-xl">
         <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-1.5 bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[11px] font-black px-3 py-1 rounded-full uppercase mb-3">
+          <div className="inline-flex items-center gap-1.5 bg-white/15 border border-white/25 text-amber-100 text-[11px] font-black px-3 py-1 rounded-full uppercase mb-3">
             <ShieldCheck className="h-3.5 w-3.5" /> Choutuppal Franchise Trust Guarantee
           </div>
           <h3 className="text-xl sm:text-2xl font-black">
             Are you a skilled technician, taxi owner or mechanic in Choutuppal?
           </h3>
-          <p className="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+          <p className="mt-2 text-xs sm:text-sm text-blue-50 leading-relaxed">
             Register your services free on Choutuppal.in and connect directly to 5,000+ local customer inquiries monthly with automated WhatsApp lead notifications.
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <Link
               href="/register"
-              className="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs px-5 py-3 rounded-2xl transition shadow-lg"
+              className="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs px-5 py-3 rounded-2xl transition shadow-lg"
             >
               <span>Register as Technician (ఉచిత నమోదు)</span>
               <ArrowRight className="h-4 w-4" />
@@ -502,9 +523,9 @@ export function ServicesCatalog({ initialStoreListings }: ServicesCatalogProps) 
               href="https://wa.me/919494348175?text=Hi%20Choutuppal%2C%20I%20want%20to%20list%20my%20service%20on%20the%20app"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs px-4 py-3 rounded-2xl transition border border-slate-700"
+              className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold text-xs px-4 py-3 rounded-2xl transition shadow-md"
             >
-              <MessageCircle className="h-4 w-4 text-emerald-400" />
+              <MessageCircle className="h-4 w-4" />
               <span>Contact Franchise Manager</span>
             </a>
           </div>

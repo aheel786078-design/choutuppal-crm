@@ -22,6 +22,13 @@ import {
 import { AdminHeader } from '@/components/admin/admin-header'
 import { ApprovalItem } from '@/lib/types'
 
+function formatApprovalType(type: string) {
+  return (type || '')
+    .toLowerCase()
+    .replace(/_/g, ' ')
+    .replace(/\b\w/g, (c) => c.toUpperCase())
+}
+
 export default function ApprovalQueuePage() {
   const [approvals, setApprovals] = useState<ApprovalItem[]>([])
   const [loading, setLoading] = useState(true)
@@ -137,31 +144,31 @@ export default function ApprovalQueuePage() {
         onRefresh={() => fetchApprovals(selectedTerritoryId)}
       />
 
-      <div className="p-6 space-y-6 max-w-7xl mx-auto w-full">
+      <div className="p-4 sm:p-6 space-y-6 max-w-7xl mx-auto w-full">
         {/* Toast Alert */}
         {toastMsg && (
-          <div className="p-3.5 bg-emerald-950/90 border border-emerald-800 rounded-xl text-emerald-300 text-xs font-semibold flex items-center justify-between shadow-lg">
+          <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 text-xs font-semibold flex items-center justify-between shadow-sm">
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+              <CheckCircle2 className="w-4 h-4 text-emerald-600" />
               <span>{toastMsg}</span>
             </div>
-            <button onClick={() => setToastMsg(null)}>
+            <button onClick={() => setToastMsg(null)} className="text-emerald-700 hover:text-emerald-900">
               <X className="w-4 h-4" />
             </button>
           </div>
         )}
 
         {/* Top Summary Banner */}
-        <div className="bg-gradient-to-r from-blue-950/60 via-slate-900 to-amber-950/40 border border-slate-800 rounded-xl p-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow">
+        <div className="bg-gradient-to-r from-blue-50 via-white to-amber-50 border border-blue-200 rounded-xl p-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-sm">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white shrink-0 shadow-md">
               <CheckSquare className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2 flex-wrap">
                 Centralized Submission &amp; Review Workflow
                 {pendingCount > 0 && (
-                  <span className="text-[10px] bg-amber-500 text-black px-2 py-0.5 rounded-full font-bold">
+                  <span className="text-[10px] bg-amber-500 text-slate-950 px-2 py-0.5 rounded-full font-bold">
                     {pendingCount} Pending
                   </span>
                 )}
@@ -174,9 +181,9 @@ export default function ApprovalQueuePage() {
         </div>
 
         {/* Tab & Type Filters Toolbar */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-3 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 shadow-xs">
+        <div className="bg-white border border-slate-200/80 rounded-2xl p-3 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 shadow-sm">
           {/* Status Tabs */}
-          <div className="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs">
+          <div className="flex flex-wrap items-center bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs gap-1">
             <button
               onClick={() => setActiveTab('pending')}
               className={`px-3 py-1.5 rounded font-medium transition-colors flex items-center gap-1.5 ${
@@ -228,7 +235,7 @@ export default function ApprovalQueuePage() {
 
           {/* Type Filter */}
           <div className="flex items-center gap-2">
-            <span className="text-xs text-slate-400">Type:</span>
+            <span className="text-xs text-slate-600 font-medium">Type:</span>
             <select
               value={typeFilter}
               onChange={(e) => setTypeFilter(e.target.value)}
@@ -249,7 +256,7 @@ export default function ApprovalQueuePage() {
         </div>
 
         {/* Approval Queue Items List */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-xs">
+        <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-sm">
           {loading ? (
             <div className="p-16 text-center text-slate-500 text-xs">
               <RefreshCw className="w-6 h-6 animate-spin mx-auto mb-2 text-blue-500" />
@@ -266,12 +273,12 @@ export default function ApprovalQueuePage() {
                   <div className="flex items-start gap-4 flex-1 min-w-0">
                     {/* Media Thumbnail */}
                     {item.mediaUrl ? (
-                      <div className="w-20 h-20 rounded-xl bg-slate-800 overflow-hidden shrink-0 border border-slate-700 shadow">
+                      <div className="w-20 h-20 rounded-xl bg-slate-100 overflow-hidden shrink-0 border border-slate-200 shadow-sm">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={item.mediaUrl} alt={item.title} className="w-full h-full object-cover" />
                       </div>
                     ) : (
-                      <div className="w-20 h-20 rounded-xl bg-slate-800 flex items-center justify-center text-slate-500 shrink-0 border border-slate-700">
+                      <div className="w-20 h-20 rounded-xl bg-slate-100 flex items-center justify-center text-slate-500 shrink-0 border border-slate-200">
                         <FileText className="w-8 h-8" />
                       </div>
                     )}
@@ -279,12 +286,12 @@ export default function ApprovalQueuePage() {
                     {/* Details */}
                     <div className="space-y-1.5 flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">
-                          {item.type}
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">
+                          {formatApprovalType(item.type)}
                         </span>
                         <h4 className="font-bold text-sm text-slate-900 truncate">{item.title}</h4>
                         {item.status === 'pending' && (
-                          <span className="text-[9px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded font-semibold">
+                          <span className="text-[9px] bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded font-semibold">
                             Pending Review
                           </span>
                         )}
@@ -294,11 +301,11 @@ export default function ApprovalQueuePage() {
                         {item.data?.rawText || item.data?.description || item.data?.caption || item.data?.proposedArea || item.data?.url}
                       </p>
 
-                      <div className="flex items-center gap-4 text-[11px] text-slate-400 pt-1">
+                      <div className="flex flex-wrap items-center gap-4 text-[11px] text-slate-600 pt-1">
                         <span className="flex items-center gap-1 text-slate-700 font-medium">
                           👤 {item.submitterName}
                         </span>
-                        <span className="flex items-center gap-1 font-mono text-emerald-400">
+                        <span className="flex items-center gap-1 font-mono text-emerald-700 font-semibold">
                           <Phone className="w-3 h-3" />
                           {item.submitterPhone}
                         </span>
@@ -318,7 +325,7 @@ export default function ApprovalQueuePage() {
 
                   {/* Actions for Pending Items */}
                   {item.status === 'pending' && (
-                    <div className="flex items-center gap-2 shrink-0 self-end lg:self-center">
+                    <div className="flex flex-wrap items-center gap-2 shrink-0 self-end lg:self-center">
                       <button
                         type="button"
                         disabled={isProcessing}
@@ -354,7 +361,7 @@ export default function ApprovalQueuePage() {
                             title: item.title,
                           })
                         }
-                        className="p-2 text-red-400 hover:text-red-300 bg-red-950/30 hover:bg-red-900/40 rounded-lg border border-red-900/30"
+                        className="p-2 text-rose-700 hover:text-rose-900 bg-rose-50 hover:bg-rose-100 rounded-lg border border-rose-200 transition-colors"
                         title="Reject"
                       >
                         <X className="w-4 h-4" />

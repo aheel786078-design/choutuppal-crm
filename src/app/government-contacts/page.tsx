@@ -100,25 +100,25 @@ export default async function GovernmentContactsPage({ searchParams }: GovtDirec
     .map((c) => sanitizeGovtContactForPublic(c))
 
   return (
-    <div className="min-h-screen bg-slate-50/70 pb-20">
+    <div className="min-h-screen bg-slate-50/70 pb-6 sm:pb-10">
       {/* HEADER HERO */}
-      <div className="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white py-10 px-4 sm:px-6 lg:px-8 border-b border-blue-900/40">
+      <div className="bg-gradient-to-r from-blue-700 via-blue-600 to-amber-500 text-white py-10 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-200 hover:text-white mb-4 transition"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-100 hover:text-white mb-4 transition"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> Back to Home
           </Link>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-500/20 text-red-300 border border-red-500/30 mb-2">
-                <AlertTriangle className="h-3 w-3 text-red-400" /> అధికారిక ప్రభుత్వ & అత్యవసర సేవలు
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-white/15 text-amber-100 border border-white/25 mb-2">
+                <AlertTriangle className="h-3 w-3 text-amber-300" /> అధికారిక ప్రభుత్వ & అత్యవసర సేవలు
               </div>
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight">
                 ప్రభుత్వ & అత్యవసర డైరెక్టరీ
               </h1>
-              <p className="mt-1.5 text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
+              <p className="mt-1.5 text-xs sm:text-sm text-blue-50 max-w-2xl leading-relaxed">
                 చౌటుప్పల్ మండలం, యాదాద్రి భువనగిరి జిల్లా — అధికారికంగా ధృవీకరించబడిన అత్యవసర హెల్ప్‌లైన్లు, ప్రభుత్వ కార్యాలయాలు మరియు ప్రజాప్రతినిధుల సంప్రదింపు వివరాలు.
               </p>
             </div>
@@ -127,11 +127,11 @@ export default async function GovernmentContactsPage({ searchParams }: GovtDirec
                 categories={GOVT_CONTACT_CATEGORIES}
                 villages={CHOUTUPPAL_MANDAL_VILLAGES}
               />
-              <div className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-2xl px-4 py-2.5 backdrop-blur-md">
-                <ShieldCheck className="h-6 w-6 text-emerald-400 shrink-0" />
+              <div className="flex items-center gap-2 bg-white/15 border border-white/25 rounded-2xl px-4 py-2.5 backdrop-blur-md">
+                <ShieldCheck className="h-6 w-6 text-amber-300 shrink-0" />
                 <div>
                   <p className="text-xs font-bold text-white">100% Verified Contacts</p>
-                  <p className="text-[11px] text-slate-300">Official Government Sources</p>
+                  <p className="text-[11px] text-blue-100">Official Government Sources</p>
                 </div>
               </div>
             </div>
@@ -141,23 +141,23 @@ export default async function GovernmentContactsPage({ searchParams }: GovtDirec
           <form
             method="GET"
             action="/government-contacts"
-            className="mt-8 grid grid-cols-1 sm:grid-cols-4 gap-2.5 bg-white/10 p-3 rounded-2xl backdrop-blur-md border border-white/20 shadow-lg"
+            className="mt-8 grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-white/15 p-3 rounded-2xl backdrop-blur-md border border-white/25 shadow-lg"
           >
-            <div className="flex items-center gap-2 bg-white rounded-xl px-3 py-2 text-slate-800 sm:col-span-2">
+            <div className="flex items-center gap-2 bg-white rounded-xl px-3 py-2 text-slate-800 sm:col-span-4">
               <Search className="h-4 w-4 text-slate-400 shrink-0" />
               <input
                 type="text"
                 name="q"
                 defaultValue={q}
                 placeholder="Search official, office, emergency (e.g. Police, 112, Tahsildar)..."
-                className="w-full text-xs sm:text-sm focus:outline-hidden"
+                className="w-full text-xs sm:text-sm focus:outline-none"
               />
             </div>
 
             <select
               name="cat"
               defaultValue={cat || 'all'}
-              className="bg-white text-slate-800 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-hidden font-medium"
+              className="sm:col-span-3 bg-white text-slate-800 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none font-medium"
             >
               <option value="all">All Categories (అన్ని విభాగాలు)</option>
               {GOVT_CONTACT_CATEGORIES.map((c) => (
@@ -167,26 +167,25 @@ export default async function GovernmentContactsPage({ searchParams }: GovtDirec
               ))}
             </select>
 
-            <div className="flex items-center gap-2">
-              <select
-                name="village"
-                defaultValue={village || 'all'}
-                className="bg-white text-slate-800 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-hidden font-medium w-full"
-              >
-                <option value="all">All Villages (మండలం మొత్తం)</option>
-                {CHOUTUPPAL_MANDAL_VILLAGES.map((v) => (
-                  <option key={v} value={v}>
-                    {v}
-                  </option>
-                ))}
-              </select>
-              <button
-                type="submit"
-                className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl shrink-0 transition shadow-sm"
-              >
-                Search
-              </button>
-            </div>
+            <select
+              name="village"
+              defaultValue={village || 'all'}
+              className="sm:col-span-3 bg-white text-slate-800 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none font-medium"
+            >
+              <option value="all">All Villages (మండలం మొత్తం)</option>
+              {CHOUTUPPAL_MANDAL_VILLAGES.map((v) => (
+                <option key={v} value={v}>
+                  {v}
+                </option>
+              ))}
+            </select>
+
+            <button
+              type="submit"
+              className="sm:col-span-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm px-4 py-2 rounded-xl transition shadow-sm"
+            >
+              Search
+            </button>
           </form>
         </div>
       </div>
@@ -221,7 +220,7 @@ export default async function GovernmentContactsPage({ searchParams }: GovtDirec
         {/* LEGAL DISCLAIMER, ANTI-MISUSE & VERIFICATION WARNING BANNER */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           {/* Disclaimer & Anti-Misuse */}
-          <div className="rounded-2xl bg-amber-50/80 border border-amber-300/70 p-4 text-xs text-amber-950 flex items-start gap-3 shadow-xs">
+          <div className="rounded-2xl bg-amber-50/80 border border-amber-300/70 p-4 text-xs text-amber-950 flex items-start gap-3 shadow-sm">
             <ShieldAlert className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
             <div className="space-y-1">
               <p className="font-bold text-amber-900">
@@ -234,7 +233,7 @@ export default async function GovernmentContactsPage({ searchParams }: GovtDirec
           </div>
 
           {/* Verification Warning & Number Update Option */}
-          <div className="rounded-2xl bg-blue-50/80 border border-blue-300/70 p-4 text-xs text-blue-950 flex items-start gap-3 shadow-xs">
+          <div className="rounded-2xl bg-blue-50/80 border border-blue-300/70 p-4 text-xs text-blue-950 flex items-start gap-3 shadow-sm">
             <AlertOctagon className="h-5 w-5 text-blue-600 shrink-0 mt-0.5" />
             <div className="space-y-1">
               <p className="font-bold text-blue-900">
@@ -274,7 +273,7 @@ export default async function GovernmentContactsPage({ searchParams }: GovtDirec
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-2.5">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-600 text-white font-black text-lg shadow-sm shadow-red-500/20">
+                      <span className="flex min-w-[2.5rem] px-2 h-10 shrink-0 items-center justify-center rounded-xl bg-red-600 text-white font-black text-base sm:text-lg shadow-sm shadow-red-500/20">
                         {item.phoneNumber}
                       </span>
                       <div>
@@ -298,7 +297,7 @@ export default async function GovernmentContactsPage({ searchParams }: GovtDirec
                     {item.phoneNumber && (
                       <a
                         href={`tel:${item.phoneNumber}`}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition shadow-xs"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition shadow-sm"
                       >
                         <Phone className="h-3.5 w-3.5" /> Call {item.phoneNumber}
                       </a>
@@ -369,7 +368,7 @@ export default async function GovernmentContactsPage({ searchParams }: GovtDirec
                 return (
                   <div
                     key={contact.id}
-                    className="rounded-2xl bg-white border border-slate-200 p-5 shadow-xs hover:shadow-md transition flex flex-col justify-between"
+                    className="rounded-2xl bg-white border border-slate-200 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between"
                   >
                     <div>
                       {/* Category Badge & Status */}
@@ -438,7 +437,7 @@ export default async function GovernmentContactsPage({ searchParams }: GovtDirec
                       {contact.phoneNumber ? (
                         <a
                           href={`tel:${contact.phoneNumber}`}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-xs"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-sm"
                         >
                           <Phone className="h-3.5 w-3.5" />
                           <span>Call {contact.phoneNumber}</span>

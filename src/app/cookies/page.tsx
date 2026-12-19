@@ -17,7 +17,7 @@ export default function CookiesPage() {
       </div>
 
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 mt-8">
-        <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-xs border border-slate-200 space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
           <h2 className="text-base font-black text-slate-900">Cookie Usage</h2>
           <p>
             Choutuppal.in uses essential session cookies for authentication, preferences, and performance optimizations. We do not use intrusive tracking cookies.

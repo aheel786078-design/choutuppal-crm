@@ -53,7 +53,7 @@ export default function OfflinePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-50/60 via-slate-50 to-white pb-24 pt-6 px-4">
+    <div className="bg-gradient-to-b from-blue-50/60 via-slate-50 to-white py-6 sm:py-10 px-4">
       <div className="max-w-xl mx-auto space-y-6">
         {/* Offline Hero Card */}
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-blue-100 shadow-xl shadow-blue-900/5 text-center relative overflow-hidden">
@@ -96,15 +96,15 @@ export default function OfflinePage() {
 
         {/* 24/7 Emergency Dialers (Works Without Internet) */}
         <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
-          <div className="flex items-center justify-between">
-            <div>
+          <div className="flex items-center justify-between gap-2">
+            <div className="min-w-0">
               <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                <PhoneCall className="w-4 h-4 text-rose-600" />
-                24/7 అత్యవసర నంబర్లు (Emergency Hotlines)
+                <PhoneCall className="w-4 h-4 text-rose-600 shrink-0" />
+                <span>24/7 అత్యవసర నంబర్లు (Emergency Hotlines)</span>
               </h2>
               <p className="text-[11px] text-slate-500 mt-0.5">ఇంటర్నెట్ లేకుండా నేరుగా కాల్ చేయవచ్చు</p>
             </div>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200">
+            <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200 shrink-0">
               డైరెక్ట్ కాల్
             </span>
           </div>
@@ -116,7 +116,7 @@ export default function OfflinePage() {
                 <a
                   key={idx}
                   href={`tel:${item.number}`}
-                  className="flex items-center justify-between p-3 rounded-2xl border border-slate-100 hover:border-blue-200 hover:bg-blue-50/40 transition-all group"
+                  className="flex items-center justify-between gap-2 p-3 rounded-2xl border border-slate-100 hover:border-blue-200 hover:bg-blue-50/40 transition-all group"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div className={`w-10 h-10 rounded-xl grid place-items-center shrink-0 border ${item.color}`}>

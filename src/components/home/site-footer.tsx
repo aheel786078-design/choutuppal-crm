@@ -1,4 +1,5 @@
 'use client'
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -13,42 +14,72 @@ interface SiteFooterProps {
 
 export function SiteFooter({ tenant = DEFAULT_TENANT }: SiteFooterProps) {
   const pathname = usePathname()
-  const isBusinessPage = pathname.startsWith('/business')
+  const [isFranchiseSubdomain, setIsFranchiseSubdomain] = useState(false)
+  const [logoError, setLogoError] = useState(false)
+
+  useEffect(() => {
+    setIsFranchiseSubdomain(window.location.hostname.includes('franchise.choutuppal.in'))
+  }, [])
+
+  const isDetailPage =
+    pathname.startsWith('/business') ||
+    (pathname.startsWith('/listings/') && pathname !== '/listings')
   const isDefault = tenant.id === DEFAULT_TENANT.id
   const rawCall = tenant.adminPhone || '9494348175'
   const displayPhone = formatPhoneNumber(rawCall)
+  const rawWa = tenant.whatsappNumber || tenant.adminPhone || '9494348175'
+  const waDigitsOnly = rawWa.replace(/\D/g, '')
+  const waLinkNumber = waDigitsOnly.length === 10 ? `91${waDigitsOnly}` : waDigitsOnly || '919494348175'
+  const displayWa = formatPhoneNumber(rawWa)
 
-  const isFranchiseSubdomain = typeof window !== 'undefined' && window.location.hostname.includes('franchise.choutuppal.in')
   if (pathname.startsWith('/admin') || pathname.startsWith('/crm') || pathname.startsWith('/franchise') || isFranchiseSubdomain) return null
 
   return (
     <footer
       className={cn(
-        'mt-auto border-t border-white/40 bg-white/70 backdrop-blur-xl',
-        isBusinessPage && 'hidden md:block',
+        'mt-auto border-t border-white/40 bg-white/70 backdrop-blur-xl print:hidden',
+        isDetailPage && 'hidden md:block',
       )}
     >
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div className="mb-6 flex items-center gap-2">
+          {tenant.logoUrl ? (
+            <Image
+              width={160}
+              height={36}
+              src={logoError ? '/assets/choutuppal-app-logo.png' : tenant.logoUrl}
+              alt={tenant.name}
+              onError={() => setLogoError(true)}
+              className="h-9 w-auto object-contain"
+              loading="lazy"
+              decoding="async"
+            />
+          ) : isDefault ? (
+            <Image
+              width={160}
+              height={36}
+              src="/assets/choutuppal-app-logo.png"
+              alt="Choutuppal App"
+              className="h-9 w-auto object-contain"
+              loading="lazy"
+              decoding="async"
+            />
+          ) : (
+            <div className="font-black text-slate-900 text-base flex items-center gap-1.5">
+              <div
+                className="grid h-7 w-7 place-items-center rounded-lg text-white font-extrabold text-xs"
+                style={{ backgroundColor: tenant.primaryColor }}
+              >
+                {tenant.name.substring(0, 1).toUpperCase()}
+              </div>
+              {tenant.name}
+            </div>
+          )}
+        </div>
+
         <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
           {/* Section 1 — PAGES */}
           <div className="col-span-1 space-y-3">
-            <div className="flex items-center gap-2">
-              {tenant.logoUrl ? (
-                <Image width={160} height={36} src={tenant.logoUrl} alt={tenant.name} className="h-9 w-auto object-contain" loading="lazy" decoding="async" />
-              ) : isDefault ? (
-                <Image width={160} height={36} src="/assets/choutuppal-app-logo.png" alt="Choutuppal App" className="h-9 w-auto object-contain" loading="lazy" decoding="async" />
-              ) : (
-                <div className="font-black text-slate-900 text-base flex items-center gap-1.5">
-                  <div
-                    className="grid h-7 w-7 place-items-center rounded-lg text-white font-extrabold text-xs"
-                    style={{ backgroundColor: tenant.primaryColor }}
-                  >
-                    {tenant.name.substring(0, 1).toUpperCase()}
-                  </div>
-                  {tenant.name}
-                </div>
-              )}
-            </div>
             <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">PAGES</h4>
             <ul className="space-y-1.5">
               <li>
@@ -76,7 +107,7 @@ export function SiteFooter({ tenant = DEFAULT_TENANT }: SiteFooterProps) {
 
           {/* Section 2 — COMPANY */}
           <div className="col-span-1 space-y-3">
-            <h4 className="pt-1 text-xs font-extrabold uppercase tracking-wider text-slate-900 md:pt-0">COMPANY</h4>
+            <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">COMPANY</h4>
             <ul className="space-y-1.5">
               <li>
                 <Link href="/about" className="text-sm text-slate-600 transition hover:text-blue-600">
@@ -125,12 +156,12 @@ export function SiteFooter({ tenant = DEFAULT_TENANT }: SiteFooterProps) {
               <li className="flex items-center gap-2">
                 <MessageCircle className="h-4 w-4 shrink-0 text-green-500" />
                 <a
-                  href={`https://wa.me/919494348175?text=${encodeURIComponent('నమస్కారం చౌటుప్పల్ యాప్, నాకు సహాయం / సమాచారం కావాలి.')}`}
+                  href={`https://wa.me/${waLinkNumber}?text=${encodeURIComponent('నమస్కారం చౌటుప్పల్ యాప్, నాకు సహాయం / సమాచారం కావాలి.')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-semibold text-slate-700 hover:text-green-600"
                 >
-                  +91 94943 48175
+                  {displayWa}
                 </a>
               </li>
               <li className="flex items-center gap-2">
