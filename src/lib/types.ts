@@ -515,6 +515,10 @@ export interface NewsItem {
   comments?: PostComment[]
   publishedAt?: string
   updatedAt?: string
+  // Automated Daily News & Weekly Blog fields
+  sourceUrl?: string
+  sourceName?: string
+  automationSource?: 'manual' | 'daily_news_auto' | 'weekly_blog_auto'
 }
 
 export interface ShortItem {
@@ -887,6 +891,18 @@ export interface AdminDataStore {
     instagramAutoSync?: boolean
     instagramLastSyncedAt?: string
     instagramSyncError?: string
+    dailyNewsAutoEnabled?: boolean
+    dailyNewsAutoPublish?: boolean
+    dailyNewsSearchQueries?: string[]
+    dailyNewsMaxPerRun?: number
+    dailyNewsLastRunAt?: string
+    dailyNewsLastStatus?: string
+    weeklyBlogAutoEnabled?: boolean
+    weeklyBlogAutoPublish?: boolean
+    weeklyBlogDayOfWeek?: number
+    weeklyBlogLastRunAt?: string
+    weeklyBlogLastStatus?: string
+    editorialAiApiKey?: string
   }
 }
 

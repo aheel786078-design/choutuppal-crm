@@ -266,6 +266,9 @@ export function normalizeNewsItem(raw: Partial<NewsItem>): NewsItem {
     createdAt: raw.createdAt || new Date().toISOString(),
     publishedAt: raw.publishedAt || raw.createdAt || new Date().toISOString(),
     updatedAt: raw.updatedAt || raw.createdAt || new Date().toISOString(),
+    sourceUrl: raw.sourceUrl,
+    sourceName: raw.sourceName,
+    automationSource: raw.automationSource,
   }
 }
 

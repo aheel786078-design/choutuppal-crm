@@ -3,6 +3,7 @@ import { STANDARD_CATEGORIES, STANDARD_VILLAGES, PRESET_PHOTO_COVERS } from './c
 import type { Listing, UserStory, BannerItem, NewsItem, ShortItem, TickerItem } from './types'
 import { isListingFeatured, isListingPremium } from './entitlement-resolver'
 import { getResolvedPosts, isPostPublished } from './blog-utils'
+import { restoreEditorialFromSupabase } from './editorial-automation'
 
 const DEFAULT_STORIES: UserStory[] = [
   {
@@ -199,6 +200,7 @@ export async function getBlogs(): Promise<BlogItem[]> {
 }
 
 export async function getHomePageData() {
+  await restoreEditorialFromSupabase(loadStore())
   const [
     stories,
     banners,

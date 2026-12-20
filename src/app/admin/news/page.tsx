@@ -19,6 +19,7 @@ import {
 } from 'lucide-react'
 import { AdminHeader } from '@/components/admin/admin-header'
 import { WpPostEditor } from '@/components/admin/wp-post-editor'
+import { EditorialAutomationPanel } from '@/components/admin/editorial-automation-panel'
 import type { NewsItem } from '@/lib/types'
 import { BLOG_CATEGORIES, getPostType, getPostUrl, isPostPublished } from '@/lib/blog-utils'
 
@@ -198,6 +199,8 @@ export default function NewsAdminPage() {
           />
         ) : (
           <>
+            <EditorialAutomationPanel onPostsUpdated={fetchPosts} />
+
             {/* WordPress Filter Tabs + Search */}
             <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -350,6 +353,16 @@ export default function NewsAdminPage() {
                               <span className="text-[10px] font-semibold text-slate-500">
                                 {item.category}
                               </span>
+                              {item.automationSource === 'daily_news_auto' && (
+                                <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">
+                                  Auto Daily
+                                </span>
+                              )}
+                              {item.automationSource === 'weekly_blog_auto' && (
+                                <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">
+                                  Auto Weekly
+                                </span>
+                              )}
                             </div>
 
                             <button

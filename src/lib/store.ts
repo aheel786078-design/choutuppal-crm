@@ -1129,6 +1129,13 @@ function getFallbackStore(): AdminDataStore {
       instagramUserId: '',
       instagramAccessToken: '',
       instagramAutoSync: true,
+      dailyNewsAutoEnabled: true,
+      dailyNewsAutoPublish: true,
+      dailyNewsSearchQueries: ['చౌటుప్పల్', 'Choutuppal', 'Choutuppal NH-65'],
+      dailyNewsMaxPerRun: 4,
+      weeklyBlogAutoEnabled: true,
+      weeklyBlogAutoPublish: true,
+      weeklyBlogDayOfWeek: 1,
     },
   }
 }

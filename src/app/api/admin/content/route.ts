@@ -8,12 +8,14 @@ import {
   slugifyPost,
   estimateReadingTime,
 } from '@/lib/blog-utils'
+import { restoreEditorialFromSupabase } from '@/lib/editorial-automation'
 
 export const dynamic = 'force-dynamic'
 
 export async function GET(req: Request) {
   try {
     const store = loadStore()
+    await restoreEditorialFromSupabase(store)
     const { searchParams } = new URL(req.url)
     const territoryParam = searchParams.get('territoryId')
     const user = await getAuthenticatedUser(req)
