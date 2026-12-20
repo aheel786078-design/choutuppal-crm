@@ -1,145 +1,89 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
+import Link from 'next/link'
 import {
   Newspaper,
-  Plus,
+  BookOpen,
   Search,
   Eye,
   Trash2,
   Edit,
   ExternalLink,
   CheckCircle2,
-  Clock,
-  X,
   AlertCircle,
   Loader2,
+  MessageSquare,
+  Sparkles,
+  Plus,
 } from 'lucide-react'
 import { AdminHeader } from '@/components/admin/admin-header'
-import { NewsItem } from '@/lib/types'
-import { PRESET_PHOTO_COVERS } from '@/lib/constants'
+import { WpPostEditor } from '@/components/admin/wp-post-editor'
+import type { NewsItem } from '@/lib/types'
+import { BLOG_CATEGORIES, getPostType, getPostUrl, isPostPublished } from '@/lib/blog-utils'
 
 export default function NewsAdminPage() {
-  const [newsList, setNewsList] = useState<NewsItem[]>([])
+  const [posts, setPosts] = useState<NewsItem[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [actionMsg, setActionMsg] = useState<string | null>(null)
-  const [saving, setSaving] = useState(false)
 
-  const [isModalOpen, setIsModalOpen] = useState(false)
-  const [editingId, setEditingId] = useState<string | null>(null)
-  const [formData, setFormData] = useState({
-    title: '',
-    teluguTitle: '',
-    summary: '',
-    content: '',
-    coverImage: PRESET_PHOTO_COVERS[6].url,
-    category: 'Local News',
-    isPublished: true,
-  })
+  const [filterTab, setFilterTab] = useState<'all' | 'published' | 'draft' | 'news' | 'blog'>('all')
+  const [categoryFilter, setCategoryFilter] = useState('All')
+  const [searchQuery, setSearchQuery] = useState('')
 
-  const fetchNews = async () => {
+  const [editorMode, setEditorMode] = useState<'list' | 'edit'>('list')
+  const [editingPost, setEditingPost] = useState<NewsItem | null>(null)
+
+  const fetchPosts = async () => {
     try {
       setLoading(true)
       setError(null)
       const res = await fetch('/api/admin/content')
       const data = await res.json()
       if (data.success) {
-        setNewsList(data.news || [])
+        setPosts(data.news || [])
       } else {
-        setError(data.error || 'Failed to load news articles')
+        setError(data.error || 'Failed to load posts')
       }
     } catch (err: any) {
-      setError(err.message || 'Network error fetching news')
+      setError(err.message || 'Network error loading posts')
     } finally {
       setLoading(false)
     }
   }
 
   useEffect(() => {
-    fetchNews()
+    fetchPosts()
   }, [])
 
-  const handleOpenCreate = () => {
-    setEditingId(null)
-    setFormData({
-      title: '',
-      teluguTitle: '',
-      summary: '',
-      content: '',
-      coverImage: PRESET_PHOTO_COVERS[6].url,
-      category: 'Local News',
-      isPublished: true,
-    })
-    setIsModalOpen(true)
-  }
-
-  const handleOpenEdit = (item: NewsItem) => {
-    setEditingId(item.id)
-    setFormData({
-      title: item.title,
-      teluguTitle: item.teluguTitle || '',
-      summary: item.summary || '',
-      content: item.content || '',
-      coverImage: item.coverImage || PRESET_PHOTO_COVERS[6].url,
-      category: item.category || 'Local News',
-      isPublished: item.isPublished !== false,
-    })
-    setIsModalOpen(true)
-  }
-
-  const handleSave = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!formData.title.trim()) return
-
-    try {
-      setSaving(true)
-      setError(null)
-
-      let finalCoverImage = formData.coverImage.trim()
-      if (finalCoverImage.startsWith('/')) {
-        finalCoverImage = `https://choutuppal.in${finalCoverImage}`
-      }
-
-      const payload = {
-        type: 'news',
-        action: editingId ? 'update' : 'create',
-        id: editingId || undefined,
-        item: {
-          ...(editingId ? { id: editingId } : {}),
-          title: formData.title.trim(),
-          teluguTitle: formData.teluguTitle.trim(),
-          summary: formData.summary.trim(),
-          content: formData.content.trim(),
-          coverImage: finalCoverImage,
-          category: formData.category,
-          isPublished: formData.isPublished,
-          slug: formData.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''),
-        },
-      }
-
-      const res = await fetch('/api/admin/content', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      })
-      const data = await res.json()
-      if (data.success) {
-        setActionMsg(editingId ? 'News article updated successfully!' : 'News article published successfully!')
-        setTimeout(() => setActionMsg(null), 3000)
-        setIsModalOpen(false)
-        fetchNews()
-      } else {
-        setError(data.error || 'Failed to save news article')
-      }
-    } catch (err: any) {
-      setError(err.message || 'Network error saving article')
-    } finally {
-      setSaving(false)
+  const counts = useMemo(() => {
+    return {
+      all: posts.length,
+      published: posts.filter((p) => isPostPublished(p)).length,
+      draft: posts.filter((p) => !isPostPublished(p)).length,
+      news: posts.filter((p) => getPostType(p) === 'news').length,
+      blog: posts.filter((p) => getPostType(p) === 'blog').length,
     }
-  }
+  }, [posts])
 
-  const handleToggle = async (id: string) => {
+  const filteredPosts = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase()
+    return posts.filter((p) => {
+      if (filterTab === 'published' && !isPostPublished(p)) return false
+      if (filterTab === 'draft' && isPostPublished(p)) return false
+      if (filterTab === 'news' && getPostType(p) !== 'news') return false
+      if (filterTab === 'blog' && getPostType(p) !== 'blog') return false
+      if (categoryFilter !== 'All' && p.category !== categoryFilter) return false
+      if (q) {
+        const hay = `${p.title} ${p.teluguTitle || ''} ${p.category} ${(p.tags || []).join(' ')} ${p.authorName || ''}`.toLowerCase()
+        if (!hay.includes(q)) return false
+      }
+      return true
+    })
+  }, [posts, filterTab, categoryFilter, searchQuery])
+
+  const handleTogglePublish = async (id: string) => {
     try {
       setError(null)
       const res = await fetch('/api/admin/content', {
@@ -149,19 +93,42 @@ export default function NewsAdminPage() {
       })
       const data = await res.json()
       if (data.success) {
-        setNewsList((prev) =>
-          prev.map((n) => (n.id === id ? { ...n, isPublished: !n.isPublished } : n))
-        )
+        fetchPosts()
       } else {
-        setError(data.error || 'Failed to toggle status')
+        setError(data.error || 'Failed to update status')
       }
     } catch (err: any) {
-      setError(err.message || 'Network error toggling status')
+      setError(err.message || 'Network error updating status')
+    }
+  }
+
+  const handleToggleFeatured = async (item: NewsItem) => {
+    try {
+      setError(null)
+      const res = await fetch('/api/admin/content', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'news',
+          action: 'update',
+          id: item.id,
+          item: {
+            ...item,
+            featured: !item.featured,
+          },
+        }),
+      })
+      const data = await res.json()
+      if (data.success) {
+        fetchPosts()
+      }
+    } catch {
+      // ignore
     }
   }
 
   const handleDelete = async (id: string) => {
-    if (!confirm('Are you sure you want to delete this news article?')) return
+    if (!confirm('Move this post to trash (permanently delete)?')) return
     try {
       setError(null)
       const res = await fetch('/api/admin/content', {
@@ -171,27 +138,30 @@ export default function NewsAdminPage() {
       })
       const data = await res.json()
       if (data.success) {
-        setNewsList((prev) => prev.filter((n) => n.id !== id))
-        setActionMsg('News article deleted successfully.')
+        setPosts((prev) => prev.filter((n) => n.id !== id))
+        setActionMsg('Post deleted.')
         setTimeout(() => setActionMsg(null), 3000)
       } else {
-        setError(data.error || 'Failed to delete news article')
+        setError(data.error || 'Failed to delete post')
       }
     } catch (err: any) {
-      setError(err.message || 'Network error deleting article')
+      setError(err.message || 'Network error deleting post')
     }
   }
 
   return (
     <div className="flex-1 flex flex-col min-h-screen">
       <AdminHeader
-        title="News & Articles Manager"
-        subtitle="Publish local news in Telugu & English for Choutuppal portal and WhatsApp news digest"
-        onAddClick={handleOpenCreate}
-        addLabel="Add News Article"
+        title="WordPress News & Blog CMS"
+        subtitle="Write rich News articles & Local Guides with Visual/HTML Editor, Categories, Tags, SEO & Reader Comments"
+        onAddClick={() => {
+          setEditingPost(null)
+          setEditorMode('edit')
+        }}
+        addLabel="New Post"
       />
 
-      <div className="p-4 sm:p-6 space-y-6 max-w-7xl mx-auto w-full">
+      <div className="p-4 sm:p-6 space-y-5 max-w-7xl mx-auto w-full">
         {actionMsg && (
           <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-2.5 rounded-xl text-xs flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
@@ -205,162 +175,274 @@ export default function NewsAdminPage() {
               <AlertCircle className="w-4 h-4 text-rose-600" />
               <span>{error}</span>
             </div>
-            <button onClick={fetchNews} className="underline hover:text-rose-900 text-[11px] font-semibold">Retry</button>
+            <button type="button" onClick={fetchPosts} className="underline text-[11px] font-semibold">
+              Retry
+            </button>
           </div>
         )}
 
-        <div className="bg-white border border-slate-200/80 rounded-2xl shadow-sm text-slate-900 overflow-hidden shadow">
-          <div className="p-4 border-b border-slate-100 flex items-center justify-between">
-            <h3 className="font-semibold text-sm text-slate-900">Articles ({newsList.length})</h3>
-            <span className="text-[11px] text-slate-500">Synced to web portal and news digest</span>
-          </div>
-
-          {loading ? (
-            <div className="flex flex-col items-center justify-center p-14 text-slate-500 space-y-2">
-              <Loader2 className="w-6 h-6 animate-spin text-emerald-600" />
-              <span className="text-xs">Loading articles...</span>
-            </div>
-          ) : newsList.length === 0 ? (
-            <div className="p-12 text-center text-slate-500 text-xs">
-              No news articles found. Click "Add News Article" to publish one.
-            </div>
-          ) : (
-            <div className="divide-y divide-slate-100">
-              {newsList.map((item) => (
-                <div key={item.id} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-16 h-14 rounded-lg bg-slate-100 overflow-hidden shrink-0 border border-slate-200">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={item.coverImage} alt={item.title} className="w-full h-full object-cover" />
-                    </div>
-                    <div className="min-w-0 space-y-0.5">
-                      <div className="flex items-center gap-2">
-                        <h4 className="font-semibold text-xs text-slate-900 truncate">{item.title}</h4>
-                        <span
-                          className={`text-[9px] font-bold px-1.5 py-0.2 rounded ${
-                            item.isPublished !== false
-                              ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                              : 'bg-slate-100 text-slate-700 border border-slate-200'
-                          }`}
-                        >
-                          {item.isPublished !== false ? 'Published' : 'Draft'}
-                        </span>
-                      </div>
-                      {item.teluguTitle && (
-                        <p className="text-[11px] text-emerald-700 truncate">{item.teluguTitle}</p>
-                      )}
-                      <p className="text-[10px] text-slate-500">
-                        {item.category} • 👁️ {item.views || 0} Views
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-2 shrink-0">
+        {editorMode === 'edit' ? (
+          <WpPostEditor
+            initialPost={editingPost}
+            onCancel={() => {
+              setEditorMode('list')
+              setEditingPost(null)
+            }}
+            onSaved={(_saved, msg) => {
+              setActionMsg(msg)
+              setTimeout(() => setActionMsg(null), 3500)
+              setEditorMode('list')
+              setEditingPost(null)
+              fetchPosts()
+            }}
+          />
+        ) : (
+          <>
+            {/* WordPress Filter Tabs + Search */}
+            <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {(
+                    [
+                      ['all', `All (${counts.all})`],
+                      ['published', `Published (${counts.published})`],
+                      ['draft', `Drafts (${counts.draft})`],
+                      ['news', `News (${counts.news})`],
+                      ['blog', `Blogs & Guides (${counts.blog})`],
+                    ] as const
+                  ).map(([key, label]) => (
                     <button
-                      onClick={() => handleToggle(item.id)}
-                      className="px-2 py-1 text-[11px] rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition-colors"
-                      title="Toggle publish status"
+                      key={key}
+                      type="button"
+                      onClick={() => setFilterTab(key)}
+                      className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+                        filterTab === key
+                          ? 'bg-slate-900 text-white'
+                          : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                      }`}
                     >
-                      {item.isPublished !== false ? 'Unpublish' : 'Publish'}
+                      {label}
                     </button>
-                    <button
-                      onClick={() => handleOpenEdit(item)}
-                      className="p-1.5 text-blue-600 hover:text-blue-700 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 transition-colors"
-                      title="Edit article"
-                    >
-                      <Edit className="w-3.5 h-3.5" />
-                    </button>
-                    <button
-                      onClick={() => handleDelete(item.id)}
-                      className="p-1.5 text-rose-600 hover:text-rose-700 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 transition-colors"
-                      title="Delete article"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
+                  ))}
                 </div>
-              ))}
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <Link
+                    href="/blog"
+                    target="_blank"
+                    className="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold inline-flex items-center gap-1 hover:bg-amber-100"
+                  >
+                    <BookOpen className="w-3.5 h-3.5" /> View /blog
+                  </Link>
+                  <Link
+                    href="/news"
+                    target="_blank"
+                    className="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 text-xs font-bold inline-flex items-center gap-1 hover:bg-blue-100"
+                  >
+                    <Newspaper className="w-3.5 h-3.5" /> View /news
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEditingPost(null)
+                      setEditorMode('edit')
+                    }}
+                    className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1 shadow-sm"
+                  >
+                    <Plus className="w-3.5 h-3.5" /> Write Post
+                  </button>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div className="sm:col-span-2 relative">
+                  <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search posts by title, tag, author..."
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-500"
+                  />
+                </div>
+                <select
+                  value={categoryFilter}
+                  onChange={(e) => setCategoryFilter(e.target.value)}
+                  className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-500"
+                >
+                  <option value="All">All Categories</option>
+                  {BLOG_CATEGORIES.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+              </div>
             </div>
-          )}
-        </div>
+
+            {/* WordPress All Posts Table/List */}
+            <div className="bg-white border border-slate-200/80 rounded-2xl shadow-sm overflow-hidden">
+              {loading ? (
+                <div className="flex flex-col items-center justify-center p-14 text-slate-500 space-y-2">
+                  <Loader2 className="w-6 h-6 animate-spin text-blue-600" />
+                  <span className="text-xs">Loading WordPress posts...</span>
+                </div>
+              ) : filteredPosts.length === 0 ? (
+                <div className="p-12 text-center text-slate-500 text-xs space-y-2">
+                  <p>No posts match your current filters.</p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEditingPost(null)
+                      setEditorMode('edit')
+                    }}
+                    className="px-4 py-2 rounded-xl bg-blue-600 text-white font-bold text-xs"
+                  >
+                    + Create First Post
+                  </button>
+                </div>
+              ) : (
+                <div className="divide-y divide-slate-100">
+                  {filteredPosts.map((item) => {
+                    const published = isPostPublished(item)
+                    const isBlog = getPostType(item) === 'blog'
+                    const commentCount = (item.comments || []).length
+                    const liveHref = getPostUrl(item)
+
+                    return (
+                      <div
+                        key={item.id}
+                        className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-slate-50/70 transition"
+                      >
+                        <div className="flex items-start gap-3 min-w-0">
+                          <div className="w-20 h-14 rounded-xl bg-slate-100 overflow-hidden shrink-0 border border-slate-200">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={item.coverImage}
+                              alt={item.title}
+                              className="w-full h-full object-cover"
+                            />
+                          </div>
+
+                          <div className="min-w-0 space-y-1">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span
+                                className={`text-[9px] font-black uppercase px-1.5 py-0.5 rounded ${
+                                  isBlog ? 'bg-amber-400 text-slate-950' : 'bg-blue-600 text-white'
+                                }`}
+                              >
+                                {isBlog ? 'Blog' : 'News'}
+                              </span>
+                              <span
+                                className={`text-[9px] font-bold px-1.5 py-0.5 rounded ${
+                                  published
+                                    ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                                    : 'bg-slate-100 text-slate-700 border border-slate-200'
+                                }`}
+                              >
+                                {published ? 'Published' : 'Draft'}
+                              </span>
+                              {item.featured && (
+                                <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-purple-50 text-purple-700 border border-purple-200">
+                                  ★ Featured
+                                </span>
+                              )}
+                              <span className="text-[10px] font-semibold text-slate-500">
+                                {item.category}
+                              </span>
+                            </div>
+
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setEditingPost(item)
+                                setEditorMode('edit')
+                              }}
+                              className="text-left font-bold text-xs sm:text-sm text-slate-900 hover:text-blue-600 line-clamp-1 block"
+                            >
+                              {item.title}
+                            </button>
+
+                            <div className="flex flex-wrap items-center gap-3 text-[10px] text-slate-500">
+                              <span>By {item.authorName || 'Editorial Team'}</span>
+                              <span>•</span>
+                              <span>{item.readingTimeMinutes || 2} min read</span>
+                              <span>•</span>
+                              <span className="inline-flex items-center gap-1">
+                                <Eye className="w-3 h-3" /> {(item.views || 0).toLocaleString()}
+                              </span>
+                              <span className="inline-flex items-center gap-1">
+                                <MessageSquare className="w-3 h-3" /> {commentCount}
+                              </span>
+                              {(item.tags || []).slice(0, 3).map((t) => (
+                                <span key={t} className="text-blue-600">
+                                  #{t}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => handleToggleFeatured(item)}
+                            className={`p-1.5 rounded-lg border transition ${
+                              item.featured
+                                ? 'bg-amber-50 border-amber-300 text-amber-600'
+                                : 'bg-white border-slate-200 text-slate-400 hover:text-amber-600'
+                            }`}
+                            title="Toggle Featured Hero"
+                          >
+                            <Sparkles className="w-3.5 h-3.5" />
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => handleTogglePublish(item.id)}
+                            className="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition"
+                          >
+                            {published ? 'Set Draft' : 'Publish'}
+                          </button>
+
+                          <Link
+                            href={liveHref}
+                            target="_blank"
+                            className="p-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200 transition"
+                            title="View Live Post"
+                          >
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </Link>
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setEditingPost(item)
+                              setEditorMode('edit')
+                            }}
+                            className="px-2.5 py-1 text-blue-700 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-[11px] font-bold inline-flex items-center gap-1 transition"
+                          >
+                            <Edit className="w-3 h-3" /> Edit
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => handleDelete(item.id)}
+                            className="p-1.5 text-rose-600 hover:text-rose-700 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 transition"
+                            title="Delete Post"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
+              )}
+            </div>
+          </>
+        )}
       </div>
-
-      {isModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200/80 rounded-2xl shadow-sm text-slate-900 max-w-lg w-full p-6 space-y-4 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 className="text-sm font-bold text-slate-900">{editingId ? 'Edit News Article' : 'Add News Article'}</h3>
-              <button onClick={() => setIsModalOpen(false)}>
-                <X className="w-4 h-4 text-slate-400 hover:text-slate-900" />
-              </button>
-            </div>
-
-            <form onSubmit={handleSave} className="space-y-3">
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">English Title *</label>
-                <input
-                  type="text"
-                  required
-                  value={formData.title}
-                  onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-500"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Telugu Headline</label>
-                <input
-                  type="text"
-                  value={formData.teluguTitle}
-                  onChange={(e) => setFormData({ ...formData, teluguTitle: e.target.value })}
-                  placeholder="వార్త శీర్షిక..."
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-500"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Cover Image URL</label>
-                <input
-                  type="text"
-                  value={formData.coverImage}
-                  onChange={(e) => setFormData({ ...formData, coverImage: e.target.value })}
-                  placeholder="https://... or /assets/..."
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-500 font-mono"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Short Summary</label>
-                <textarea
-                  rows={2}
-                  value={formData.summary}
-                  onChange={(e) => setFormData({ ...formData, summary: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-500"
-                />
-              </div>
-
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
-                <button
-                  type="button"
-                  disabled={saving}
-                  onClick={() => setIsModalOpen(false)}
-                  className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 rounded-xl text-xs font-medium"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={saving}
-                  className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-xs font-bold flex items-center gap-1.5"
-                >
-                  {saving && <Loader2 className="w-3 h-3 animate-spin" />}
-                  <span>{editingId ? (saving ? 'Updating...' : 'Update Article') : (saving ? 'Publishing...' : 'Publish Article')}</span>
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
     </div>
   )
 }

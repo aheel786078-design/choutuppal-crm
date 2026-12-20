@@ -1,6 +1,13 @@
 import { NextResponse } from 'next/server'
 import { loadStore, saveStore, FLAGSHIP_TERRITORY_ID } from '@/lib/store'
 import { getAuthenticatedUser, requireAuth, requireTerritoryAccess } from '@/lib/auth-server'
+import {
+  DEFAULT_BLOG_POSTS,
+  getResolvedPosts,
+  normalizeNewsItem,
+  slugifyPost,
+  estimateReadingTime,
+} from '@/lib/blog-utils'
 
 export const dynamic = 'force-dynamic'
 
@@ -15,7 +22,7 @@ export async function GET(req: Request) {
     let stories = store.stories || []
     let offers = store.offers || []
     let tickers = store.tickers || []
-    let news = store.news || []
+    let news = getResolvedPosts(store.news || [])
     let shorts = store.shorts || []
 
     // 1. Unauthenticated / Public Request: Only return published & active content
@@ -25,7 +32,7 @@ export async function GET(req: Request) {
       stories = stories.filter((s) => s.status === 'published' && (!s.expiresAt || s.expiresAt > now))
       offers = offers.filter((o) => o.status === 'published' && (!o.endDate || o.endDate > now))
       tickers = tickers.filter((t) => t.isActive !== false)
-      news = news.filter((n) => n.isPublished !== false)
+      news = news.filter((n) => n.isPublished !== false && n.status !== 'draft')
       shorts = shorts.filter((s) => s.isActive !== false)
 
       if (territoryParam && territoryParam !== 'all') {
@@ -113,6 +120,17 @@ export async function POST(req: Request) {
     if (!store[listKey]) {
       (store as any)[listKey] = []
     }
+    if (type === 'news') {
+      // Materialize starter news/blog posts into store.news if not yet persisted so edit/toggle/delete persist cleanly
+      const hasAnyBlog = store.news.some((n) => n.postType === 'blog')
+      const hasAnyNews = store.news.some((n) => n.postType !== 'blog')
+      if (!hasAnyBlog) {
+        store.news.push(...DEFAULT_BLOG_POSTS.filter((d) => d.postType === 'blog').map(normalizeNewsItem))
+      }
+      if (!hasAnyNews) {
+        store.news.push(...DEFAULT_BLOG_POSTS.filter((d) => d.postType !== 'blog').map(normalizeNewsItem))
+      }
+    }
     const list = store[listKey] as any[]
 
     // ------------------------------------------------------------------------
@@ -166,6 +184,10 @@ export async function POST(req: Request) {
         existing.isActive = !existing.isActive
       } else if (existing.isPublished !== undefined) {
         existing.isPublished = !existing.isPublished
+        if (type === 'news') {
+          existing.status = existing.isPublished ? 'published' : 'draft'
+          existing.updatedAt = new Date().toISOString()
+        }
       } else if (existing.status !== undefined) {
         existing.status = existing.status === 'published' ? 'draft' : 'published'
       }
@@ -175,6 +197,55 @@ export async function POST(req: Request) {
         success: true,
         message: 'Status updated successfully',
         item: existing,
+      })
+    }
+
+    // ------------------------------------------------------------------------
+    // ACTION: MODERATE OR REPLY TO POST COMMENTS (WordPress News & Blogs)
+    // ------------------------------------------------------------------------
+    if (action === 'moderate_comment' && type === 'news') {
+      if (!id) {
+        return NextResponse.json({ success: false, error: 'Post ID is required' }, { status: 400 })
+      }
+      const existing = list.find((x) => x.id === id)
+      if (!existing) {
+        return NextResponse.json({ success: false, error: 'Post not found' }, { status: 404 })
+      }
+      const itemTerritoryId = existing.territoryId || FLAGSHIP_TERRITORY_ID
+      const access = await requireTerritoryAccess(req, itemTerritoryId)
+      if (access.errorResponse) return access.errorResponse
+
+      if (!Array.isArray(existing.comments)) existing.comments = []
+      const { commentId, commentAction, replyText } = body
+
+      if (commentAction === 'reply' && String(replyText || '').trim()) {
+        existing.comments.unshift({
+          id: `cm_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          postId: existing.id,
+          authorName:
+            (store.users || []).find((u) => u.id === auth.user.userId)?.name ||
+            existing.authorName ||
+            'Choutuppal Editorial Team',
+          text: String(replyText).trim().slice(0, 800),
+          isAdminReply: true,
+          createdAt: new Date().toISOString(),
+          status: 'published',
+        })
+      } else if (commentId) {
+        if (commentAction === 'delete') {
+          existing.comments = existing.comments.filter((c: any) => c.id !== commentId)
+        } else if (commentAction === 'hide' || commentAction === 'publish') {
+          existing.comments = existing.comments.map((c: any) =>
+            c.id === commentId ? { ...c, status: commentAction === 'hide' ? 'hidden' : 'published' } : c
+          )
+        }
+      }
+
+      saveStore(store)
+      return NextResponse.json({
+        success: true,
+        message: 'Comment updated',
+        comments: existing.comments,
       })
     }
 
@@ -249,6 +320,22 @@ export async function POST(req: Request) {
 
     const existingIdx = item.id ? list.findIndex((x) => x.id === item.id) : -1
 
+    if (type === 'news') {
+      const baseSlug = slugifyPost(item.slug || item.title)
+      const duplicate = list.find((x, idx) => idx !== existingIdx && x.slug === baseSlug)
+      item.slug = duplicate ? `${baseSlug}-${Date.now().toString(36).slice(-4)}` : baseSlug
+      item.readingTimeMinutes = estimateReadingTime(item.content || item.summary || item.title)
+      if (item.status) {
+        item.isPublished = item.status === 'published'
+      } else {
+        item.isPublished = item.isPublished !== false
+        item.status = item.isPublished ? 'published' : 'draft'
+      }
+      if (item.isPublished && !item.publishedAt) {
+        item.publishedAt = new Date().toISOString()
+      }
+    }
+
     if (existingIdx >= 0) {
       // Update existing item
       const existingItem = list[existingIdx]
@@ -261,11 +348,18 @@ export async function POST(req: Request) {
         item.territoryId = existingTerritoryId
       }
 
-      list[existingIdx] = {
-        ...existingItem,
-        ...item,
-        updatedAt: new Date().toISOString(),
-      }
+      list[existingIdx] =
+        type === 'news'
+          ? normalizeNewsItem({
+              ...existingItem,
+              ...item,
+              updatedAt: new Date().toISOString(),
+            })
+          : {
+              ...existingItem,
+              ...item,
+              updatedAt: new Date().toISOString(),
+            }
       saveStore(store)
       return NextResponse.json({
         success: true,
@@ -274,13 +368,14 @@ export async function POST(req: Request) {
       })
     } else {
       // Create new item
-      const prefix = type === 'banner' ? 'ban' : type === 'ticker' ? 'tick' : type === 'story' ? 'st' : type === 'offer' ? 'off' : type === 'news' ? 'news' : 'sh'
-      const newItem = {
+      const prefix = type === 'banner' ? 'ban' : type === 'ticker' ? 'tick' : type === 'story' ? 'st' : type === 'offer' ? 'off' : type === 'news' ? (item.postType === 'blog' ? 'blog' : 'news') : 'sh'
+      const rawNew = {
         id: item.id || `${prefix}_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
         ...item,
         territoryId: targetTerritoryId,
         createdAt: item.createdAt || new Date().toISOString(),
       }
+      const newItem = type === 'news' ? normalizeNewsItem(rawNew) : rawNew
       list.unshift(newItem)
       saveStore(store)
       return NextResponse.json({

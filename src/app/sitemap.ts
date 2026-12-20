@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { loadStore, isListingPublished } from '@/lib/store'
+import { getResolvedPosts, getPostUrl, isPostPublished } from '@/lib/blog-utils'
 
 const SITE_URL = (process.env.NEXT_PUBLIC_APP_URL ?? 'https://choutuppal.in').replace(/\/$/, '')
 
@@ -14,6 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/shorts`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.8 },
     { url: `${SITE_URL}/community`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.8 },
     { url: `${SITE_URL}/news`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.8 },
+    { url: `${SITE_URL}/blog`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.8 },
     { url: `${SITE_URL}/about`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.5 },
     { url: `${SITE_URL}/terms`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.3 },
     { url: `${SITE_URL}/privacy`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.3 },
@@ -33,14 +35,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     }))
 
-    const news = (store.news || []).slice(0, 100).map((n) => ({
-      url: `${SITE_URL}/news/${n.slug || n.id}`,
-      lastModified: new Date(n.createdAt || Date.now()),
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
-    }))
+    const newsAndBlogs = getResolvedPosts(store.news || [])
+      .filter((n) => isPostPublished(n))
+      .slice(0, 150)
+      .map((n) => ({
+        url: `${SITE_URL}${getPostUrl(n)}`,
+        lastModified: new Date(n.updatedAt || n.createdAt || Date.now()),
+        changeFrequency: 'weekly' as const,
+        priority: 0.7,
+      }))
 
-    dynamicRoutes = [...listings, ...news]
+    dynamicRoutes = [...listings, ...newsAndBlogs]
   } catch (err) {
     console.error('[Sitemap] Error reading store:', err)
   }

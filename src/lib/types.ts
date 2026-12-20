@@ -471,6 +471,16 @@ export interface UserOffer {
   createdAt: string
 }
 
+export interface PostComment {
+  id: string
+  postId: string
+  authorName: string
+  text: string
+  isAdminReply?: boolean
+  createdAt: string
+  status: 'published' | 'hidden'
+}
+
 export interface NewsItem {
   id: string
   slug: string
@@ -484,6 +494,27 @@ export interface NewsItem {
   isPublished: boolean
   views: number
   createdAt: string
+  // WordPress-style CMS & blogging fields
+  postType?: 'news' | 'blog'
+  status?: 'draft' | 'published' | 'scheduled'
+  authorName?: string
+  authorRole?: string
+  authorAvatar?: string
+  tags?: string[]
+  featured?: boolean
+  readingTimeMinutes?: number
+  seoTitle?: string
+  seoDescription?: string
+  focusKeyword?: string
+  allowComments?: boolean
+  reactions?: {
+    like: number
+    love: number
+    insightful: number
+  }
+  comments?: PostComment[]
+  publishedAt?: string
+  updatedAt?: string
 }
 
 export interface ShortItem {

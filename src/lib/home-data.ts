@@ -2,6 +2,7 @@ import { loadStore, FLAGSHIP_TERRITORY_ID, isListingPublished } from './store'
 import { STANDARD_CATEGORIES, STANDARD_VILLAGES, PRESET_PHOTO_COVERS } from './constants'
 import type { Listing, UserStory, BannerItem, NewsItem, ShortItem, TickerItem } from './types'
 import { isListingFeatured, isListingPremium } from './entitlement-resolver'
+import { getResolvedPosts, isPostPublished } from './blog-utils'
 
 const DEFAULT_STORIES: UserStory[] = [
   {
@@ -158,7 +159,9 @@ export async function getShorts(): Promise<ShortItem[]> {
 
 export async function getLatestNews(): Promise<NewsItem[]> {
   const store = loadStore()
-  return (store.news || []).filter((n) => n.isPublished !== false)
+  const posts = getResolvedPosts(store.news || []).filter((n) => isPostPublished(n))
+  const newsOnly = posts.filter((n) => n.postType !== 'blog')
+  return newsOnly.length > 0 ? newsOnly : posts
 }
 
 export async function getTickers(): Promise<TickerItem[]> {
@@ -173,50 +176,26 @@ export interface BlogItem {
   excerpt: string | null
   coverImage: string | null
   createdAt: Date | string
+  category?: string
+  readingTimeMinutes?: number
 }
-
-const DEFAULT_BLOGS: BlogItem[] = [
-  {
-    id: 'blog-1',
-    title: 'చౌటుప్పల్ నేషనల్ హైవే 65 రియల్ ఎస్టేట్ గైడ్ 2026: ఓపెన్ ప్లాట్ల కొనుగోలు సూత్రాలు',
-    slug: 'choutuppal-nh65-real-estate-guide',
-    excerpt: 'హైదరాబాద్-విజయవాడ నేషనల్ హైవే పై DTCP & HMDA అప్రూవ్డ్ ప్లాట్లలో పెట్టుబడి పెట్టేందుకు ముఖ్యమైన చిట్కాలు.',
-    coverImage: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80',
-    createdAt: new Date().toISOString(),
-  },
-  {
-    id: 'blog-2',
-    title: 'చౌటుప్పల్ స్థానిక వ్యాపారులు వాట్సాప్ ద్వారా కస్టమర్లను ఎలా పెంచుకోవాలి?',
-    slug: 'local-business-whatsapp-growth-choutuppal',
-    excerpt: 'డిజిటల్ మార్కెటింగ్ మరియు వాట్సాప్ బిజినెస్ ఆటోమేషన్ ద్వారా స్థానిక కస్టమర్ల ఆర్డర్లు రెట్టింపు చేసే వ్యూహాలు.',
-    coverImage: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=800&q=80',
-    createdAt: new Date().toISOString(),
-  },
-  {
-    id: 'blog-3',
-    title: 'చౌటుప్పల్ మున్సిపాలిటీ తాజా అభివృద్ధి పనులు: రహదారుల విస్తరణ & మౌలిక వసతులు',
-    slug: 'choutuppal-municipality-development-updates',
-    excerpt: 'పట్టణంలో జరుగుతున్న తాగునీరు, డ్రైనేజీ మరియు వాణిజ్య రోడ్ల ఆధునీకరణ ప్రాజెక్టుల తాజా సమాచారం.',
-    coverImage: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80',
-    createdAt: new Date().toISOString(),
-  },
-  {
-    id: 'blog-4',
-    title: 'చౌటుప్పల్ 24/7 ఎమర్జెన్సీ సర్వీసులు: టాక్సీ, ఆటో, ప్లంబర్ & ఎలక్ట్రీషియన్ గైడ్',
-    slug: 'choutuppal-24-7-emergency-services-guide',
-    excerpt: 'అత్యవసర పరిస్థితుల్లో ఒకే క్లిక్‌తో నమ్మకమైన డ్రైవర్లు, మెకానిక్‌లు మరియు టెక్నీషియన్లను పొందే విధానం.',
-    coverImage: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80',
-    createdAt: new Date().toISOString(),
-  },
-]
 
 export async function getBlogs(): Promise<BlogItem[]> {
   const store = loadStore()
-  const custom = (store as any).blogs
-  if (Array.isArray(custom) && custom.length > 0) {
-    return custom
-  }
-  return DEFAULT_BLOGS
+  const posts = getResolvedPosts(store.news || []).filter((n) => isPostPublished(n))
+  const blogPosts = posts.filter((n) => n.postType === 'blog')
+  const source = blogPosts.length > 0 ? blogPosts : posts
+
+  return source.map((p) => ({
+    id: p.id,
+    title: p.title,
+    slug: p.slug,
+    excerpt: p.summary || null,
+    coverImage: p.coverImage || null,
+    createdAt: p.createdAt,
+    category: p.category,
+    readingTimeMinutes: p.readingTimeMinutes,
+  }))
 }
 
 export async function getHomePageData() {

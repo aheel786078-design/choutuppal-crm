@@ -95,7 +95,7 @@ const NAV_SECTIONS: NavSection[] = [
     items: [
       { href: '/admin/banners', label: 'Banners & Visuals', icon: ImageIcon },
       { href: '/admin/stories-offers', label: 'Stories & Offers', icon: Flame, badge: 'Expiring' },
-      { href: '/admin/news', label: 'News & Updates', icon: Newspaper },
+      { href: '/admin/news', label: 'News & Blog CMS', icon: Newspaper, badge: 'CMS' },
       { href: '/admin/shorts', label: 'Video Shorts (Reels)', icon: Clapperboard },
       { href: '/admin/ticker', label: 'Ticker Bar Notices', icon: Radio },
       { href: '/admin/settings', label: 'Settings & Cloud API', icon: Settings, badge: 'Meta' },
