@@ -3,6 +3,7 @@ import { loadStore, saveStore, logAuditEvent, FLAGSHIP_TERRITORY_ID } from '@/li
 import { requireSuperAdmin } from '@/lib/auth-server'
 import { getBaseUrl } from '@/lib/utils'
 import { getSupabaseAdminClient } from '@/lib/supabase'
+import { restoreInstagramSettingsFromSupabase } from '@/lib/instagram-reels'
 
 export const dynamic = 'force-dynamic'
 
@@ -49,10 +50,16 @@ export async function GET(req: Request) {
     }
 
     const settings = store.settings
+    await restoreInstagramSettingsFromSupabase(store)
     const token = settings.whatsappToken || ''
     const maskedToken = token.length > 8
       ? `${token.slice(0, 4)}...${token.slice(-4)}`
       : (token ? '********' : '')
+
+    const igToken = settings.instagramAccessToken || process.env.INSTAGRAM_ACCESS_TOKEN || ''
+    const maskedInstagramToken = igToken.length > 8
+      ? `${igToken.slice(0, 4)}...${igToken.slice(-4)}`
+      : (igToken ? '********' : '')
 
     // 2. Fetch recent WhatsApp activity from Supabase (persistent across all serverless containers)
     let recentActivity: Array<{
@@ -116,6 +123,13 @@ export async function GET(req: Request) {
         showOfficialGuarantee: Boolean(settings.showOfficialGuarantee),
         hasCustomToken: Boolean(token),
         maskedToken,
+        instagramUsername: (settings.instagramUsername || process.env.INSTAGRAM_USERNAME || 'choutuppalapp').replace(/^@+/, ''),
+        instagramUserId: settings.instagramUserId || process.env.INSTAGRAM_USER_ID || '',
+        instagramAutoSync: settings.instagramAutoSync !== false,
+        instagramLastSyncedAt: settings.instagramLastSyncedAt || '',
+        instagramSyncError: settings.instagramSyncError || '',
+        hasInstagramToken: Boolean(igToken),
+        maskedInstagramToken,
       },
       webhookCallbackUrl: `${getBaseUrl()}/api/whatsapp/webhook`,
       recentActivity,
@@ -173,6 +187,22 @@ export async function POST(req: Request) {
       store.settings.showOfficialGuarantee = body.showOfficialGuarantee
     }
 
+    if (typeof body.instagramUsername === 'string') {
+      store.settings.instagramUsername = body.instagramUsername.trim().replace(/^@+/, '') || 'choutuppalapp'
+    }
+
+    if (typeof body.instagramUserId === 'string') {
+      store.settings.instagramUserId = body.instagramUserId.trim()
+    }
+
+    if (body.instagramAccessToken && !body.instagramAccessToken.includes('...') && !body.instagramAccessToken.startsWith('****')) {
+      store.settings.instagramAccessToken = body.instagramAccessToken.trim()
+    }
+
+    if (typeof body.instagramAutoSync === 'boolean') {
+      store.settings.instagramAutoSync = body.instagramAutoSync
+    }
+
     saveStore(store)
 
     // Persist settings to Supabase territory_choutuppal branding so they survive serverless restarts
@@ -194,6 +224,14 @@ export async function POST(req: Request) {
             whatsappVerifyToken: store.settings.whatsappVerifyToken,
             syncListingsToCrmFlow: store.settings.syncListingsToCrmFlow,
             autoSendListingPhotoInChat: store.settings.autoSendListingPhotoInChat,
+          },
+          instagramSettings: {
+            instagramUsername: store.settings.instagramUsername || 'choutuppalapp',
+            instagramUserId: store.settings.instagramUserId || '',
+            instagramAccessToken: store.settings.instagramAccessToken || '',
+            instagramAutoSync: store.settings.instagramAutoSync !== false,
+            instagramLastSyncedAt: store.settings.instagramLastSyncedAt || '',
+            instagramSyncError: store.settings.instagramSyncError || '',
           },
         }
 

@@ -496,6 +496,11 @@ export interface ShortItem {
   views: number
   isActive: boolean
   createdAt: string
+  platform?: 'YOUTUBE' | 'INSTAGRAM' | 'DIRECT'
+  permalink?: string
+  externalId?: string
+  source?: 'manual' | 'instagram_sync'
+  username?: string
 }
 
 export interface BannerItem {
@@ -845,6 +850,12 @@ export interface AdminDataStore {
     syncListingsToCrmFlow: boolean
     autoSendListingPhotoInChat: boolean
     showOfficialGuarantee?: boolean
+    instagramUsername?: string
+    instagramUserId?: string
+    instagramAccessToken?: string
+    instagramAutoSync?: boolean
+    instagramLastSyncedAt?: string
+    instagramSyncError?: string
   }
 }
 

@@ -1125,6 +1125,10 @@ function getFallbackStore(): AdminDataStore {
       whatsappVerifyToken: 'choutuppal_verify_token',
       syncListingsToCrmFlow: true,
       autoSendListingPhotoInChat: true,
+      instagramUsername: 'choutuppalapp',
+      instagramUserId: '',
+      instagramAccessToken: '',
+      instagramAutoSync: true,
     },
   }
 }

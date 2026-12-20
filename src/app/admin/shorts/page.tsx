@@ -1,7 +1,8 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
-import { Clapperboard, Plus, Eye, Trash2, X, AlertCircle, Loader2, CheckCircle2 } from 'lucide-react'
+import Link from 'next/link'
+import { Clapperboard, Plus, Trash2, X, AlertCircle, Loader2, Instagram, RefreshCw } from 'lucide-react'
 import { AdminHeader } from '@/components/admin/admin-header'
 import { ShortItem } from '@/lib/types'
 import { PRESET_PHOTO_COVERS } from '@/lib/constants'
@@ -12,6 +13,13 @@ export default function ShortsAdminPage() {
   const [error, setError] = useState<string | null>(null)
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [saving, setSaving] = useState(false)
+  const [igInfo, setIgInfo] = useState<{ username: string; connected: boolean; lastSyncedAt: string | null }>({
+    username: 'choutuppalapp',
+    connected: false,
+    lastSyncedAt: null,
+  })
+  const [syncingIg, setSyncingIg] = useState(false)
+  const [syncNotice, setSyncNotice] = useState<{ ok: boolean; text: string } | null>(null)
   const [formData, setFormData] = useState({
     title: '',
     videoUrl: '',
@@ -23,17 +31,56 @@ export default function ShortsAdminPage() {
     try {
       setLoading(true)
       setError(null)
-      const res = await fetch('/api/admin/content')
-      const data = await res.json()
+      const [contentRes, shortsRes] = await Promise.all([
+        fetch('/api/admin/content'),
+        fetch('/api/shorts').catch(() => null),
+      ])
+      const data = await contentRes.json()
       if (data.success) {
         setShorts(data.shorts || [])
       } else {
         setError(data.error || 'Failed to load video shorts')
       }
+      if (shortsRes && shortsRes.ok) {
+        const sData = await shortsRes.json().catch(() => null)
+        if (sData?.instagram) {
+          setIgInfo({
+            username: sData.instagram.username || 'choutuppalapp',
+            connected: Boolean(sData.instagram.connected),
+            lastSyncedAt: sData.instagram.lastSyncedAt || null,
+          })
+        }
+      }
     } catch (err: any) {
       setError(err.message || 'Network error fetching video shorts')
     } finally {
       setLoading(false)
+    }
+  }
+
+  const handleSyncInstagram = async () => {
+    try {
+      setSyncingIg(true)
+      setSyncNotice(null)
+      const res = await fetch('/api/admin/instagram-sync', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({}),
+      })
+      const data = await res.json()
+      if (data.success) {
+        setSyncNotice({
+          ok: true,
+          text: data.message || `Synced ${data.syncedCount ?? 0} Reels from @${data.username || igInfo.username}`,
+        })
+        await fetchShorts()
+      } else {
+        setSyncNotice({ ok: false, text: data.error || 'Instagram sync failed' })
+      }
+    } catch (err: any) {
+      setSyncNotice({ ok: false, text: err.message || 'Network error syncing Instagram Reels' })
+    } finally {
+      setSyncingIg(false)
     }
   }
 
@@ -151,6 +198,63 @@ export default function ShortsAdminPage() {
       />
 
       <div className="p-4 sm:p-6 space-y-6 max-w-7xl mx-auto w-full">
+        {/* Instagram Reels Auto-Sync Banner */}
+        <div className="bg-gradient-to-r from-pink-50 via-white to-amber-50 border border-pink-200/80 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-start gap-3">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+              <Instagram className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className="font-bold text-sm text-slate-900">
+                  Instagram Reels Auto-Sync (@{igInfo.username})
+                </h3>
+                <span
+                  className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                    igInfo.connected
+                      ? 'bg-emerald-100 text-emerald-700'
+                      : 'bg-amber-100 text-amber-800'
+                  }`}
+                >
+                  {igInfo.connected ? 'Connected' : 'Token Pending'}
+                </span>
+              </div>
+              <p className="text-xs text-slate-600 mt-0.5">
+                {igInfo.lastSyncedAt
+                  ? `Last synced: ${new Date(igInfo.lastSyncedAt).toLocaleString('en-IN')}`
+                  : 'Connect your Meta Instagram Access Token in Settings to automatically import Reels onto /shorts.'}
+              </p>
+              {syncNotice && (
+                <p
+                  className={`text-xs font-semibold mt-1.5 ${
+                    syncNotice.ok ? 'text-emerald-700' : 'text-rose-700'
+                  }`}
+                >
+                  {syncNotice.text}
+                </p>
+              )}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handleSyncInstagram}
+              disabled={syncingIg}
+              className="px-3.5 py-2 bg-pink-600 hover:bg-pink-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors disabled:opacity-50"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${syncingIg ? 'animate-spin' : ''}`} />
+              <span>{syncingIg ? 'Syncing...' : 'Sync Reels Now'}</span>
+            </button>
+            <Link
+              href="/admin/settings#instagram"
+              className="px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 rounded-xl text-xs font-bold transition-colors"
+            >
+              Configure Token
+            </Link>
+          </div>
+        </div>
+
         {error && (
           <div className="bg-rose-50 border border-rose-200 text-rose-800 text-xs p-3 rounded-xl flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -230,13 +334,13 @@ export default function ShortsAdminPage() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Video URL (YouTube / MP4)</label>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">Video URL (Instagram Reel / YouTube / MP4)</label>
                 <input
                   type="text"
                   required
                   value={formData.videoUrl}
                   onChange={(e) => setFormData({ ...formData, videoUrl: e.target.value })}
-                  placeholder="https://... or /assets/..."
+                  placeholder="https://www.instagram.com/reel/... or https://..."
                   className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-500 font-mono"
                 />
               </div>

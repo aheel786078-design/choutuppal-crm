@@ -16,6 +16,7 @@ import {
   CheckCircle2,
   Loader2,
   AlertCircle,
+  Instagram,
 } from 'lucide-react'
 import { toast } from 'sonner'
 import { WHATSAPP_BOT_NUMBER } from '@/lib/constants'
@@ -28,73 +29,56 @@ interface ShortVideo {
   id: string
   title: string
   videoUrl: string
+  permalink?: string
   thumbnailUrl: string
   tags: string[]
   views: number
   platform: 'YOUTUBE' | 'INSTAGRAM' | 'DIRECT'
+  username?: string
+  source?: string
 }
 
-function parseVideoSource(url: string): { platform: 'YOUTUBE' | 'INSTAGRAM' | 'DIRECT'; embedUrl: string; thumbnail: string } {
+function parseVideoSource(
+  url: string,
+  explicitPlatform?: 'YOUTUBE' | 'INSTAGRAM' | 'DIRECT'
+): { platform: 'YOUTUBE' | 'INSTAGRAM' | 'DIRECT'; isEmbedIframe: boolean; embedUrl: string; thumbnail: string } {
   // YouTube Shorts or standard video
   const ytMatch = url.match(/(?:youtube\.com\/(?:shorts\/|watch\?v=)|youtu\.be\/)([\w-]{11})/)
   if (ytMatch) {
     const id = ytMatch[1]
     return {
       platform: 'YOUTUBE',
+      isEmbedIframe: true,
       embedUrl: `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`,
       thumbnail: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
     }
   }
 
-  // Instagram Reel or Post
-  const igMatch = url.match(/instagram\.com\/(?:reel|p)\/([\w-]+)/)
+  // Instagram Reel or Post permalink (embed iframe)
+  const igMatch = url.match(/instagram\.com\/(?:reel|reels|p)\/([\w-]+)/)
   if (igMatch) {
     const id = igMatch[1]
     return {
       platform: 'INSTAGRAM',
-      embedUrl: `https://www.instagram.com/p/${id}/embed`,
+      isEmbedIframe: true,
+      embedUrl: `https://www.instagram.com/reel/${id}/embed`,
       thumbnail: 'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=800&auto=format&fit=crop&q=80',
     }
   }
 
-  // Fallback
+  // Direct MP4 / CDN video stream (including synced Instagram Graph API media_url)
   return {
-    platform: 'DIRECT',
+    platform: explicitPlatform || 'DIRECT',
+    isEmbedIframe: false,
     embedUrl: url,
     thumbnail: 'https://images.unsplash.com/photo-1582650625119-3a31f8fa2699?w=800&auto=format&fit=crop&q=80',
   }
 }
 
 export default function ShortsPage() {
-  const [shorts, setShorts] = useState<ShortVideo[]>([
-    {
-      id: 'sh_1',
-      title: 'Famous Choutuppal Friday Vegetable & Cattle Sandha Tour',
-      videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
-      thumbnailUrl: 'https://images.unsplash.com/photo-1582650625119-3a31f8fa2699?w=800&auto=format&fit=crop&q=80',
-      tags: ['Choutuppal', 'Market', 'LocalLife'],
-      views: 3410,
-      platform: 'YOUTUBE',
-    },
-    {
-      id: 'sh_2',
-      title: 'Vijayawada NH-65 Highway Fast Toll Plaza & Food Court at Panthangi',
-      videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
-      thumbnailUrl: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&auto=format&fit=crop&q=80',
-      tags: ['Highway', 'Food', 'Panthangi'],
-      views: 1890,
-      platform: 'YOUTUBE',
-    },
-    {
-      id: 'sh_3',
-      title: 'Traditional Pochampally Handloom Sarees Weaving process near Choutuppal',
-      videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
-      thumbnailUrl: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=800&auto=format&fit=crop&q=80',
-      tags: ['Handloom', 'Pochampally', 'Craft'],
-      views: 5200,
-      platform: 'YOUTUBE',
-    },
-  ])
+  const [shorts, setShorts] = useState<ShortVideo[]>([])
+  const [loading, setLoading] = useState(true)
+  const [igUsername, setIgUsername] = useState('choutuppalapp')
 
   const [activeShort, setActiveShort] = useState<ShortVideo | null>(null)
   const [isSubmitOpen, setIsSubmitOpen] = useState(false)
@@ -107,28 +91,36 @@ export default function ShortsPage() {
   const [submitSuccess, setSubmitSuccess] = useState<string | null>(null)
   const [failedThumbnails, setFailedThumbnails] = useState<Record<string, boolean>>({})
 
-  // Load from persistent content API on mount
+  // Load from /api/shorts (triggers Instagram Graph API auto-sync when configured)
   useEffect(() => {
-    fetch('/api/admin/content')
+    setLoading(true)
+    fetch('/api/shorts', { cache: 'no-store' })
       .then((res) => res.json())
       .then((data) => {
-        if (data.success && data.shorts && Array.isArray(data.shorts) && data.shorts.length > 0) {
-          const mapped = data.shorts.map((s: any) => {
-            const parsed = parseVideoSource(s.videoUrl)
+        if (data?.instagram?.username) {
+          setIgUsername(data.instagram.username)
+        }
+        if ((data.ok || data.success) && Array.isArray(data.shorts)) {
+          const mapped: ShortVideo[] = data.shorts.map((s: any) => {
+            const parsed = parseVideoSource(s.videoUrl, s.platform)
             return {
               id: s.id,
               title: s.title,
               videoUrl: s.videoUrl,
+              permalink: s.permalink,
               thumbnailUrl: s.thumbnailUrl || parsed.thumbnail,
               tags: s.tags || ['Choutuppal'],
-              views: s.views || 100,
+              views: s.views || 0,
               platform: parsed.platform,
+              username: s.username,
+              source: s.source,
             }
           })
           setShorts(mapped)
         }
       })
       .catch(() => {})
+      .finally(() => setLoading(false))
   }, [])
 
   async function handleAddReel(e: React.FormEvent) {
@@ -207,34 +199,62 @@ export default function ShortsPage() {
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setIsSubmitOpen(true)}
-            className="flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-3.5 py-2 rounded-xl shadow-sm transition cursor-pointer"
-          >
-            <Plus className="h-4 w-4" />
-            <span>Submit Reel (లింక్ ఇవ్వండి)</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <a
+              href={`https://www.instagram.com/${igUsername}/reels/`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 bg-gradient-to-r from-pink-600 to-purple-600 hover:opacity-95 text-white font-bold text-xs px-3 py-2 rounded-xl shadow-sm transition"
+            >
+              <Instagram className="h-3.5 w-3.5" />
+              <span>@{igUsername}</span>
+            </a>
+            <button
+              type="button"
+              onClick={() => setIsSubmitOpen(true)}
+              className="flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-3.5 py-2 rounded-xl shadow-sm transition cursor-pointer"
+            >
+              <Plus className="h-4 w-4" />
+              <span>Submit Reel (లింక్ ఇవ్వండి)</span>
+            </button>
+          </div>
         </div>
       </div>
 
       {/* FEED GRID */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-6">
-        {shorts.length === 0 ? (
-          <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center shadow-sm">
-            <Play className="h-10 w-10 text-blue-600 mx-auto mb-2" />
+        {loading ? (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+            {Array.from({ length: 4 }).map((_, idx) => (
+              <div key={idx} className="h-72 sm:h-80 rounded-2xl bg-slate-200/70 animate-pulse" />
+            ))}
+          </div>
+        ) : shorts.length === 0 ? (
+          <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center shadow-sm space-y-3">
+            <Instagram className="h-10 w-10 text-pink-600 mx-auto" />
             <h2 className="text-base font-bold text-slate-800">No Reels or Shorts available yet</h2>
-            <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
-              Be the first to share a Choutuppal Instagram Reel or YouTube Short with the community.
+            <p className="text-xs text-slate-500 max-w-md mx-auto">
+              Reels posted on <span className="font-semibold text-slate-700">@{igUsername}</span> sync here automatically once connected, or submit a Reel link directly.
             </p>
-            <button
-              type="button"
-              onClick={() => setIsSubmitOpen(true)}
-              className="mt-4 inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer"
-            >
-              <Plus className="h-4 w-4" />
-              <span>Submit Reel</span>
-            </button>
+            <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+              <a
+                href={`https://www.instagram.com/${igUsername}/reels/`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 bg-gradient-to-r from-pink-600 to-purple-600 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-sm transition"
+              >
+                <Instagram className="h-4 w-4" />
+                <span>View @{igUsername} on Instagram</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => setIsSubmitOpen(true)}
+                className="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer"
+              >
+                <Plus className="h-4 w-4" />
+                <span>Submit Reel</span>
+              </button>
+            </div>
           </div>
         ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
@@ -328,35 +348,36 @@ export default function ShortsPage() {
 
             {/* PLAYER CONTAINER */}
             <div className="relative aspect-[9/16] w-full bg-black flex items-center justify-center">
-              {parseVideoSource(activeShort.videoUrl).platform === 'YOUTUBE' ? (
-                <iframe
-                  src={parseVideoSource(activeShort.videoUrl).embedUrl}
-                  title={activeShort.title}
-                  className="w-full h-full border-0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                />
-              ) : parseVideoSource(activeShort.videoUrl).platform === 'INSTAGRAM' ? (
-                <iframe
-                  src={parseVideoSource(activeShort.videoUrl).embedUrl}
-                  title={activeShort.title}
-                  className="w-full h-full border-0"
-                  allowFullScreen
-                />
-              ) : (
-                <video
-                  src={activeShort.videoUrl}
-                  controls
-                  autoPlay
-                  className="w-full h-full object-cover"
-                />
-              )}
+              {(() => {
+                const parsed = parseVideoSource(activeShort.videoUrl, activeShort.platform)
+                if (parsed.isEmbedIframe) {
+                  return (
+                    <iframe
+                      src={parsed.embedUrl}
+                      title={activeShort.title}
+                      className="w-full h-full border-0"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      allowFullScreen
+                    />
+                  )
+                }
+                return (
+                  <video
+                    src={activeShort.videoUrl}
+                    poster={sanitizeImageUrl(activeShort.thumbnailUrl)}
+                    controls
+                    autoPlay
+                    playsInline
+                    className="w-full h-full object-cover"
+                  />
+                )
+              })()}
             </div>
 
             {/* INFO UNDER PLAYER */}
             <div className="p-4 bg-white border-t border-slate-100">
               <h2 className="font-black text-sm text-slate-900">{activeShort.title}</h2>
-              <div className="mt-3 flex items-center justify-between">
+              <div className="mt-3 flex items-center justify-between gap-2 flex-wrap">
                 <a
                   href={`https://wa.me/?text=${encodeURIComponent(`Check out this Choutuppal Reel: "${activeShort.title}" on https://choutuppal.in/shorts`)}`}
                   target="_blank"
@@ -367,12 +388,12 @@ export default function ShortsPage() {
                   Share on WhatsApp
                 </a>
                 <a
-                  href={activeShort.videoUrl}
+                  href={activeShort.permalink || activeShort.videoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-xs text-slate-500 hover:text-slate-900 flex items-center gap-1"
                 >
-                  <span>Open Original</span>
+                  <span>{activeShort.platform === 'INSTAGRAM' ? 'Open on Instagram' : 'Open Original'}</span>
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               </div>

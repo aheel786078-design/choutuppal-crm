@@ -22,6 +22,8 @@ import {
   Building2,
   Radio,
   MessageSquare,
+  Instagram,
+  Clapperboard,
 } from 'lucide-react'
 import { AdminHeader } from '@/components/admin/admin-header'
 
@@ -75,6 +77,17 @@ export default function SettingsAdminPage() {
   const [registeringPhone, setRegisteringPhone] = useState(false)
   const [registerMsg, setRegisterMsg] = useState<{ ok: boolean; message: string } | null>(null)
 
+  // Instagram Reels Auto-Sync State
+  const [igUsername, setIgUsername] = useState('choutuppalapp')
+  const [igUserId, setIgUserId] = useState('')
+  const [igToken, setIgToken] = useState('')
+  const [igAutoSync, setIgAutoSync] = useState(true)
+  const [igLastSyncedAt, setIgLastSyncedAt] = useState('')
+  const [igSyncError, setIgSyncError] = useState('')
+  const [hasIgToken, setHasIgToken] = useState(false)
+  const [syncingIg, setSyncingIg] = useState(false)
+  const [igSyncStatus, setIgSyncStatus] = useState<{ ok: boolean; message: string } | null>(null)
+
   const handleRegisterPhone = async () => {
     setRegisteringPhone(true)
     setRegisterMsg(null)
@@ -117,6 +130,13 @@ export default function SettingsAdminPage() {
         setSyncListings(data.settings.syncListingsToCrmFlow !== false)
         setAutoSendPhoto(data.settings.autoSendListingPhotoInChat !== false)
         setShowOfficialGuarantee(Boolean(data.settings.showOfficialGuarantee))
+        setIgUsername(data.settings.instagramUsername || 'choutuppalapp')
+        setIgUserId(data.settings.instagramUserId || '')
+        setIgToken(data.settings.maskedInstagramToken || '')
+        setIgAutoSync(data.settings.instagramAutoSync !== false)
+        setIgLastSyncedAt(data.settings.instagramLastSyncedAt || '')
+        setIgSyncError(data.settings.instagramSyncError || '')
+        setHasIgToken(Boolean(data.settings.hasInstagramToken))
         if (data.webhookCallbackUrl) {
           setWebhookUrl(data.webhookCallbackUrl.replace(/\s+/g, ''))
         }
@@ -154,6 +174,10 @@ export default function SettingsAdminPage() {
           syncListingsToCrmFlow: syncListings,
           autoSendListingPhotoInChat: autoSendPhoto,
           showOfficialGuarantee: showOfficialGuarantee,
+          instagramUsername: igUsername,
+          instagramUserId: igUserId,
+          instagramAccessToken: igToken,
+          instagramAutoSync: igAutoSync,
         }),
       })
 
@@ -169,6 +193,43 @@ export default function SettingsAdminPage() {
       setErrorMsg(err.message || 'Network error saving settings')
     } finally {
       setSaving(false)
+    }
+  }
+
+  const handleSyncInstagramReels = async () => {
+    setSyncingIg(true)
+    setIgSyncStatus(null)
+    try {
+      const res = await fetch('/api/admin/instagram-sync', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          instagramUsername: igUsername,
+          instagramUserId: igUserId,
+          instagramAccessToken: igToken,
+          instagramAutoSync: igAutoSync,
+        }),
+      })
+      const data = await res.json()
+      if (data.success) {
+        setIgSyncStatus({
+          ok: true,
+          message: data.message || `Synced ${data.syncedCount ?? 0} Instagram Reels from @${data.username || igUsername}`,
+        })
+        fetchSettings()
+      } else {
+        setIgSyncStatus({
+          ok: false,
+          message: data.error || 'Failed to sync Instagram Reels',
+        })
+      }
+    } catch (err: any) {
+      setIgSyncStatus({
+        ok: false,
+        message: err.message || 'Network error syncing Instagram Reels',
+      })
+    } finally {
+      setSyncingIg(false)
     }
   }
 
@@ -492,6 +553,125 @@ export default function SettingsAdminPage() {
             </button>
           </div>
         </form>
+
+        {/* INSTAGRAM REELS AUTO-SYNC (@choutuppalapp -> /shorts) */}
+        <div id="instagram" className="bg-white border border-slate-200/80 rounded-2xl p-6 space-y-5 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div className="flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white flex items-center justify-center shrink-0">
+                <Instagram className="w-4 h-4" />
+              </div>
+              <div>
+                <h3 className="font-bold text-sm text-slate-900">
+                  Instagram Reels Auto-Sync (@{igUsername || 'choutuppalapp'})
+                </h3>
+                <p className="text-[11px] text-slate-500">
+                  Reels posted on your connected Instagram account sync automatically to <code className="text-pink-600">/shorts</code>
+                </p>
+              </div>
+            </div>
+            <span
+              className={`text-[10px] font-bold px-2.5 py-1 rounded-full ${
+                hasIgToken ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'
+              }`}
+            >
+              {hasIgToken ? 'Token Connected' : 'Access Token Required'}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1.5">Instagram Username</label>
+              <input
+                type="text"
+                value={igUsername}
+                onChange={(e) => setIgUsername(e.target.value)}
+                placeholder="choutuppalapp"
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-900 font-mono focus:outline-none focus:border-pink-500"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                Instagram Business / Graph User ID <span className="text-slate-400 font-normal">(optional for IG* tokens)</span>
+              </label>
+              <input
+                type="text"
+                value={igUserId}
+                onChange={(e) => setIgUserId(e.target.value)}
+                placeholder="17841400000000000"
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-900 font-mono focus:outline-none focus:border-pink-500"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+              Instagram Graph API Access Token
+            </label>
+            <input
+              type="password"
+              value={igToken}
+              onChange={(e) => setIgToken(e.target.value)}
+              placeholder="Paste long-lived Instagram token (IG... or EAA...)"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-900 font-mono focus:outline-none focus:border-pink-500"
+            />
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <label className="flex items-center gap-2 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                checked={igAutoSync}
+                onChange={(e) => setIgAutoSync(e.target.checked)}
+                className="w-4 h-4 rounded border-slate-300 text-pink-600 focus:ring-pink-500"
+              />
+              <span className="text-xs font-semibold text-slate-700">
+                Auto-sync latest Reels when visitors open /shorts (5-min cache)
+              </span>
+            </label>
+
+            <button
+              type="button"
+              onClick={handleSyncInstagramReels}
+              disabled={syncingIg}
+              className="px-5 py-2 bg-pink-600 hover:bg-pink-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors disabled:opacity-50"
+            >
+              {syncingIg ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Clapperboard className="w-3.5 h-3.5" />}
+              <span>{syncingIg ? 'Syncing Reels...' : 'Save & Sync Instagram Reels'}</span>
+            </button>
+          </div>
+
+          {igLastSyncedAt && (
+            <p className="text-[11px] text-slate-500">
+              Last synced: <span className="font-mono">{new Date(igLastSyncedAt).toLocaleString('en-IN')}</span>
+            </p>
+          )}
+
+          {(igSyncStatus || igSyncError) && (
+            <div
+              className={`p-3 rounded-xl border text-xs flex items-start gap-2 ${
+                igSyncStatus?.ok
+                  ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                  : 'bg-rose-50 border-rose-200 text-rose-800'
+              }`}
+            >
+              {igSyncStatus?.ok ? (
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+              ) : (
+                <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+              )}
+              <span>{igSyncStatus?.message || igSyncError}</span>
+            </div>
+          )}
+
+          <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-3.5 text-[11px] text-slate-600 space-y-1">
+            <p className="font-bold text-slate-800">Quick Setup Guide (Meta Instagram Graph API):</p>
+            <p>1. Make sure <code className="text-pink-700">@choutuppalapp</code> is a Professional (Business/Creator) Instagram account.</p>
+            <p>2. In Meta Developer App → Instagram API with Instagram Login (or Facebook Login), generate a Long-Lived Access Token with <code className="text-slate-800">instagram_basic</code> / <code className="text-slate-800">instagram_business_basic</code> permission.</p>
+            <p>3. Paste the token above and click <strong>Save &amp; Sync Instagram Reels</strong> (or set <code className="text-slate-800">INSTAGRAM_ACCESS_TOKEN</code> in Vercel environment variables).</p>
+          </div>
+        </div>
 
         {/* 2. TEST API CONNECTION & LIVE DIAGNOSTICS */}
         <div className="bg-white border border-slate-200/80 rounded-2xl p-6 space-y-5 shadow-sm">
