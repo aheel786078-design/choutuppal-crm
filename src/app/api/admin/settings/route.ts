@@ -130,6 +130,11 @@ export async function GET(req: Request) {
         instagramSyncError: settings.instagramSyncError || '',
         hasInstagramToken: Boolean(igToken),
         maskedInstagramToken,
+        crmAutoAssignEnabled: settings.crmAutoAssignEnabled !== false,
+        crmLeadScoreHotThreshold: Number(settings.crmLeadScoreHotThreshold) || 70,
+        crmLeadScoreWarmThreshold: Number(settings.crmLeadScoreWarmThreshold) || 40,
+        crmDefaultFollowupHours: Number(settings.crmDefaultFollowupHours) || 24,
+        crmWorkingHoursText: settings.crmWorkingHoursText || '9:00 AM - 8:00 PM IST',
       },
       webhookCallbackUrl: `${getBaseUrl()}/api/whatsapp/webhook`,
       recentActivity,
@@ -201,6 +206,22 @@ export async function POST(req: Request) {
 
     if (typeof body.instagramAutoSync === 'boolean') {
       store.settings.instagramAutoSync = body.instagramAutoSync
+    }
+
+    if (typeof body.crmAutoAssignEnabled === 'boolean') {
+      store.settings.crmAutoAssignEnabled = body.crmAutoAssignEnabled
+    }
+    if (body.crmLeadScoreHotThreshold !== undefined) {
+      store.settings.crmLeadScoreHotThreshold = Math.min(Math.max(Number(body.crmLeadScoreHotThreshold) || 70, 50), 95)
+    }
+    if (body.crmLeadScoreWarmThreshold !== undefined) {
+      store.settings.crmLeadScoreWarmThreshold = Math.min(Math.max(Number(body.crmLeadScoreWarmThreshold) || 40, 15), 69)
+    }
+    if (body.crmDefaultFollowupHours !== undefined) {
+      store.settings.crmDefaultFollowupHours = Math.min(Math.max(Number(body.crmDefaultFollowupHours) || 24, 1), 168)
+    }
+    if (typeof body.crmWorkingHoursText === 'string') {
+      store.settings.crmWorkingHoursText = body.crmWorkingHoursText.trim() || '9:00 AM - 8:00 PM IST'
     }
 
     saveStore(store)

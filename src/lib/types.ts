@@ -847,6 +847,38 @@ export interface GovtContactCategoryMeta {
   displayOrder: number
 }
 
+export interface CRMTask {
+  id: string
+  title: string
+  description?: string
+  type: 'CALL' | 'WHATSAPP' | 'MEETING' | 'SITE_VISIT' | 'FOLLOW_UP'
+  priority: 'HIGH' | 'MEDIUM' | 'LOW'
+  status: 'PENDING' | 'COMPLETED'
+  dueAt: string
+  contactId?: string
+  contactName?: string
+  contactPhone?: string
+  dealId?: string
+  assignedTo?: string
+  outcomeNotes?: string
+  territoryId: string
+  createdAt: string
+  completedAt?: string
+}
+
+export interface CRMTemplate {
+  id: string
+  name: string
+  category: 'WELCOME' | 'FOLLOW_UP' | 'OFFER' | 'PAYMENT' | 'REAL_ESTATE' | 'SUPPORT'
+  language: 'te' | 'en' | 'bilingual'
+  body: string
+  variables: string[]
+  usageCount: number
+  territoryId: string
+  createdAt: string
+  updatedAt?: string
+}
+
 export interface AdminDataStore {
   territories: Territory[]
   franchises: Franchise[]
@@ -877,6 +909,8 @@ export interface AdminDataStore {
   webhookEvents?: WebhookEvent[]
   governmentContacts?: GovernmentContact[]
   uploadedMedia?: UploadedMediaItem[]
+  crmTasks?: CRMTask[]
+  crmTemplates?: CRMTemplate[]
   settings: {
     whatsappToken: string
     whatsappPhoneNumberId: string
@@ -903,6 +937,11 @@ export interface AdminDataStore {
     weeklyBlogLastRunAt?: string
     weeklyBlogLastStatus?: string
     editorialAiApiKey?: string
+    crmAutoAssignEnabled?: boolean
+    crmLeadScoreHotThreshold?: number
+    crmLeadScoreWarmThreshold?: number
+    crmDefaultFollowupHours?: number
+    crmWorkingHoursText?: string
   }
 }
 

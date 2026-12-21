@@ -1119,6 +1119,8 @@ function getFallbackStore(): AdminDataStore {
     webhookEvents: [],
     governmentContacts: getDefaultGovernmentContacts(),
     uploadedMedia: [],
+    crmTasks: [],
+    crmTemplates: [],
     settings: {
       whatsappToken: '',
       whatsappPhoneNumberId: '',
@@ -1136,6 +1138,11 @@ function getFallbackStore(): AdminDataStore {
       weeklyBlogAutoEnabled: true,
       weeklyBlogAutoPublish: true,
       weeklyBlogDayOfWeek: 1,
+      crmAutoAssignEnabled: true,
+      crmLeadScoreHotThreshold: 70,
+      crmLeadScoreWarmThreshold: 40,
+      crmDefaultFollowupHours: 24,
+      crmWorkingHoursText: '9:00 AM - 8:00 PM IST',
     },
   }
 }

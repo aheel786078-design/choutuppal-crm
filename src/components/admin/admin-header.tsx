@@ -18,6 +18,9 @@ import {
   MessageSquare,
   Workflow,
   Users,
+  BarChart3,
+  CheckSquare,
+  Store,
 } from 'lucide-react'
 import { AdminBreadcrumbs, BreadcrumbItem } from '@/components/admin/admin-breadcrumbs'
 import { useAdminUI } from '@/components/admin/admin-ui-context'
@@ -71,11 +74,12 @@ export function AdminHeader({
   }, [])
 
   const handleLogout = async () => {
+    const loginPath = isCrmRoute ? '/crm/login' : '/admin/login'
     try {
       await fetch('/api/auth/logout', { method: 'POST' })
-      router.push('/login')
+      router.push(loginPath)
     } catch {
-      router.push('/login')
+      router.push(loginPath)
     }
   }
 
@@ -119,7 +123,7 @@ export function AdminHeader({
             </div>
           ) : (
             <Link
-              href="/login"
+              href={isCrmRoute ? '/crm/login' : '/admin/login'}
               className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-200 text-blue-700 hover:text-blue-800 text-xs font-bold transition"
             >
               <User className="w-3.5 h-3.5" />
@@ -151,7 +155,7 @@ export function AdminHeader({
               {title}
             </h1>
             <span className="text-[10px] bg-blue-50 text-blue-700 font-bold px-2 py-0.5 rounded-full border border-blue-200">
-              {isCrmRoute ? 'WhatsApp CRM' : 'Multi-Tenant CRM'}
+              {isCrmRoute ? 'WhatsApp CRM Workspace' : 'Admin Control Portal'}
             </span>
 
             {/* Territory Scope Selector */}
@@ -202,19 +206,27 @@ export function AdminHeader({
                 </Link>
                 <div className="w-px h-3 bg-slate-200" />
                 <Link
-                  href="/crm/flows"
+                  href="/crm/tasks"
                   className="flex items-center gap-1 px-2.5 py-1 text-slate-700 hover:text-blue-700 rounded hover:bg-white transition-colors font-medium"
                 >
-                  <Workflow className="w-3.5 h-3.5 text-blue-600" />
-                  <span>Flows</span>
+                  <CheckSquare className="w-3.5 h-3.5 text-blue-600" />
+                  <span>Tasks</span>
                 </Link>
                 <div className="w-px h-3 bg-slate-200" />
                 <Link
-                  href="/crm/contacts"
+                  href="/crm/analytics"
                   className="flex items-center gap-1 px-2.5 py-1 text-slate-700 hover:text-amber-700 rounded hover:bg-white transition-colors font-medium"
                 >
-                  <Users className="w-3.5 h-3.5 text-amber-600" />
-                  <span>Contacts</span>
+                  <BarChart3 className="w-3.5 h-3.5 text-amber-600" />
+                  <span>Analytics</span>
+                </Link>
+                <div className="w-px h-3 bg-slate-200" />
+                <Link
+                  href="/crm/flows"
+                  className="flex items-center gap-1 px-2.5 py-1 text-slate-700 hover:text-indigo-700 rounded hover:bg-white transition-colors font-medium"
+                >
+                  <Workflow className="w-3.5 h-3.5 text-indigo-600" />
+                  <span>Flows</span>
                 </Link>
               </>
             ) : (
@@ -231,19 +243,19 @@ export function AdminHeader({
                 </a>
                 <div className="w-px h-3 bg-slate-200" />
                 <Link
+                  href="/admin/listings"
+                  className="flex items-center gap-1 px-2.5 py-1 text-slate-700 hover:text-blue-700 rounded hover:bg-white transition-colors font-medium"
+                >
+                  <Store className="w-3.5 h-3.5 text-blue-600" />
+                  <span>Listings</span>
+                </Link>
+                <div className="w-px h-3 bg-slate-200" />
+                <Link
                   href="/admin/franchise"
                   className="flex items-center gap-1 px-2.5 py-1 text-slate-700 hover:text-amber-700 rounded hover:bg-white transition-colors font-medium"
                 >
                   <Building2 className="w-3.5 h-3.5 text-amber-600" />
                   <span>Franchises</span>
-                </Link>
-                <div className="w-px h-3 bg-slate-200" />
-                <Link
-                  href="/admin/crm-flows"
-                  className="flex items-center gap-1 px-2.5 py-1 text-slate-700 hover:text-blue-700 rounded hover:bg-white transition-colors font-medium"
-                >
-                  <Smartphone className="w-3.5 h-3.5 text-blue-600" />
-                  <span>WA Flow</span>
                 </Link>
               </>
             )}

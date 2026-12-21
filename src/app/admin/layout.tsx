@@ -1,4 +1,5 @@
 import React from 'react'
+import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { getAuthenticatedUser } from '@/lib/auth-server'
 import { AdminSidebar } from '@/components/admin/admin-sidebar'
@@ -10,9 +11,17 @@ export default async function AdminLayout({
 }: {
   children: React.ReactNode
 }) {
+  const reqHeaders = await headers()
+  const pathname = reqHeaders.get('x-pathname') || ''
+
+  // Render /admin/login standalone without the Admin Sidebar or auth redirect loop
+  if (pathname === '/admin/login') {
+    return <>{children}</>
+  }
+
   const user = await getAuthenticatedUser()
   if (!user) {
-    redirect('/login?redirect=/admin')
+    redirect('/admin/login?redirect=/admin')
   }
 
   const hasAdminAccess =

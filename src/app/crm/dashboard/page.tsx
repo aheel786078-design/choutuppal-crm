@@ -24,6 +24,10 @@ import {
   Flame,
   ShieldAlert,
   Building2,
+  CheckSquare,
+  FileText,
+  BarChart3,
+  Settings,
 } from 'lucide-react'
 import { FlowImportModal } from '@/components/crm/flow-import-modal'
 
@@ -485,6 +489,56 @@ export default function CRMDashboardPage() {
               </Link>
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* 5. ADVANCED CRM SUITE LAUNCHERS */}
+      <div className="bg-white border border-slate-200/80 rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="font-black text-slate-900 text-sm">Advanced CRM Suite</h3>
+            <p className="text-xs text-slate-500">
+              Follow-up task scheduler, bilingual reply templates, Hot/Warm/Cold lead scoring &amp; CRM settings
+            </p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <Link
+            href="/crm/tasks"
+            className="p-4 rounded-2xl border border-slate-200/90 hover:border-emerald-300 bg-emerald-50/40 hover:bg-emerald-50 transition space-y-1.5"
+          >
+            <CheckSquare className="w-5 h-5 text-emerald-600" />
+            <h4 className="text-xs font-black text-slate-900">Follow-ups &amp; Call Tasks</h4>
+            <p className="text-[11px] text-slate-600">Due reminders, callbacks &amp; site visits</p>
+          </Link>
+
+          <Link
+            href="/crm/templates"
+            className="p-4 rounded-2xl border border-slate-200/90 hover:border-blue-300 bg-blue-50/40 hover:bg-blue-50 transition space-y-1.5"
+          >
+            <FileText className="w-5 h-5 text-blue-600" />
+            <h4 className="text-xs font-black text-slate-900">Quick Reply Templates</h4>
+            <p className="text-[11px] text-slate-600">Telugu &amp; English canned replies with variables</p>
+          </Link>
+
+          <Link
+            href="/crm/analytics"
+            className="p-4 rounded-2xl border border-slate-200/90 hover:border-rose-300 bg-rose-50/40 hover:bg-rose-50 transition space-y-1.5"
+          >
+            <BarChart3 className="w-5 h-5 text-rose-600" />
+            <h4 className="text-xs font-black text-slate-900">Analytics &amp; Lead Scoring</h4>
+            <p className="text-[11px] text-slate-600">Hot/Warm/Cold scores &amp; funnel CSV export</p>
+          </Link>
+
+          <Link
+            href="/crm/settings"
+            className="p-4 rounded-2xl border border-slate-200/90 hover:border-amber-300 bg-amber-50/40 hover:bg-amber-50 transition space-y-1.5"
+          >
+            <Settings className="w-5 h-5 text-amber-600" />
+            <h4 className="text-xs font-black text-slate-900">CRM &amp; WhatsApp Settings</h4>
+            <p className="text-[11px] text-slate-600">Cloud API token, webhook &amp; scoring thresholds</p>
+          </Link>
         </div>
       </div>
 

@@ -1,4 +1,5 @@
 import React from 'react'
+import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { getAuthenticatedUser } from '@/lib/auth-server'
 import { CRMSidebar } from '@/components/crm/crm-sidebar'
@@ -10,9 +11,17 @@ export default async function CRMLayout({
 }: {
   children: React.ReactNode
 }) {
+  const reqHeaders = await headers()
+  const pathname = reqHeaders.get('x-pathname') || ''
+
+  // Render /crm/login standalone without the CRM Sidebar or auth redirect loop
+  if (pathname === '/crm/login') {
+    return <>{children}</>
+  }
+
   const user = await getAuthenticatedUser()
   if (!user) {
-    redirect('/login?redirect=/crm')
+    redirect('/crm/login?redirect=/crm')
   }
 
   const hasAdminAccess =

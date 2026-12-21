@@ -12,11 +12,6 @@ import {
   Image as ImageIcon,
   Radio,
   Users,
-  MessageSquare,
-  Contact,
-  Kanban,
-  GitBranch,
-  Send,
   Settings,
   Sparkles,
   CheckSquare,
@@ -29,8 +24,8 @@ import {
   ChevronRight,
   X,
   Search,
-  Workflow,
-  Zap,
+  Bot,
+  ExternalLink,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useAdminUI } from '@/components/admin/admin-ui-context'
@@ -66,28 +61,11 @@ const NAV_SECTIONS: NavSection[] = [
     ],
   },
   {
-    title: 'CRM & Messaging',
-    items: [
-      { href: '/admin/inbox', label: 'WhatsApp Live Inbox (ఇన్‌బాక్స్)', icon: MessageSquare, badge: 'Live' },
-      { href: '/admin/contacts', label: 'Contacts & Leads', icon: Contact },
-      { href: '/admin/pipelines', label: 'Sales Pipelines (Kanban)', icon: Kanban },
-      { href: '/admin/broadcasts', label: 'Broadcast Campaigns', icon: Send },
-    ],
-  },
-  {
     title: 'Network & Permissions',
     items: [
       { href: '/admin/franchise', label: 'Franchise Network', icon: Globe2 },
       { href: '/admin/staff', label: 'Franchise Staff & Roles', icon: Users, badge: 'Roles' },
       { href: '/admin/monetization', label: 'Monetization & Plans', icon: Sparkles, badge: 'Plans' },
-    ],
-  },
-  {
-    title: 'WhatsApp Automation',
-    items: [
-      { href: '/admin/flows', label: 'Flows Builder (Canvas)', icon: Workflow, badge: '11 Nodes' },
-      { href: '/admin/crm-flows', label: 'WhatsApp Bot & Simulator', icon: GitBranch, badge: 'Cards' },
-      { href: '/admin/automations', label: 'Automations (Rules)', icon: Zap, badge: 'Rules' },
     ],
   },
   {
@@ -256,7 +234,7 @@ export function AdminSidebar() {
             </div>
             <div className="min-w-0">
               <h2 className="font-bold text-xs text-slate-900 truncate">చౌటుప్పల్ అడ్మిన్</h2>
-              <p className="text-[10px] text-blue-700 font-medium">Franchise CRM Platform</p>
+              <p className="text-[10px] text-blue-700 font-medium">Admin &amp; Website Control</p>
             </div>
           </div>
           <button
@@ -291,12 +269,18 @@ export function AdminSidebar() {
         </div>
 
         {/* Mobile Footer */}
-        <div className="p-3 border-t border-slate-200 bg-slate-50 flex items-center justify-between text-xs text-slate-600">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
-            <span className="text-[11px] font-semibold text-slate-700">CRM Engine Active</span>
-          </div>
-          <span className="text-[10px] font-mono text-slate-400">v2.1</span>
+        <div className="p-3 border-t border-slate-200 bg-slate-50 space-y-2 text-xs text-slate-600">
+          <Link
+            href="/crm/dashboard"
+            onClick={closeMobileNav}
+            className="flex items-center justify-between px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-sm transition-colors"
+          >
+            <span className="flex items-center gap-2">
+              <Bot className="w-4 h-4" />
+              <span>Open WhatsApp CRM</span>
+            </span>
+            <ExternalLink className="w-3.5 h-3.5 opacity-80" />
+          </Link>
         </div>
       </div>
 
@@ -325,11 +309,11 @@ export function AdminSidebar() {
             {!isSidebarCollapsed && (
               <div className="flex-1 min-w-0">
                 <h1 className="font-bold text-xs text-slate-900 tracking-wide truncate">
-                  చౌటుప్పల్ CRM Admin
+                  చౌటుప్పల్ Admin
                 </h1>
                 <p className="text-[10px] text-blue-700 font-semibold flex items-center gap-1 truncate">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse shrink-0" />
-                  Franchise &amp; WhatsApp CRM
+                  <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
+                  Portal &amp; Website Control
                 </p>
               </div>
             )}
@@ -376,28 +360,21 @@ export function AdminSidebar() {
         </div>
 
         {/* Desktop Footer */}
-        <div className="p-2.5 border-t border-slate-200 bg-slate-50/80">
-          <div
+        <div className="p-2.5 border-t border-slate-200 bg-slate-50/80 space-y-2">
+          <Link
+            href="/crm/dashboard"
             className={cn(
-              'rounded-xl bg-white p-2 border border-slate-200 flex items-center transition-all shadow-sm',
-              isSidebarCollapsed ? 'justify-center' : 'justify-between'
+              'rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white p-2 flex items-center transition-all shadow-sm font-bold text-xs',
+              isSidebarCollapsed ? 'justify-center' : 'justify-between px-3'
             )}
+            title="Switch to Dedicated WhatsApp CRM Workspace"
           >
             <div className="flex items-center gap-2 min-w-0">
-              <span className="relative flex h-2 w-2 shrink-0">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-              </span>
-              {!isSidebarCollapsed && (
-                <span className="text-[11px] text-slate-700 font-semibold truncate">
-                  CRM Bot Ready
-                </span>
-              )}
+              <Bot className="w-4 h-4 shrink-0" />
+              {!isSidebarCollapsed && <span className="truncate">Open CRM Workspace</span>}
             </div>
-            {!isSidebarCollapsed && (
-              <span className="text-[10px] text-slate-400 font-mono">v2.1</span>
-            )}
-          </div>
+            {!isSidebarCollapsed && <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-85" />}
+          </Link>
         </div>
       </aside>
     </>

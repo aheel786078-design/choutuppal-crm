@@ -159,16 +159,16 @@ export default function DashboardPage() {
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/20 px-3 py-1 text-xs font-bold text-amber-300 border border-amber-400/30">
                   <span className="h-2 w-2 rounded-full bg-amber-400 animate-pulse" />
-                  Dual Engine Live (వెబ్‌సైట్ + WhatsApp CRM)
+                  Portal &amp; Franchise Control Center
                 </span>
                 <span className="text-xs text-blue-200 hidden sm:inline">•</span>
                 <span className="text-xs text-blue-200 font-mono">choutuppal.in v2.1</span>
               </div>
               <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-white">
-                చౌటుప్పల్ సూపర్‌యాప్ &amp; ఫ్రాంచైజ్ కమాండ్ సెంటర్
+                చౌటుప్పల్ సూపర్‌యాప్ అడ్మిన్ పోర్టల్
               </h2>
               <p className="text-xs sm:text-sm text-blue-100/90 leading-relaxed">
-                స్థానిక వ్యాపారాలు, CRM లీడ్స్, 24/7 వాట్సాప్ ఆటోమేషన్ ఫ్లోలు మరియు మల్టీ-టెనెంట్ ఫ్రాంచైజ్ నెట్‌వర్క్‌ను ఒకే చోట నిర్వహించండి.
+                స్థానిక వ్యాపారాలు, అప్రూవల్స్, న్యూస్/బ్లాగ్ CMS, షార్ట్స్ మరియు ఫ్రాంచైజ్ నెట్‌వర్క్‌ను ఇక్కడి నుండి నిర్వహించండి.
               </p>
             </div>
 
@@ -182,19 +182,19 @@ export default function DashboardPage() {
                 <span>+ కొత్త లిస్టింగ్ (Add Listing)</span>
               </Link>
               <Link
-                href="/admin/flows"
+                href="/admin/approvals"
                 className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs flex items-center gap-2 border border-white/20 backdrop-blur-md transition-all active:scale-95"
               >
-                <Workflow className="w-4 h-4 text-amber-300" />
-                <span>ఫ్లో ఎడిటర్ (Flow Editor)</span>
+                <CheckSquare className="w-4 h-4 text-amber-300" />
+                <span>అప్రూవల్స్ (Approvals)</span>
               </Link>
               <Link
-                href="/admin/inbox"
-                className="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs flex items-center gap-2 border border-white/20 backdrop-blur-md transition-all active:scale-95"
-                title="Open Team Inbox"
+                href="/crm/dashboard"
+                className="px-3.5 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-100 font-bold text-xs flex items-center gap-2 border border-emerald-400/30 backdrop-blur-md transition-all active:scale-95"
+                title="Switch to Separate WhatsApp CRM Workspace"
               >
-                <MessageSquare className="w-4 h-4 text-blue-300" />
-                <span className="hidden sm:inline">ఇన్‌బాక్స్ (Inbox)</span>
+                <MessageSquare className="w-4 h-4 text-emerald-300" />
+                <span>Open CRM Workspace</span>
               </Link>
             </div>
           </div>
@@ -360,10 +360,10 @@ export default function DashboardPage() {
             </div>
             <div className="pt-1">
               <Link
-                href="/admin/contacts"
+                href="/crm/contacts"
                 className="text-xs text-amber-700 hover:text-amber-900 flex items-center gap-1 font-bold"
               >
-                <span>View CRM Contacts &amp; Stages</span>
+                <span>Open in CRM Workspace</span>
                 <ChevronRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -395,10 +395,10 @@ export default function DashboardPage() {
             </div>
             <div className="pt-1">
               <Link
-                href="/admin/pipelines"
+                href="/crm/pipelines"
                 className="text-xs text-indigo-700 hover:text-indigo-900 flex items-center gap-1 font-bold"
               >
-                <span>Open Sales Kanban Pipeline</span>
+                <span>Open in CRM Workspace</span>
                 <ChevronRight className="w-3.5 h-3.5" />
               </Link>
             </div>

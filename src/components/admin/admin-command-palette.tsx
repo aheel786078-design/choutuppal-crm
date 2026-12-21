@@ -1,7 +1,7 @@
 'use client'
 
-import React, { useEffect, useState } from 'react'
-import { useRouter } from 'next/navigation'
+import React from 'react'
+import { useRouter, usePathname } from 'next/navigation'
 import {
   CommandDialog,
   CommandInput,
@@ -38,6 +38,9 @@ import {
   Search,
   Workflow,
   Zap,
+  BarChart3,
+  FileText,
+  Bot,
 } from 'lucide-react'
 
 interface NavCommand {
@@ -48,43 +51,54 @@ interface NavCommand {
   group: string
 }
 
-const COMMAND_ROUTES: NavCommand[] = [
+const ADMIN_COMMAND_ROUTES: NavCommand[] = [
   // Overview
-  { label: 'Dashboard Overview', href: '/admin/dashboard', keywords: ['analytics', 'metrics', 'stats', 'home', 'revenue'], icon: LayoutDashboard, group: 'Overview' },
+  { label: 'Admin Dashboard Overview', href: '/admin/dashboard', keywords: ['analytics', 'metrics', 'stats', 'home', 'revenue'], icon: LayoutDashboard, group: 'Overview' },
   { label: 'System Health & Diagnostics', href: '/admin/health', keywords: ['status', 'memory', 'uptime', 'logs', 'check'], icon: Activity, group: 'Overview' },
-  { label: 'Audit Logs & Governance', href: '/admin/audit-logs', keywords: ['audit', 'logs', 'security', 'governance', 'compliance', 'history', 'trail', 'who'], icon: ShieldCheck, group: 'Overview' },
+  { label: 'Audit Logs & Governance', href: '/admin/audit-logs', keywords: ['audit', 'logs', 'security', 'governance', 'compliance', 'history'], icon: ShieldCheck, group: 'Overview' },
 
   // Directory & Listings
   { label: 'Listings & Businesses', href: '/admin/listings', keywords: ['stores', 'shops', 'vendors', 'directory', 'bulk'], icon: Store, group: 'Business Directory' },
   { label: 'Approval Queue', href: '/admin/approvals', keywords: ['review', 'pending', 'moderate', 'verify'], icon: CheckSquare, group: 'Business Directory' },
-  { label: 'Government & Emergency Directory', href: '/admin/government-contacts', keywords: ['police', 'mro', 'collector', 'hospital', 'official', 'contacts'], icon: Landmark, group: 'Business Directory' },
+  { label: 'Government & Emergency Directory', href: '/admin/government-contacts', keywords: ['police', 'mro', 'collector', 'hospital', 'official'], icon: Landmark, group: 'Business Directory' },
 
-  // CRM & Leads
-  { label: 'Contacts & Leads', href: '/admin/contacts', keywords: ['customers', 'clients', 'crm', 'leads', 'import', 'csv'], icon: Contact, group: 'CRM & Messaging' },
-  { label: 'Shared WhatsApp Inbox', href: '/admin/inbox', keywords: ['chat', 'messages', 'whatsapp', 'support'], icon: MessageSquare, group: 'CRM & Messaging' },
-  { label: 'Sales Pipelines (Kanban)', href: '/admin/pipelines', keywords: ['deals', 'funnel', 'sales', 'kanban'], icon: Kanban, group: 'CRM & Messaging' },
-  { label: 'Broadcast Campaigns', href: '/admin/broadcasts', keywords: ['bulk messaging', 'marketing', 'sms', 'announcements'], icon: Send, group: 'CRM & Messaging' },
-
-  // Automations & WhatsApp
-  { label: 'Flows Builder (Canvas)', href: '/admin/flows', keywords: ['flows', 'canvas', 'builder', 'nodes', 'whatsapp'], icon: Workflow, group: 'Automation & Network' },
-  { label: 'WhatsApp Bot & Flows', href: '/admin/crm-flows', keywords: ['bot', 'flows', 'interactive', 'cards', 'menu'], icon: GitBranch, group: 'Automation & Network' },
-  { label: 'Automations (Rules Engine)', href: '/admin/automations', keywords: ['automations', 'rules', 'triggers', 'auto-reply'], icon: Zap, group: 'Automation & Network' },
-  { label: 'Visual Flow Canvas (CRM)', href: '/crm/flows', keywords: ['builder', 'node', 'editor', 'logic'], icon: Sparkles, group: 'Automation & Network' },
-  { label: 'Franchise Network', href: '/admin/franchise', keywords: ['tenants', 'territories', 'zones', 'mandal'], icon: Globe2, group: 'Automation & Network' },
-  { label: 'Franchise Staff & Roles', href: '/admin/staff', keywords: ['rbac', 'users', 'permissions', 'team', 'employees'], icon: Users, group: 'Automation & Network' },
-  { label: 'Monetization & Plans', href: '/admin/monetization', keywords: ['pricing', 'subscriptions', 'billing', 'payments'], icon: Sparkles, group: 'Automation & Network' },
+  // Network & Monetization
+  { label: 'Franchise Network', href: '/admin/franchise', keywords: ['tenants', 'territories', 'zones', 'mandal'], icon: Globe2, group: 'Network & Billing' },
+  { label: 'Franchise Staff & Roles', href: '/admin/staff', keywords: ['rbac', 'users', 'permissions', 'team', 'employees'], icon: Users, group: 'Network & Billing' },
+  { label: 'Monetization & Plans', href: '/admin/monetization', keywords: ['pricing', 'subscriptions', 'billing', 'payments'], icon: Sparkles, group: 'Network & Billing' },
 
   // Website Content
   { label: 'Stories & Offers', href: '/admin/stories-offers', keywords: ['promotions', 'deals', 'expiry'], icon: Flame, group: 'Website Content' },
-  { label: 'News & Local Updates', href: '/admin/news', keywords: ['articles', 'announcements', 'posts'], icon: Newspaper, group: 'Website Content' },
-  { label: 'Video Shorts (Reels)', href: '/admin/shorts', keywords: ['videos', 'reels', 'moderation'], icon: Clapperboard, group: 'Website Content' },
+  { label: 'News & Blog CMS', href: '/admin/news', keywords: ['articles', 'wordpress', 'blog', 'posts'], icon: Newspaper, group: 'Website Content' },
+  { label: 'Video Shorts (Reels)', href: '/admin/shorts', keywords: ['videos', 'reels', 'instagram'], icon: Clapperboard, group: 'Website Content' },
   { label: 'Banners & Hero Media', href: '/admin/banners', keywords: ['carousel', 'sliders', 'images'], icon: ImageIcon, group: 'Website Content' },
   { label: 'Ticker Bar Notices', href: '/admin/ticker', keywords: ['headline', 'marquee', 'alert'], icon: Radio, group: 'Website Content' },
-  { label: 'Cloud API & R2 Settings', href: '/admin/settings', keywords: ['config', 'storage', 'meta', 'credentials'], icon: Settings, group: 'Website Content' },
+  { label: 'Admin, Instagram & R2 Settings', href: '/admin/settings', keywords: ['config', 'storage', 'instagram', 'credentials'], icon: Settings, group: 'Website Content' },
+
+  // Workspace Switch
+  { label: 'Open WhatsApp CRM Workspace', href: '/crm/dashboard', keywords: ['crm', 'whatsapp', 'inbox', 'leads', 'switch'], icon: Bot, group: 'Switch Workspace' },
+]
+
+const CRM_COMMAND_ROUTES: NavCommand[] = [
+  { label: 'CRM Dashboard', href: '/crm/dashboard', keywords: ['crm', 'overview', 'home'], icon: LayoutDashboard, group: 'CRM Overview' },
+  { label: 'Analytics & Lead Scoring', href: '/crm/analytics', keywords: ['analytics', 'hot', 'warm', 'cold', 'score', 'funnel'], icon: BarChart3, group: 'CRM Overview' },
+  { label: 'WhatsApp Live Inbox', href: '/crm/inbox', keywords: ['chat', 'messages', 'whatsapp', 'support'], icon: MessageSquare, group: 'Messaging & Leads' },
+  { label: 'Contacts & Segments', href: '/crm/contacts', keywords: ['customers', 'clients', 'crm', 'leads', 'csv'], icon: Contact, group: 'Messaging & Leads' },
+  { label: 'Sales Pipelines (Kanban)', href: '/crm/pipelines', keywords: ['deals', 'funnel', 'sales', 'kanban'], icon: Kanban, group: 'Messaging & Leads' },
+  { label: 'Follow-ups & Call Tasks', href: '/crm/tasks', keywords: ['tasks', 'reminders', 'calls', 'followup', 'schedule'], icon: CheckSquare, group: 'Messaging & Leads' },
+  { label: 'Interactive Flows Builder', href: '/crm/flows', keywords: ['flows', 'canvas', 'builder', 'nodes', 'whatsapp'], icon: Workflow, group: 'Automation' },
+  { label: 'Automation Rules', href: '/crm/automations', keywords: ['automations', 'rules', 'triggers', 'auto-reply'], icon: Zap, group: 'Automation' },
+  { label: 'Quick Reply Templates', href: '/crm/templates', keywords: ['templates', 'canned', 'replies', 'snippets'], icon: FileText, group: 'Automation' },
+  { label: 'Broadcast Campaigns', href: '/crm/broadcasts', keywords: ['bulk messaging', 'marketing', 'announcements'], icon: Send, group: 'Automation' },
+  { label: 'CRM & WhatsApp API Settings', href: '/crm/settings', keywords: ['whatsapp', 'token', 'webhook', 'scoring'], icon: Settings, group: 'Configuration' },
+  { label: 'Switch to Admin Portal', href: '/admin/dashboard', keywords: ['admin', 'website', 'listings', 'switch'], icon: ShieldCheck, group: 'Switch Workspace' },
 ]
 
 export function AdminCommandPalette() {
   const router = useRouter()
+  const pathname = usePathname()
+  const isCrm = pathname?.startsWith('/crm')
+  const COMMAND_ROUTES = isCrm ? CRM_COMMAND_ROUTES : ADMIN_COMMAND_ROUTES
   const { isCommandPaletteOpen, setCommandPaletteOpen } = useAdminUI()
 
   const handleSelect = (href: string) => {

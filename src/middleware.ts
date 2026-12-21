@@ -4,6 +4,7 @@ import type { NextRequest } from 'next/server'
 // Protected path prefixes
 const PROTECTED_PREFIXES = ['/admin', '/crm', '/dashboard']
 const ADMIN_ONLY_PREFIXES = ['/admin', '/crm']
+const LOGIN_ROUTES = new Set(['/login', '/admin/login', '/crm/login'])
 
 function isPrivilegedRole(role?: string): boolean {
   return (
@@ -35,8 +36,12 @@ export function middleware(request: NextRequest) {
   const sessionCookie = request.cookies.get('session_token')?.value
   const session = parseSessionCookie(sessionCookie)
 
-  // 1. If user is ALREADY logged in and visits /login, redirect away from login page
-  if (pathname === '/login') {
+  // Forward pathname to Server Layouts so /admin/login and /crm/login render cleanly without dashboard sidebars
+  const requestHeaders = new Headers(request.headers)
+  requestHeaders.set('x-pathname', pathname)
+
+  // 1. Login pages (/login, /admin/login, /crm/login): redirect away only if already signed in
+  if (LOGIN_ROUTES.has(pathname)) {
     if (session) {
       const hasAdminAccess = isPrivilegedRole(session.role)
       const requestedRedirect = request.nextUrl.searchParams.get('redirect')
@@ -47,7 +52,6 @@ export function middleware(request: NextRequest) {
         !requestedRedirect.startsWith('//') &&
         !requestedRedirect.includes('://')
       ) {
-        // Only allow admin redirect if user actually has admin rights
         const isTargetAdmin = ADMIN_ONLY_PREFIXES.some(
           (prefix) => requestedRedirect === prefix || requestedRedirect.startsWith(`${prefix}/`)
         )
@@ -56,11 +60,15 @@ export function middleware(request: NextRequest) {
         }
       }
 
-      return NextResponse.redirect(
-        new URL(hasAdminAccess ? '/admin/dashboard' : '/dashboard', request.url)
-      )
+      const defaultTarget = !hasAdminAccess
+        ? '/dashboard'
+        : pathname === '/crm/login'
+          ? '/crm/dashboard'
+          : '/admin/dashboard'
+
+      return NextResponse.redirect(new URL(defaultTarget, request.url))
     }
-    return NextResponse.next()
+    return NextResponse.next({ request: { headers: requestHeaders } })
   }
 
   // 2. Check if current route requires authentication
@@ -70,8 +78,12 @@ export function middleware(request: NextRequest) {
 
   if (isProtected) {
     if (!session) {
-      // Unauthenticated or expired: redirect to /login with return URL
-      const loginUrl = new URL('/login', request.url)
+      const targetLoginPath = pathname.startsWith('/crm')
+        ? '/crm/login'
+        : pathname.startsWith('/admin')
+          ? '/admin/login'
+          : '/login'
+      const loginUrl = new URL(targetLoginPath, request.url)
       loginUrl.searchParams.set('redirect', pathname)
       const response = NextResponse.redirect(loginUrl)
       if (sessionCookie) {
@@ -81,21 +93,19 @@ export function middleware(request: NextRequest) {
     }
 
     // Role check: public users / merchants cannot access /admin or /crm
-    const isAdminRoute = ADMIN_ONLY_PREFIXES.some(
+    const isPrivilegedRoute = ADMIN_ONLY_PREFIXES.some(
       (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
     )
 
-    if (isAdminRoute) {
+    if (isPrivilegedRoute) {
       const hasAdminAccess = isPrivilegedRole(session.role)
       if (!hasAdminAccess) {
-        // Non-admin attempted to open admin/crm -> safely divert to merchant dashboard
-        const dashboardUrl = new URL('/dashboard', request.url)
-        return NextResponse.redirect(dashboardUrl)
+        return NextResponse.redirect(new URL('/dashboard', request.url))
       }
     }
   }
 
-  return NextResponse.next()
+  return NextResponse.next({ request: { headers: requestHeaders } })
 }
 
 export const config = {

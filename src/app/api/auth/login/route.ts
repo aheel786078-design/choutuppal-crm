@@ -43,7 +43,7 @@ export async function POST(req: Request) {
     }
 
     const body = await req.json().catch(() => ({}))
-    const { email, phone, password, redirect: requestedRedirect } = body
+    const { email, phone, password, redirect: requestedRedirect, portal } = body
 
     if (!password || typeof password !== 'string') {
       return NextResponse.json(
@@ -208,7 +208,7 @@ export async function POST(req: Request) {
     })
 
     // 5. Determine safe redirect target
-    let targetRedirect = '/admin/dashboard'
+    let targetRedirect = portal === 'crm' ? '/crm/dashboard' : '/admin/dashboard'
     if (
       requestedRedirect &&
       requestedRedirect.startsWith('/') &&
@@ -217,10 +217,13 @@ export async function POST(req: Request) {
     ) {
       targetRedirect = requestedRedirect
     } else {
-      if (authenticatedUser.role === 'SUPER_ADMIN' || authenticatedUser.role === 'PLATFORM_OPERATOR') {
-        targetRedirect = '/admin/dashboard'
-      } else if (authenticatedUser.role === 'FRANCHISE_ADMIN' || authenticatedUser.role === 'FRANCHISE_STAFF') {
-        targetRedirect = '/admin/dashboard'
+      if (
+        authenticatedUser.role === 'SUPER_ADMIN' ||
+        authenticatedUser.role === 'PLATFORM_OPERATOR' ||
+        authenticatedUser.role === 'FRANCHISE_ADMIN' ||
+        authenticatedUser.role === 'FRANCHISE_STAFF'
+      ) {
+        targetRedirect = portal === 'crm' ? '/crm/dashboard' : '/admin/dashboard'
       } else if (authenticatedUser.role === 'MERCHANT') {
         targetRedirect = '/dashboard'
       } else {
