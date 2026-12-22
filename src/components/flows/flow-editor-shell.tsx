@@ -15,7 +15,8 @@
  */
 
 import { useEffect, useState } from "react";
-import { GitFork, List } from "lucide-react";
+import Link from "next/link";
+import { ArrowLeft, GitFork, List } from "lucide-react";
 
 import { FlowBuilder } from "./flow-builder";
 import { FlowCanvas } from "./flow-canvas";
@@ -74,6 +75,13 @@ export function FlowEditorShell({ initialFlow, initialNodes, baseReturnPath = "/
         {/* ---- mode row: view toggle + node-type legend ---- */}
         {!isMobile && (
           <div className="flex items-center gap-4 px-6 py-3 border-b border-slate-200 bg-white">
+            <Link
+              href={baseReturnPath}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Simple Flow Editor
+            </Link>
             <div
               role="group"
               aria-label="Editor view"
