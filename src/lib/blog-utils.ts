@@ -1,4 +1,5 @@
 import type { NewsItem } from './types'
+import { pickTopicNewsImage } from './news-images'
 
 export const BLOG_CATEGORIES = [
   'Local News',
@@ -501,10 +502,28 @@ export function getResolvedPosts(storeNews?: NewsItem[]): NewsItem[] {
     merged.push(...DEFAULT_BLOG_POSTS.filter((d) => d.postType !== 'blog').map(normalizeNewsItem))
   }
 
-  return merged.sort((a, b) => {
+  const sorted = merged.sort((a, b) => {
     const aFeat = a.featured ? 1 : 0
     const bFeat = b.featured ? 1 : 0
     if (bFeat !== aFeat) return bFeat - aFeat
     return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+  })
+
+  // Guarantee no two posts in the feed display the same duplicate fallback cover photo
+  const usedCovers = new Set<string>()
+  return sorted.map((post) => {
+    const cur = (post.coverImage || '').trim()
+    if (!cur || usedCovers.has(cur)) {
+      const uniquePhoto = pickTopicNewsImage({
+        title: post.title,
+        summary: post.summary,
+        category: post.category,
+        id: post.id,
+        usedImages: usedCovers,
+      })
+      return { ...post, coverImage: uniquePhoto }
+    }
+    usedCovers.add(cur)
+    return post
   })
 }

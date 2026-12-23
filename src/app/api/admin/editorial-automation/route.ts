@@ -6,6 +6,7 @@ import {
   getEffectiveEditorialConfig,
   getNextWeeklyTopic,
   persistEditorialToSupabase,
+  refreshNewsPhotosInStore,
   restoreEditorialFromSupabase,
   runDailyNewsAutomation,
   runWeeklyBlogAutomation,
@@ -122,6 +123,11 @@ export async function POST(req: Request) {
     if (action === 'run_weekly_blog' || action === 'run_both') {
       blogResult = await runWeeklyBlogAutomation(store, { force: true })
     }
+    let photoRefreshCount = 0
+    if (action === 'refresh_photos') {
+      const refreshed = await refreshNewsPhotosInStore(store, { resolveRemoteOg: true, persist: true })
+      photoRefreshCount = refreshed.updatedCount
+    }
 
     let message = 'Automation settings saved!'
     if (action === 'run_daily_news' && newsResult) {
@@ -130,6 +136,8 @@ export async function POST(req: Request) {
       message = blogResult.status
     } else if (action === 'run_both') {
       message = `News: ${newsResult?.addedCount || 0} added | Blog: ${blogResult?.addedCount || 0} added`
+    } else if (action === 'refresh_photos') {
+      message = `Updated ${photoRefreshCount} news article photo(s) with story-matched images!`
     }
 
     return NextResponse.json({

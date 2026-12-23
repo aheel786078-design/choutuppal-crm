@@ -8,6 +8,7 @@ import {
   slugifyPost,
   stripHtmlTags,
 } from './blog-utils'
+import { isStockFallbackImage, pickTopicNewsImage } from './news-images'
 
 const DAILY_NEWS_COOLDOWN_MS = 20 * 60 * 60 * 1000 // 20 hours
 const WEEKLY_BLOG_COOLDOWN_MS = 6.5 * 24 * 60 * 60 * 1000 // ~Once per week
@@ -241,7 +242,10 @@ export async function restoreEditorialFromSupabase(store: AdminDataStore): Promi
         store.news.push(normalizeNewsItem(p))
         added = true
       }
-      if (added) saveStore(store)
+      if (added) {
+        saveStore(store)
+        await refreshNewsPhotosInStore(store, { resolveRemoteOg: false, persist: true })
+      }
     }
   } catch (err) {
     console.warn('[Editorial Automation] Restore from Supabase skipped:', err)
@@ -320,22 +324,107 @@ export interface RssNewsCandidate {
   pubDate: string
   sourceName: string
   snippet: string
+  imageUrl?: string
+}
+
+function isUsableNewsImageUrl(url?: string): boolean {
+  if (!url) return false
+  const clean = url.trim()
+  if (!clean.startsWith('https://') && !clean.startsWith('http://')) return false
+  const lower = clean.toLowerCase()
+  if (
+    lower.includes('news.google.com') ||
+    lower.includes('gstatic.com') ||
+    lower.includes('googleusercontent.com/static') ||
+    lower.includes('favicon') ||
+    lower.includes('.svg') ||
+    lower.includes('logo') ||
+    lower.includes('1x1')
+  ) {
+    return false
+  }
+  return true
+}
+
+function extractImageFromRssItem(itemXml: string, rawDesc: string): string | undefined {
+  const patterns = [
+    /<News:Image[^>]*>([^<]+)<\/News:Image>/i,
+    /<media:content[^>]+url=["']([^"']+)["']/i,
+    /<media:thumbnail[^>]+url=["']([^"']+)["']/i,
+    /<enclosure[^>]+url=["']([^"']+)["']/i,
+    /<img[^>]+src=["']([^"']+)["']/i,
+  ]
+  for (const pat of patterns) {
+    const match = itemXml.match(pat) || rawDesc.match(pat)
+    if (match?.[1]) {
+      const candidate = decodeXmlEntities(match[1]).replace(/^http:\/\//i, 'https://')
+      if (isUsableNewsImageUrl(candidate)) return candidate
+    }
+  }
+  return undefined
+}
+
+async function resolveArticleOgImage(articleUrl: string): Promise<string | undefined> {
+  if (!articleUrl || (!articleUrl.startsWith('http://') && !articleUrl.startsWith('https://'))) {
+    return undefined
+  }
+  try {
+    const res = await fetch(articleUrl, {
+      redirect: 'follow',
+      headers: {
+        'User-Agent':
+          'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36',
+        Accept: 'text/html,application/xhtml+xml',
+      },
+      signal: AbortSignal.timeout(3500),
+    })
+    if (!res.ok) return undefined
+    const finalUrl = res.url || articleUrl
+    // Read only head/top bytes for speed
+    const html = (await res.text()).slice(0, 60000)
+
+    const metaPatterns = [
+      /<meta[^>]+(?:property|name)=["'](?:og:image|og:image:secure_url|twitter:image|twitter:image:src)["'][^>]+content=["']([^"']+)["']/i,
+      /<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["'](?:og:image|og:image:secure_url|twitter:image|twitter:image:src)["']/i,
+    ]
+    for (const pat of metaPatterns) {
+      const m = html.match(pat)
+      if (m?.[1]) {
+        let resolved = decodeXmlEntities(m[1])
+        if (resolved.startsWith('//')) resolved = `https:${resolved}`
+        else if (resolved.startsWith('/')) {
+          try {
+            resolved = new URL(resolved, finalUrl).toString()
+          } catch {
+            continue
+          }
+        }
+        resolved = resolved.replace(/^http:\/\//i, 'https://')
+        if (isUsableNewsImageUrl(resolved)) return resolved
+      }
+    }
+  } catch {
+    // fallback handled by topic matcher
+  }
+  return undefined
 }
 
 export async function fetchGoogleNewsRss(queries: string[], limit = 6): Promise<RssNewsCandidate[]> {
   const endpoints: string[] = []
-  for (const q of queries.slice(0, 4)) {
+  for (const q of queries.slice(0, 3)) {
     const cleanQ = q.trim()
     if (!cleanQ) continue
     const hasTeluguChars = /[\u0C00-\u0C7F]/.test(cleanQ)
     if (hasTeluguChars) {
       endpoints.push(
-        `https://news.google.com/rss/search?q=${encodeURIComponent(cleanQ)}&hl=te&gl=IN&ceid=IN:te`
+        `https://news.google.com/rss/search?q=${encodeURIComponent(cleanQ)}&hl=te&gl=IN&ceid=IN:te`,
+        `https://www.bing.com/news/search?q=${encodeURIComponent(cleanQ)}&format=rss&mkt=en-IN`
       )
     } else {
       endpoints.push(
         `https://news.google.com/rss/search?q=${encodeURIComponent(cleanQ)}&hl=te&gl=IN&ceid=IN:te`,
-        `https://news.google.com/rss/search?q=${encodeURIComponent(cleanQ)}&hl=en-IN&gl=IN&ceid=IN:en`
+        `https://news.google.com/rss/search?q=${encodeURIComponent(cleanQ)}&hl=en-IN&gl=IN&ceid=IN:en`,
+        `https://www.bing.com/news/search?q=${encodeURIComponent(cleanQ)}&format=rss&mkt=en-IN`
       )
     }
   }
@@ -364,7 +453,7 @@ export async function fetchGoogleNewsRss(queries: string[], limit = 6): Promise<
   ]
 
   const responses = await Promise.allSettled(
-    endpoints.slice(0, 4).map(async (url) => {
+    endpoints.slice(0, 5).map(async (url) => {
       const res = await fetch(url, {
         headers: { 'User-Agent': 'ChoutuppalSuperApp/1.0 (+https://choutuppal.in)' },
         signal: AbortSignal.timeout(7000),
@@ -387,9 +476,20 @@ export async function fetchGoogleNewsRss(queries: string[], limit = 6): Promise<
         rawTitle = rawTitle.slice(0, rawTitle.length - ` - ${sourceName}`.length).trim()
       }
 
-      const link = extractXmlTag(itemXml, 'link')
+      let link = extractXmlTag(itemXml, 'link')
+      // Bing RSS wraps actual URL inside apiclick.aspx?url=...
+      if (link.includes('bing.com/news/apiclick') && link.includes('url=')) {
+        try {
+          const parsedBing = new URL(link)
+          const realUrl = parsedBing.searchParams.get('url')
+          if (realUrl) link = realUrl
+        } catch {
+          // keep original link
+        }
+      }
       const pubDate = extractXmlTag(itemXml, 'pubDate') || new Date().toISOString()
       const rawDesc = extractXmlTag(itemXml, 'description')
+      const rssImage = extractImageFromRssItem(itemXml, rawDesc)
       const snippet = stripHtmlTags(rawDesc)
         .replace(rawTitle, '')
         .replace(sourceName, '')
@@ -412,6 +512,7 @@ export async function fetchGoogleNewsRss(queries: string[], limit = 6): Promise<
         pubDate: Number.isNaN(new Date(pubDate).getTime()) ? new Date().toISOString() : new Date(pubDate).toISOString(),
         sourceName,
         snippet,
+        imageUrl: rssImage,
       })
     }
   }
@@ -520,7 +621,8 @@ async function generateWithOptionalAi(
 async function buildDailyNewsPost(
   candidate: RssNewsCandidate,
   autoPublish: boolean,
-  aiKey: string
+  aiKey: string,
+  usedImages: Set<string>
 ): Promise<NewsItem> {
   const category = inferNewsCategory(`${candidate.title} ${candidate.snippet}`)
   const hasTelugu = /[\u0C00-\u0C7F]/.test(candidate.title)
@@ -579,6 +681,18 @@ Return strict JSON:
   ).slice(0, 6)
 
   const slugBase = slugifyPost(hasTelugu ? `choutuppal-news-${Date.now().toString(36)}` : candidate.title)
+  const resolvedOgImage = candidate.imageUrl || (await resolveArticleOgImage(candidate.link))
+  const finalCoverImage =
+    resolvedOgImage && !usedImages.has(resolvedOgImage)
+      ? resolvedOgImage
+      : pickTopicNewsImage({
+          title,
+          summary,
+          category,
+          id: candidate.link,
+          usedImages,
+        })
+  usedImages.add(finalCoverImage)
 
   return normalizeNewsItem({
     id: `news_auto_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
@@ -590,7 +704,7 @@ Return strict JSON:
     teluguTitle,
     summary,
     content,
-    coverImage: CATEGORY_COVER_IMAGES[category] || CATEGORY_COVER_IMAGES['Local News'],
+    coverImage: finalCoverImage,
     category,
     authorName: 'చౌటుప్పల్ న్యూస్ డెస్క్',
     authorRole: `Auto News Curated (${candidate.sourceName})`,
@@ -731,6 +845,9 @@ export async function runDailyNewsAutomation(
   const existingTitles = new Set(
     store.news.map((n) => n.title.toLowerCase().slice(0, 60))
   )
+  const usedImages = new Set(
+    store.news.map((n) => (n.coverImage || '').trim()).filter(Boolean)
+  )
 
   const fresh = candidates
     .filter((c) => !existingUrls.has(c.link) && !existingTitles.has(c.title.toLowerCase().slice(0, 60)))
@@ -738,10 +855,12 @@ export async function runDailyNewsAutomation(
 
   const createdPosts: NewsItem[] = []
   for (const cand of fresh) {
-    const post = await buildDailyNewsPost(cand, cfg.dailyNewsAutoPublish, cfg.aiKey)
+    const post = await buildDailyNewsPost(cand, cfg.dailyNewsAutoPublish, cfg.aiKey, usedImages)
     store.news.unshift(post)
     createdPosts.push(post)
   }
+
+  await refreshNewsPhotosInStore(store, { resolveRemoteOg: false, persist: false })
 
   if (!store.settings) store.settings = {} as AdminDataStore['settings']
   const nowIso = new Date().toISOString()
@@ -821,6 +940,68 @@ export async function runWeeklyBlogAutomation(
     status: statusMsg,
     post: created,
   }
+}
+
+export async function refreshNewsPhotosInStore(
+  store: AdminDataStore,
+  options: { resolveRemoteOg?: boolean; persist?: boolean } = {}
+): Promise<{ updatedCount: number }> {
+  const { resolveRemoteOg = true, persist = true } = options
+  if (!Array.isArray(store.news) || store.news.length === 0) {
+    return { updatedCount: 0 }
+  }
+
+  const seenCovers = new Set<string>()
+  let updatedCount = 0
+  let remoteLookups = 0
+
+  for (const item of store.news) {
+    if (item.postType === 'blog') {
+      if (item.coverImage) seenCovers.add(item.coverImage)
+      continue
+    }
+
+    const cur = (item.coverImage || '').trim()
+    const needsRefresh = !cur || isStockFallbackImage(cur) || seenCovers.has(cur)
+
+    if (!needsRefresh) {
+      seenCovers.add(cur)
+      continue
+    }
+
+    let nextImage: string | undefined
+    if (resolveRemoteOg && item.sourceUrl && remoteLookups < 8) {
+      remoteLookups++
+      const og = await resolveArticleOgImage(item.sourceUrl)
+      if (og && !seenCovers.has(og)) {
+        nextImage = og
+      }
+    }
+
+    if (!nextImage) {
+      nextImage = pickTopicNewsImage({
+        title: item.title,
+        summary: item.summary,
+        category: item.category,
+        id: item.id,
+        usedImages: seenCovers,
+      })
+    } else {
+      seenCovers.add(nextImage)
+    }
+
+    if (nextImage !== cur) {
+      item.coverImage = nextImage
+      updatedCount++
+    }
+  }
+
+  if (updatedCount > 0 && persist) {
+    saveStore(store)
+    await persistEditorialToSupabase(store)
+  }
+
+  return { updatedCount }
 }
 
 let inFlightEditorialSync: Promise<void> | null = null

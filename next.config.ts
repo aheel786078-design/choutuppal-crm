@@ -60,6 +60,10 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: '**.fbcdn.net',
       },
+      {
+        protocol: 'https',
+        hostname: '**',
+      },
     ],
   },
   async headers() {

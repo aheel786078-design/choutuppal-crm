@@ -14,6 +14,7 @@ import {
   Loader2,
   ChevronDown,
   ChevronUp,
+  Image as ImageIcon,
 } from 'lucide-react'
 
 interface AutomationConfig {
@@ -77,7 +78,7 @@ export function EditorialAutomationPanel({ onPostsUpdated }: { onPostsUpdated: (
   }, [])
 
   const runAction = async (
-    action: 'save_settings' | 'run_daily_news' | 'run_weekly_blog' | 'run_both'
+    action: 'save_settings' | 'run_daily_news' | 'run_weekly_blog' | 'run_both' | 'refresh_photos'
   ) => {
     if (!config) return
     try {
@@ -169,6 +170,21 @@ export function EditorialAutomationPanel({ onPostsUpdated }: { onPostsUpdated: (
               <Sparkles className="w-3.5 h-3.5" />
             )}
             <span>Publish Weekly Blog</span>
+          </button>
+
+          <button
+            type="button"
+            disabled={loading || busyAction !== null}
+            onClick={() => runAction('refresh_photos')}
+            className="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-bold inline-flex items-center gap-1.5"
+            title="Update duplicate/generic news covers with unique story-matched photos"
+          >
+            {busyAction === 'refresh_photos' ? (
+              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+            ) : (
+              <ImageIcon className="w-3.5 h-3.5 text-emerald-600" />
+            )}
+            <span>Refresh Photos</span>
           </button>
 
           <button

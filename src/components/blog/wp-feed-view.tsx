@@ -22,6 +22,7 @@ import {
 } from 'lucide-react'
 import type { NewsItem } from '@/lib/types'
 import { getPostType, getPostUrl } from '@/lib/blog-utils'
+import { pickTopicNewsImage } from '@/lib/news-images'
 import { sanitizeImageUrl } from '@/lib/utils'
 
 interface WpFeedViewProps {
@@ -43,6 +44,25 @@ export function WpFeedView({
   const [searchQuery, setSearchQuery] = useState(initialQuery)
   const [selectedCategory, setSelectedCategory] = useState(initialCategory)
   const [selectedTag, setSelectedTag] = useState(initialTag)
+  const [failedImages, setFailedImages] = useState<Record<string, string>>({})
+
+  const getCardImageSrc = (post: NewsItem) =>
+    failedImages[post.id] || sanitizeImageUrl(post.coverImage)
+
+  const handleImgError = (post: NewsItem) => {
+    setFailedImages((prev) => {
+      if (prev[post.id]) return prev
+      return {
+        ...prev,
+        [post.id]: pickTopicNewsImage({
+          title: post.title,
+          summary: post.summary,
+          category: post.category,
+          id: `${post.id}_fallback`,
+        }),
+      }
+    })
+  }
 
   const scopedPosts = useMemo(() => {
     if (scope === 'all') return posts
@@ -226,9 +246,10 @@ export function WpFeedView({
               className="lg:col-span-6 relative min-h-[240px] sm:min-h-[320px] bg-slate-100 overflow-hidden group"
             >
               <Image
-                src={sanitizeImageUrl(featuredPost.coverImage)}
+                src={getCardImageSrc(featuredPost)}
                 alt={featuredPost.title}
                 fill
+                onError={() => handleImgError(featuredPost)}
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute top-3 left-3 flex items-center gap-1.5">
@@ -361,9 +382,10 @@ export function WpFeedView({
                           className="block relative h-48 w-full bg-slate-100 group overflow-hidden"
                         >
                           <Image
-                            src={sanitizeImageUrl(item.coverImage)}
+                            src={getCardImageSrc(item)}
                             alt={item.title}
                             fill
+                            onError={() => handleImgError(item)}
                             className="object-cover group-hover:scale-105 transition-transform duration-300"
                           />
                           <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
@@ -495,9 +517,10 @@ export function WpFeedView({
                   >
                     <div className="relative w-14 h-12 rounded-lg overflow-hidden bg-slate-100 shrink-0 border border-slate-200">
                       <Image
-                        src={sanitizeImageUrl(p.coverImage)}
+                        src={getCardImageSrc(p)}
                         alt={p.title}
                         fill
+                        onError={() => handleImgError(p)}
                         className="object-cover group-hover:scale-105 transition-transform"
                       />
                     </div>

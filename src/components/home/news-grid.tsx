@@ -6,9 +6,7 @@ import Link from 'next/link'
 import { Calendar, ChevronRight, Newspaper } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { SectionHeading } from './section-heading'
-
-const FALLBACK_NEWS_IMAGE =
-  'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&auto=format&fit=crop&q=80'
+import { pickTopicNewsImage } from '@/lib/news-images'
 
 interface NewsGridProps {
   articles: Array<{
@@ -56,7 +54,9 @@ export function NewsGrid({ articles }: NewsGridProps) {
         }`}
       >
         {items.map((a) => {
-          const imgSrc = failedImages[a.id] ? FALLBACK_NEWS_IMAGE : a.image
+          const imgSrc = failedImages[a.id]
+            ? pickTopicNewsImage({ title: a.title, summary: a.summary || '', id: `${a.id}_home` })
+            : a.image
           return (
             <Link
               key={a.id}
