@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -30,6 +30,7 @@ import {
   Heart,
   MessageSquare,
   Lock,
+  Download,
 } from 'lucide-react'
 import { sanitizeImageUrl } from '@/lib/utils'
 import { toast } from 'sonner'
@@ -106,6 +107,14 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
   const router = useRouter()
   const [activeTab, setActiveTab] = useState<TabType>('overview')
   const [loggingOut, setLoggingOut] = useState(false)
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const tabParam = new URLSearchParams(window.location.search).get('tab') as TabType | null
+    if (tabParam && ['overview', 'listings', 'stories', 'realestate', 'services', 'profile'].includes(tabParam)) {
+      setActiveTab(tabParam)
+    }
+  }, [])
 
   // Real estate & services filter
   const userRealEstate = listings.filter((l) => l.categoryId === 'real-estate' || l.categoryName === 'Real Estate')
@@ -193,6 +202,18 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
                 <Plus className="h-3.5 w-3.5" />
                 <span>Post New Ad</span>
               </Link>
+              <button
+                type="button"
+                onClick={() => {
+                  window.dispatchEvent(new Event('app-request-pwa-install'))
+                  toast.info('To install Dashboard App, tap browser menu (⋮) → "Install app / Add to Home Screen".')
+                }}
+                className="inline-flex items-center justify-center gap-1.5 bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 text-xs font-bold px-3.5 py-2.5 rounded-xl transition cursor-pointer shrink-0"
+                title="Install My Business Dashboard PWA"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span>Install App</span>
+              </button>
               <button
                 type="button"
                 onClick={handleLogout}

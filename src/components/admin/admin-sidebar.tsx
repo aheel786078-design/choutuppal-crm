@@ -26,7 +26,9 @@ import {
   Search,
   Bot,
   ExternalLink,
+  Download,
 } from 'lucide-react'
+import { toast } from 'sonner'
 import { cn } from '@/lib/utils'
 import { useAdminUI } from '@/components/admin/admin-ui-context'
 
@@ -270,6 +272,20 @@ export function AdminSidebar() {
 
         {/* Mobile Footer */}
         <div className="p-3 border-t border-slate-200 bg-slate-50 space-y-2 text-xs text-slate-600">
+          <button
+            type="button"
+            onClick={() => {
+              closeMobileNav()
+              window.dispatchEvent(new Event('app-request-pwa-install'))
+              toast.info('To install Admin-only App, tap browser menu (⋮) → "Install app / Add to Home Screen".')
+            }}
+            className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-sm transition-colors cursor-pointer"
+          >
+            <span className="flex items-center gap-2">
+              <Download className="w-4 h-4" />
+              <span>Install Admin App (PWA)</span>
+            </span>
+          </button>
           <Link
             href="/crm/dashboard"
             onClick={closeMobileNav}
@@ -361,6 +377,23 @@ export function AdminSidebar() {
 
         {/* Desktop Footer */}
         <div className="p-2.5 border-t border-slate-200 bg-slate-50/80 space-y-2">
+          <button
+            type="button"
+            onClick={() => {
+              window.dispatchEvent(new Event('app-request-pwa-install'))
+              toast.info('To install Admin-only App, click browser install icon or menu → "Install app".')
+            }}
+            className={cn(
+              'w-full rounded-xl bg-blue-600 hover:bg-blue-700 text-white p-2 flex items-center transition-all shadow-sm font-bold text-xs cursor-pointer',
+              isSidebarCollapsed ? 'justify-center' : 'justify-between px-3'
+            )}
+            title="Install standalone Admin Portal PWA"
+          >
+            <div className="flex items-center gap-2 min-w-0">
+              <Download className="w-4 h-4 shrink-0" />
+              {!isSidebarCollapsed && <span className="truncate">Install Admin App</span>}
+            </div>
+          </button>
           <Link
             href="/crm/dashboard"
             className={cn(

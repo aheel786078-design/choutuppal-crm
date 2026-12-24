@@ -9,6 +9,7 @@ export function PWAController() {
   const pathname = usePathname()
   const isCrmRoute = Boolean(pathname?.startsWith('/crm'))
   const isAdminRoute = Boolean(pathname?.startsWith('/admin'))
+  const isDashboardRoute = Boolean(pathname?.startsWith('/dashboard'))
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null)
   const [isStandalone, setIsStandalone] = useState(false)
   const [showInstallBanner, setShowInstallBanner] = useState(false)
@@ -73,11 +74,15 @@ export function PWAController() {
       }
     }
     window.addEventListener('crm-request-pwa-install', handleManualInstallRequest)
+    window.addEventListener('app-request-pwa-install', handleManualInstallRequest)
 
-    // Keep manifest <link> aligned on client route transitions into /crm
+    // Keep manifest <link> aligned across standalone workspace PWAs
     const manifestLink = document.querySelector('link[rel="manifest"]') as HTMLLinkElement | null
-    if (manifestLink && isCrmRoute) {
-      manifestLink.setAttribute('href', '/crm/manifest.webmanifest')
+    if (manifestLink) {
+      if (isCrmRoute) manifestLink.setAttribute('href', '/crm/manifest.webmanifest')
+      else if (isAdminRoute) manifestLink.setAttribute('href', '/admin/manifest.webmanifest')
+      else if (isDashboardRoute) manifestLink.setAttribute('href', '/dashboard/manifest.webmanifest')
+      else manifestLink.setAttribute('href', '/manifest.webmanifest')
     }
 
     // 4. Detect iOS Safari
@@ -199,10 +204,34 @@ export function PWAController() {
     setShowPermissionsModal(false)
   }
 
-  // Keep Admin Portal clean without citizen install popups; hide on /crm/login
-  if (isAdminRoute || pathname === '/crm/login') {
+  // Hide install prompts on dedicated login pages
+  if (pathname === '/crm/login' || pathname === '/admin/login' || pathname === '/login') {
     return null
   }
+
+  const pwaTitle = isCrmRoute
+    ? 'Choutuppal CRM App'
+    : isAdminRoute
+      ? 'Choutuppal Admin App'
+      : isDashboardRoute
+        ? 'My Choutuppal App'
+        : 'చౌటుప్పల్ యాప్'
+
+  const pwaBadge = isCrmRoute
+    ? 'CRM Only'
+    : isAdminRoute
+      ? 'Admin Only'
+      : isDashboardRoute
+        ? 'Dashboard'
+        : 'ఆఫీషియల్'
+
+  const pwaSubtitle = isCrmRoute
+    ? 'Install standalone CRM app • Direct Inbox & Leads'
+    : isAdminRoute
+      ? 'Install standalone Admin Portal • Approvals & CMS'
+      : isDashboardRoute
+        ? 'Install My Business App • Track Leads & Ads'
+        : 'మొబైల్‌లో ఇన్‌స్టాల్ చేసుకోండి • వేగంగా పనిచేస్తుంది'
 
   return (
     <>
@@ -223,20 +252,22 @@ export function PWAController() {
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
                   <h4 className="text-xs font-black tracking-tight text-white truncate">
-                    {isCrmRoute ? 'Choutuppal CRM App' : 'చౌటుప్పల్ యాప్'}
+                    {pwaTitle}
                   </h4>
                   <span
                     className={`text-[9px] font-bold px-1.5 py-0.5 rounded shrink-0 ${
-                      isCrmRoute ? 'bg-emerald-500 text-white' : 'bg-amber-500 text-slate-950'
+                      isCrmRoute
+                        ? 'bg-emerald-500 text-white'
+                        : isAdminRoute || isDashboardRoute
+                          ? 'bg-blue-600 text-white'
+                          : 'bg-amber-500 text-slate-950'
                     }`}
                   >
-                    {isCrmRoute ? 'CRM Only' : 'ఆఫీషియల్'}
+                    {pwaBadge}
                   </span>
                 </div>
                 <p className="text-[11px] text-slate-300 truncate mt-0.5">
-                  {isCrmRoute
-                    ? 'Install standalone CRM app • Direct Inbox & Leads'
-                    : 'మొబైల్‌లో ఇన్‌స్టాల్ చేసుకోండి • వేగంగా పనిచేస్తుంది'}
+                  {pwaSubtitle}
                 </p>
               </div>
             </div>
@@ -269,13 +300,21 @@ export function PWAController() {
               <Smartphone className="w-5 h-5 text-blue-400 shrink-0 mt-0.5" />
               <div>
                 <p className="font-bold text-white">
-                  {isCrmRoute ? 'Install Choutuppal CRM on iPhone:' : 'ఐఫోన్‌లో యాప్ ఇన్‌స్టాల్ చేసుకోండి:'}
+                  {isCrmRoute
+                    ? 'Install Choutuppal CRM on iPhone:'
+                    : isAdminRoute
+                      ? 'Install Choutuppal Admin on iPhone:'
+                      : isDashboardRoute
+                        ? 'Install My Business App on iPhone:'
+                        : 'ఐఫోన్‌లో యాప్ ఇన్‌స్టాల్ చేసుకోండి:'}
                 </p>
                 <p className="text-[11px] text-slate-300 mt-1 leading-relaxed">
-                  {isCrmRoute ? 'Tap ' : 'క్రింది '}
+                  {isCrmRoute || isAdminRoute || isDashboardRoute ? 'Tap ' : 'క్రింది '}
                   <Share className="w-3.5 h-3.5 inline mx-0.5 text-blue-400" /> Share{' '}
                   <span className="font-semibold text-amber-400">Add to Home Screen</span>{' '}
-                  {isCrmRoute ? 'to open only CRM.' : 'ఎంచుకోండి.'}
+                  {isCrmRoute || isAdminRoute || isDashboardRoute
+                    ? 'to open this dashboard directly.'
+                    : 'ఎంచుకోండి.'}
                 </p>
               </div>
             </div>

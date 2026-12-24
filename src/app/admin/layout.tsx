@@ -1,10 +1,32 @@
 import React from 'react'
+import type { Metadata, Viewport } from 'next'
 import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { getAuthenticatedUser } from '@/lib/auth-server'
 import { AdminSidebar } from '@/components/admin/admin-sidebar'
+import { AdminMobileNav } from '@/components/admin/admin-mobile-nav'
 import { AdminUIProvider } from '@/components/admin/admin-ui-context'
 import { AdminCommandPalette } from '@/components/admin/admin-command-palette'
+
+export const metadata: Metadata = {
+  title: 'Choutuppal Admin Portal',
+  description: 'Dedicated Mobile & Desktop Admin Portal — Manage Directory, Approvals, Franchises & CMS.',
+  manifest: '/admin/manifest.webmanifest',
+  applicationName: 'Choutuppal Admin',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'default',
+    title: 'Choutuppal Admin',
+  },
+}
+
+export const viewport: Viewport = {
+  themeColor: '#1D4ED8',
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  viewportFit: 'cover',
+}
 
 export default async function AdminLayout({
   children,
@@ -38,9 +60,10 @@ export default async function AdminLayout({
     <AdminUIProvider>
       <div className="flex min-h-screen bg-slate-50 text-slate-900 relative selection:bg-emerald-600 selection:text-white">
         <AdminSidebar />
-        <main className="flex-1 min-w-0 flex flex-col bg-slate-50 overflow-y-auto w-full">
+        <main className="flex-1 min-w-0 flex flex-col bg-slate-50 overflow-y-auto w-full pb-16 md:pb-0">
           {children}
         </main>
+        <AdminMobileNav />
         <AdminCommandPalette />
       </div>
     </AdminUIProvider>

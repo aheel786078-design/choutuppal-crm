@@ -32,6 +32,7 @@ import {
   RefreshCw,
   Workflow,
   Compass,
+  Download,
 } from 'lucide-react'
 import { AdminHeader } from '@/components/admin/admin-header'
 import { Listing, CRMContact, ApprovalItem, DashboardActionableTask } from '@/lib/types'
@@ -196,6 +197,15 @@ export default function DashboardPage() {
                 <MessageSquare className="w-4 h-4 text-emerald-300" />
                 <span>Open CRM Workspace</span>
               </Link>
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new Event('app-request-pwa-install'))}
+                className="px-3.5 py-2.5 rounded-xl bg-blue-500/30 hover:bg-blue-500/40 text-white font-bold text-xs flex items-center gap-2 border border-blue-300/40 backdrop-blur-md transition-all cursor-pointer"
+                title="Install standalone Admin Portal PWA on Mobile"
+              >
+                <Download className="w-4 h-4 text-blue-200" />
+                <span>Install Admin App</span>
+              </button>
             </div>
           </div>
         </div>
