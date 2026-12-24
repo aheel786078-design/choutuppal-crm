@@ -18,7 +18,9 @@ import {
   BarChart3,
   X,
   Globe,
+  Download,
 } from 'lucide-react'
+import { toast } from 'sonner'
 import { cn } from '@/lib/utils'
 import { useAdminUI } from '@/components/admin/admin-ui-context'
 
@@ -155,6 +157,18 @@ export function CRMSidebar() {
 
       {/* Footer Switcher */}
       <div className="p-3 border-t border-slate-200 bg-slate-50/80 space-y-1.5 text-xs">
+        <button
+          type="button"
+          onClick={() => {
+            closeMobileNav()
+            window.dispatchEvent(new Event('crm-request-pwa-install'))
+            toast.info('To install CRM-only App, tap browser menu (⋮) → "Install app / Add to Home Screen" while on CRM.')
+          }}
+          className="w-full flex items-center gap-2 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white transition-colors font-bold shadow-sm cursor-pointer"
+        >
+          <Download className="w-3.5 h-3.5" />
+          <span>Install CRM App (PWA)</span>
+        </button>
         <Link
           href="/admin/dashboard"
           onClick={closeMobileNav}

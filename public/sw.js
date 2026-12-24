@@ -58,10 +58,12 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return
   if (!url.protocol.startsWith('http')) return
 
-  // Skip dynamic auth and administrative mutations
+  // Skip dynamic auth, API mutations, and authenticated CRM/Admin HTML from public cache
   if (
     url.pathname.startsWith('/api/auth') ||
     url.pathname.startsWith('/api/whatsapp/webhook') ||
+    url.pathname.startsWith('/admin') ||
+    url.pathname.startsWith('/crm') ||
     url.pathname.includes('/wp-admin')
   ) {
     return

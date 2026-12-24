@@ -118,6 +118,15 @@ export default function CRMDashboardPage() {
               <MessageSquare className="w-4 h-4 text-amber-300" />
               <span>టీమ్ ఇన్‌బాక్స్ (Inbox)</span>
             </Link>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event('crm-request-pwa-install'))}
+              className="px-3.5 py-2.5 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-100 font-bold text-xs flex items-center gap-2 border border-emerald-400/35 backdrop-blur-md transition-all cursor-pointer"
+              title="Install standalone CRM-only PWA on Mobile"
+            >
+              <Download className="w-4 h-4 text-emerald-300" />
+              <span>Install CRM App</span>
+            </button>
             <a
               href="/csv/sample_flows.csv"
               download="sample_flows.csv"

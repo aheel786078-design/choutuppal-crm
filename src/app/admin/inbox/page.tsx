@@ -20,6 +20,7 @@ import {
   Briefcase,
   ExternalLink,
   ArrowLeft,
+  FileText,
 } from 'lucide-react'
 import { AdminHeader } from '@/components/admin/admin-header'
 import { WhatsAppMessage, ConversationSummary } from '@/lib/types'
@@ -44,6 +45,22 @@ export default function SharedInboxPage() {
   const [searchQuery, setSearchQuery] = useState('')
   const [inputText, setInputText] = useState('')
   const [isMounted, setIsMounted] = useState(false)
+  const [showTemplatePicker, setShowTemplatePicker] = useState(false)
+  const [quickTemplates, setQuickTemplates] = useState<Array<{ id: string; name: string; body: string }>>([])
+
+  const loadQuickTemplates = async () => {
+    setShowTemplatePicker((v) => !v)
+    if (quickTemplates.length > 0) return
+    try {
+      const res = await fetch('/api/crm/templates')
+      const data = await res.json()
+      if (data.success && Array.isArray(data.templates)) {
+        setQuickTemplates(data.templates)
+      }
+    } catch {
+      // ignore
+    }
+  }
 
   const chatEndRef = useRef<HTMLDivElement>(null)
 
@@ -238,15 +255,17 @@ export default function SharedInboxPage() {
 
   return (
     <div className="flex-1 flex flex-col min-h-screen">
-      <AdminHeader
-        title="Shared WhatsApp Team Inbox"
-        subtitle="Manage live two-way customer conversations and send listing photo cards directly in chat"
-      />
+      <div className={activePhone ? 'hidden md:block' : ''}>
+        <AdminHeader
+          title="Shared WhatsApp Team Inbox"
+          subtitle="Manage live two-way customer conversations and send listing photo cards directly in chat"
+        />
+      </div>
 
-      <div className="p-4 sm:p-6 max-w-7xl mx-auto w-full flex-1 flex flex-col">
+      <div className={cn('max-w-7xl mx-auto w-full flex-1 flex flex-col', activePhone ? 'p-0 md:p-6' : 'p-2 sm:p-6')}>
         {/* Error Alert */}
         {error && (
-          <div className="mb-4 bg-red-50 border border-red-200 text-red-800 text-xs p-3 rounded-xl flex items-center justify-between shadow-sm">
+          <div className="m-2 sm:m-0 sm:mb-4 bg-red-50 border border-red-200 text-red-800 text-xs p-3 rounded-xl flex items-center justify-between shadow-sm">
             <div className="flex items-center gap-2">
               <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
               <span>{error}</span>
@@ -257,7 +276,14 @@ export default function SharedInboxPage() {
           </div>
         )}
 
-        <div className="bg-white border border-slate-200/80 rounded-3xl overflow-hidden shadow-sm flex-1 grid grid-cols-1 md:grid-cols-12 min-h-[620px]">
+        <div
+          className={cn(
+            'bg-white border border-slate-200/80 overflow-hidden shadow-sm flex-1 grid grid-cols-1 md:grid-cols-12',
+            activePhone
+              ? 'h-[calc(100dvh-64px)] md:h-[calc(100vh-140px)] rounded-none md:rounded-3xl'
+              : 'min-h-[520px] md:min-h-[620px] rounded-2xl md:rounded-3xl'
+          )}
+        >
           {/* -------------------------------------------------------------- */}
           {/* LEFT: CONVERSATION LIST (4 COLS on MD+, full-width mobile when no active phone) */}
           {/* -------------------------------------------------------------- */}
@@ -497,17 +523,59 @@ export default function SharedInboxPage() {
                   <div ref={chatEndRef} />
                 </div>
 
+                {/* Quick Templates Drawer (above composer) */}
+                {showTemplatePicker && (
+                  <div className="bg-white border-t border-slate-200 p-2.5 max-h-44 overflow-y-auto space-y-1.5">
+                    <div className="flex items-center justify-between text-[11px] font-bold text-slate-600 px-1">
+                      <span>Quick Reply Templates</span>
+                      <button type="button" onClick={() => setShowTemplatePicker(false)}>
+                        <X className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                    {quickTemplates.length === 0 ? (
+                      <p className="text-[11px] text-slate-400 px-1">Loading templates...</p>
+                    ) : (
+                      quickTemplates.map((tpl) => (
+                        <button
+                          key={tpl.id}
+                          type="button"
+                          onClick={() => {
+                            setInputText(
+                              tpl.body
+                                .replace(/\{\{name\}\}/g, activeContactName || 'Friend')
+                                .replace(/\{\{business\}\}/g, 'Choutuppal App')
+                            )
+                            setShowTemplatePicker(false)
+                          }}
+                          className="w-full text-left p-2 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200/80 text-xs"
+                        >
+                          <p className="font-bold text-slate-900 truncate">{tpl.name}</p>
+                          <p className="text-[10px] text-slate-500 line-clamp-1">{tpl.body}</p>
+                        </button>
+                      ))
+                    )}
+                  </div>
+                )}
+
                 {/* Reply Input Form */}
                 <form
                   onSubmit={handleSendReply}
-                  className="p-3 bg-white border-t border-slate-200 flex items-center gap-2"
+                  className="p-2.5 sm:p-3 bg-white border-t border-slate-200 flex items-center gap-2"
                 >
+                  <button
+                    type="button"
+                    onClick={loadQuickTemplates}
+                    title="Insert Quick Reply Template"
+                    className="p-2.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 rounded-xl transition-colors shrink-0 border border-slate-200"
+                  >
+                    <FileText className="w-4 h-4" />
+                  </button>
                   <input
                     type="text"
                     value={inputText}
                     onChange={(e) => setInputText(e.target.value)}
                     disabled={sending}
-                    placeholder="Type WhatsApp reply to customer..."
+                    placeholder="Type WhatsApp reply..."
                     className="flex-1 bg-slate-50 border border-slate-200 text-slate-900 text-xs px-3.5 py-2.5 rounded-xl outline-none placeholder:text-slate-400 focus:border-blue-500 disabled:opacity-50"
                   />
                   <button

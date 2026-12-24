@@ -53,7 +53,7 @@ const PORTAL_META: Record<
   user: {
     badge: 'Merchant & Citizen Portal',
     title: 'Sign In to Choutuppal App',
-    subtitle: 'Manage your business listing, leads, offers & stories',
+    subtitle: 'Manage your business listing, saved offers & community updates',
     accentGradient: 'from-blue-700 via-blue-600 to-amber-500',
     buttonGradient: 'gradient-brand hover:opacity-95',
     defaultDest: '/dashboard',
@@ -275,34 +275,6 @@ export function PortalLoginForm({ portal }: { portal: LoginPortalKind }) {
               <p className="text-[11px] text-white/80 mt-0.5 leading-snug">{meta.subtitle}</p>
             </div>
           </div>
-
-          {/* Dedicated Workspace Portal Switcher Tabs */}
-          <div className="mt-4 grid grid-cols-3 gap-1.5 bg-black/20 p-1 rounded-xl text-[11px] font-bold">
-            <Link
-              href="/admin/login"
-              className={`py-1.5 text-center rounded-lg transition ${
-                portal === 'admin' ? 'bg-white text-slate-900 shadow-sm' : 'text-white/80 hover:text-white'
-              }`}
-            >
-              Admin Login
-            </Link>
-            <Link
-              href="/crm/login"
-              className={`py-1.5 text-center rounded-lg transition ${
-                portal === 'crm' ? 'bg-white text-slate-900 shadow-sm' : 'text-white/80 hover:text-white'
-              }`}
-            >
-              CRM Login
-            </Link>
-            <Link
-              href="/login"
-              className={`py-1.5 text-center rounded-lg transition ${
-                portal === 'user' ? 'bg-white text-slate-900 shadow-sm' : 'text-white/80 hover:text-white'
-              }`}
-            >
-              User Login
-            </Link>
-          </div>
         </div>
 
         <div className="bg-white py-7 px-6 sm:px-8 shadow-xl shadow-slate-200/60 rounded-b-3xl border border-t-0 border-slate-200/80">
@@ -445,17 +417,19 @@ export function PortalLoginForm({ portal }: { portal: LoginPortalKind }) {
             </form>
           )}
 
-          <div className="mt-6 pt-4 border-t border-slate-100 text-center">
-            <p className="text-xs text-slate-600">
-              New business owner or citizen?{' '}
-              <Link
-                href="/register"
-                className="font-bold text-blue-700 hover:text-blue-800 underline"
-              >
-                Register Shop Free &rarr;
-              </Link>
-            </p>
-          </div>
+          {portal === 'user' && (
+            <div className="mt-6 pt-4 border-t border-slate-100 text-center">
+              <p className="text-xs text-slate-600">
+                New business owner or citizen?{' '}
+                <Link
+                  href="/register"
+                  className="font-bold text-blue-700 hover:text-blue-800 underline"
+                >
+                  Register Shop Free &rarr;
+                </Link>
+              </p>
+            </div>
+          )}
         </div>
       </div>
     </div>

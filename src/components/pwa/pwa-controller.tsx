@@ -2,9 +2,13 @@
 
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
+import { usePathname } from 'next/navigation'
 import { Download, X, MapPin, Bell, HardDrive, CheckCircle2, Shield, Share, Smartphone } from 'lucide-react'
 
 export function PWAController() {
+  const pathname = usePathname()
+  const isCrmRoute = Boolean(pathname?.startsWith('/crm'))
+  const isAdminRoute = Boolean(pathname?.startsWith('/admin'))
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null)
   const [isStandalone, setIsStandalone] = useState(false)
   const [showInstallBanner, setShowInstallBanner] = useState(false)
@@ -60,6 +64,21 @@ export function PWAController() {
     }
 
     window.addEventListener('beforeinstallprompt', handleBeforeInstall)
+
+    const handleManualInstallRequest = () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt().catch(() => {})
+      } else {
+        setShowInstallBanner(true)
+      }
+    }
+    window.addEventListener('crm-request-pwa-install', handleManualInstallRequest)
+
+    // Keep manifest <link> aligned on client route transitions into /crm
+    const manifestLink = document.querySelector('link[rel="manifest"]') as HTMLLinkElement | null
+    if (manifestLink && isCrmRoute) {
+      manifestLink.setAttribute('href', '/crm/manifest.webmanifest')
+    }
 
     // 4. Detect iOS Safari
     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !(window as any).MSStream
@@ -180,6 +199,11 @@ export function PWAController() {
     setShowPermissionsModal(false)
   }
 
+  // Keep Admin Portal clean without citizen install popups; hide on /crm/login
+  if (isAdminRoute || pathname === '/crm/login') {
+    return null
+  }
+
   return (
     <>
       {/* 1. High-Converting Mobile Install Floating Banner (Android / Desktop Chrome) */}
@@ -198,13 +222,21 @@ export function PWAController() {
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <h4 className="text-xs font-black tracking-tight text-white truncate">చౌటుప్పల్ యాప్</h4>
-                  <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-500 text-slate-950 shrink-0">
-                    ఆఫీషియల్
+                  <h4 className="text-xs font-black tracking-tight text-white truncate">
+                    {isCrmRoute ? 'Choutuppal CRM App' : 'చౌటుప్పల్ యాప్'}
+                  </h4>
+                  <span
+                    className={`text-[9px] font-bold px-1.5 py-0.5 rounded shrink-0 ${
+                      isCrmRoute ? 'bg-emerald-500 text-white' : 'bg-amber-500 text-slate-950'
+                    }`}
+                  >
+                    {isCrmRoute ? 'CRM Only' : 'ఆఫీషియల్'}
                   </span>
                 </div>
                 <p className="text-[11px] text-slate-300 truncate mt-0.5">
-                  మొబైల్‌లో ఇన్‌స్టాల్ చేసుకోండి • వేగంగా పనిచేస్తుంది
+                  {isCrmRoute
+                    ? 'Install standalone CRM app • Direct Inbox & Leads'
+                    : 'మొబైల్‌లో ఇన్‌స్టాల్ చేసుకోండి • వేగంగా పనిచేస్తుంది'}
                 </p>
               </div>
             </div>
@@ -236,10 +268,14 @@ export function PWAController() {
             <div className="flex items-start gap-2.5">
               <Smartphone className="w-5 h-5 text-blue-400 shrink-0 mt-0.5" />
               <div>
-                <p className="font-bold text-white">ఐఫోన్‌లో యాప్ ఇన్‌స్టాల్ చేసుకోండి:</p>
+                <p className="font-bold text-white">
+                  {isCrmRoute ? 'Install Choutuppal CRM on iPhone:' : 'ఐఫోన్‌లో యాప్ ఇన్‌స్టాల్ చేసుకోండి:'}
+                </p>
                 <p className="text-[11px] text-slate-300 mt-1 leading-relaxed">
-                  క్రింది <Share className="w-3.5 h-3.5 inline mx-0.5 text-blue-400" /> Share బటన్ నొక్కి{' '}
-                  <span className="font-semibold text-amber-400">Add to Home Screen</span> ఎంచుకోండి.
+                  {isCrmRoute ? 'Tap ' : 'క్రింది '}
+                  <Share className="w-3.5 h-3.5 inline mx-0.5 text-blue-400" /> Share{' '}
+                  <span className="font-semibold text-amber-400">Add to Home Screen</span>{' '}
+                  {isCrmRoute ? 'to open only CRM.' : 'ఎంచుకోండి.'}
                 </p>
               </div>
             </div>

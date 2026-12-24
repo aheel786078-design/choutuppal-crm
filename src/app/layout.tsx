@@ -70,6 +70,7 @@ export const metadata: Metadata = {
     title: 'Choutuppal App',
   },
   applicationName: 'Choutuppal App',
+  manifest: '/manifest.webmanifest',
   formatDetection: {
     telephone: true,
   },
@@ -92,7 +93,6 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/assets/choutuppal-favicon.png" type="image/png" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <link rel="manifest" href="/manifest.webmanifest" />
         <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://images.unsplash.com" />
       </head>
