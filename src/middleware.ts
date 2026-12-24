@@ -73,6 +73,12 @@ export function middleware(request: NextRequest) {
     }
   }
 
+  // Always allow PWA manifests and scoped service workers without auth redirects
+  // (browsers & WebAPK minters fetch manifests/SW without session cookies)
+  if (pathname.endsWith('/manifest.webmanifest') || pathname.endsWith('/sw.js')) {
+    return NextResponse.next({ request: { headers: requestHeaders } })
+  }
+
   // 1. Login pages (/login, /admin/login, /crm/login): redirect away only if already signed in
   if (LOGIN_ROUTES.has(pathname)) {
     if (session) {

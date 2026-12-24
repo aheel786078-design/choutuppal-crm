@@ -171,7 +171,7 @@ export function PWAController() {
           ? '/'
           : activeFlavor === 'public'
             ? '/'
-            : `/${activeFlavor}`
+            : `/${activeFlavor}/`
 
       navigator.serviceWorker
         .register(swUrl, { scope: swScope })
