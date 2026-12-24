@@ -27,6 +27,7 @@ export function BottomNav() {
   if (
     pathname.startsWith('/admin') ||
     pathname.startsWith('/crm') ||
+    pathname.startsWith('/dashboard') ||
     pathname.startsWith('/business') ||
     pathname.startsWith('/listings/') ||
     pathname.startsWith('/shorts') ||

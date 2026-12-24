@@ -45,7 +45,6 @@ export function SiteHeader({ tenant = DEFAULT_TENANT }: SiteHeaderProps) {
   const [user, setUser] = useState<any>(null)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [logoError, setLogoError] = useState(false)
-  const [pwaEvent, setPwaEvent] = useState<BeforeInstallPromptEvent | null>(null)
 
   useEffect(() => {
     // 1. Check server session authentication via /api/auth/me
@@ -86,25 +85,8 @@ export function SiteHeader({ tenant = DEFAULT_TENANT }: SiteHeaderProps) {
     }
   }, [])
 
-  useEffect(() => {
-    const handler = (e: Event) => {
-      e.preventDefault()
-      setPwaEvent(e as BeforeInstallPromptEvent)
-    }
-    window.addEventListener('beforeinstallprompt', handler)
-    return () => window.removeEventListener('beforeinstallprompt', handler)
-  }, [])
-
   async function triggerPwaInstall() {
-    if (pwaEvent) {
-      await pwaEvent.prompt()
-      const choice = await pwaEvent.userChoice
-      if (choice.outcome === 'accepted') {
-        setPwaEvent(null)
-      }
-    } else {
-      toast.info('To install, tap your browser menu (⋮ or Share) and select "Add to Home Screen".')
-    }
+    window.dispatchEvent(new Event('app-request-pwa-install'))
   }
 
   async function handleSignOut() {
@@ -120,8 +102,8 @@ export function SiteHeader({ tenant = DEFAULT_TENANT }: SiteHeaderProps) {
     window.location.href = '/'
   }
 
-  // Hide on admin and crm routes
-  if (pathname.startsWith('/admin') || pathname.startsWith('/crm')) {
+  // Hide on admin, crm, and standalone merchant dashboard routes
+  if (pathname.startsWith('/admin') || pathname.startsWith('/crm') || pathname.startsWith('/dashboard')) {
     return null
   }
 

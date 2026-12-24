@@ -13,6 +13,13 @@ export const metadata: Metadata = {
   description: 'Dedicated Mobile & Desktop Admin Portal — Manage Directory, Approvals, Franchises & CMS.',
   manifest: '/admin/manifest.webmanifest',
   applicationName: 'Choutuppal Admin',
+  icons: {
+    icon: [
+      { url: '/pwa-icons/admin-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/pwa-icons/admin-512.png', sizes: '512x512', type: 'image/png' },
+    ],
+    apple: [{ url: '/pwa-icons/admin-192.png', sizes: '192x192', type: 'image/png' }],
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',

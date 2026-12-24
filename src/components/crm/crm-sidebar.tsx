@@ -162,7 +162,6 @@ export function CRMSidebar() {
           onClick={() => {
             closeMobileNav()
             window.dispatchEvent(new Event('crm-request-pwa-install'))
-            toast.info('To install CRM-only App, tap browser menu (⋮) → "Install app / Add to Home Screen" while on CRM.')
           }}
           className="w-full flex items-center gap-2 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white transition-colors font-bold shadow-sm cursor-pointer"
         >

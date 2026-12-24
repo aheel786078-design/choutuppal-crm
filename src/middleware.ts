@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
+import { detectAppFlavorFromHost } from '@/lib/pwa-apps'
 
 // Protected path prefixes
 const PROTECTED_PREFIXES = ['/admin', '/crm', '/dashboard']
@@ -35,10 +36,42 @@ export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
   const sessionCookie = request.cookies.get('session_token')?.value
   const session = parseSessionCookie(sessionCookie)
+  const hostFlavor = detectAppFlavorFromHost(request.headers.get('host'))
 
-  // Forward pathname to Server Layouts so /admin/login and /crm/login render cleanly without dashboard sidebars
+  // Forward pathname & host flavor to Server Layouts
   const requestHeaders = new Headers(request.headers)
   requestHeaders.set('x-pathname', pathname)
+  requestHeaders.set('x-app-flavor', hostFlavor)
+
+  // 0. Dedicated Subdomain Routing (e.g., admin.*, crm.*, my.*/dashboard.*)
+  // Gives each workspace its own origin so Android/Chrome installs 4 completely separate WebAPKs!
+  if (hostFlavor !== 'public') {
+    if (pathname === '/manifest.webmanifest') {
+      return NextResponse.rewrite(new URL(`/${hostFlavor}/manifest.webmanifest`, request.url))
+    }
+    if (pathname === '/sw.js') {
+      return NextResponse.rewrite(new URL(`/${hostFlavor}/sw.js`, request.url))
+    }
+    if (pathname === '/') {
+      if (hostFlavor === 'admin') {
+        if (!session) return NextResponse.redirect(new URL('/admin/login?redirect=/admin/dashboard', request.url))
+        if (!isPrivilegedRole(session.role)) return NextResponse.redirect(new URL('/dashboard', request.url))
+        requestHeaders.set('x-pathname', '/admin/dashboard')
+        return NextResponse.rewrite(new URL('/admin/dashboard', request.url), { request: { headers: requestHeaders } })
+      }
+      if (hostFlavor === 'crm') {
+        if (!session) return NextResponse.redirect(new URL('/crm/login?redirect=/crm/inbox', request.url))
+        if (!isPrivilegedRole(session.role)) return NextResponse.redirect(new URL('/dashboard', request.url))
+        requestHeaders.set('x-pathname', '/crm/inbox')
+        return NextResponse.rewrite(new URL('/crm/inbox', request.url), { request: { headers: requestHeaders } })
+      }
+      if (hostFlavor === 'dashboard') {
+        if (!session) return NextResponse.redirect(new URL('/login?redirect=/dashboard', request.url))
+        requestHeaders.set('x-pathname', '/dashboard')
+        return NextResponse.rewrite(new URL('/dashboard', request.url), { request: { headers: requestHeaders } })
+      }
+    }
+  }
 
   // 1. Login pages (/login, /admin/login, /crm/login): redirect away only if already signed in
   if (LOGIN_ROUTES.has(pathname)) {
@@ -63,7 +96,7 @@ export function middleware(request: NextRequest) {
       const defaultTarget = !hasAdminAccess
         ? '/dashboard'
         : pathname === '/crm/login'
-          ? '/crm/dashboard'
+          ? '/crm/inbox'
           : '/admin/dashboard'
 
       return NextResponse.redirect(new URL(defaultTarget, request.url))
@@ -110,6 +143,9 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
+    '/',
+    '/manifest.webmanifest',
+    '/sw.js',
     '/admin',
     '/admin/:path*',
     '/crm',

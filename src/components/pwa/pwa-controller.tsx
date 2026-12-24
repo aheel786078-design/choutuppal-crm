@@ -1,18 +1,39 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
-import { Download, X, MapPin, Bell, HardDrive, CheckCircle2, Shield, Share, Smartphone } from 'lucide-react'
+import {
+  Download,
+  X,
+  MapPin,
+  Bell,
+  HardDrive,
+  CheckCircle2,
+  Shield,
+  Share,
+  Smartphone,
+  Copy,
+  Check,
+  ExternalLink,
+} from 'lucide-react'
+import { APP_PWA_CONFIG, detectAppFlavor, detectAppFlavorFromHost } from '@/lib/pwa-apps'
 
 export function PWAController() {
   const pathname = usePathname()
-  const isCrmRoute = Boolean(pathname?.startsWith('/crm'))
-  const isAdminRoute = Boolean(pathname?.startsWith('/admin'))
-  const isDashboardRoute = Boolean(pathname?.startsWith('/dashboard'))
-  const [deferredPrompt, setDeferredPrompt] = useState<any>(null)
+  const [hostname, setHostname] = useState('')
+  const flavor = detectAppFlavor(pathname, hostname)
+  const isCrmRoute = flavor === 'crm'
+  const isAdminRoute = flavor === 'admin'
+  const isDashboardRoute = flavor === 'dashboard'
+  const appConfig = APP_PWA_CONFIG[flavor]
+
+  const deferredPromptRef = useRef<any>(null)
+  const [hasDeferredPrompt, setHasDeferredPrompt] = useState(false)
   const [isStandalone, setIsStandalone] = useState(false)
   const [showInstallBanner, setShowInstallBanner] = useState(false)
+  const [showSeparateGuideModal, setShowSeparateGuideModal] = useState(false)
+  const [copiedUrl, setCopiedUrl] = useState(false)
   const [showIOSPrompt, setShowIOSPrompt] = useState(false)
   const [showPermissionsModal, setShowPermissionsModal] = useState(false)
 
@@ -23,7 +44,10 @@ export function PWAController() {
   const [isRequestingPermissions, setIsRequestingPermissions] = useState(false)
 
   useEffect(() => {
-    // 1. Check if running as standalone PWA
+    if (typeof window !== 'undefined') {
+      setHostname(window.location.hostname)
+    }
+
     const isStandaloneMode =
       window.matchMedia('(display-mode: standalone)').matches ||
       (window.navigator as any).standalone === true ||
@@ -31,61 +55,43 @@ export function PWAController() {
 
     setIsStandalone(isStandaloneMode)
 
-    // 2. Register Service Worker
-    if ('serviceWorker' in navigator && process.env.NODE_ENV !== 'development') {
-      navigator.serviceWorker
-        .register('/sw.js')
-        .then((reg) => {
-          // Check for worker updates
-          reg.onupdatefound = () => {
-            const installing = reg.installing
-            if (installing) {
-              installing.onstatechange = () => {
-                if (installing.state === 'installed' && navigator.serviceWorker.controller) {
-                  console.log('[PWA] New version ready')
-                }
-              }
-            }
-          }
-        })
-        .catch((err) => console.warn('[PWA SW] Registration failed:', err))
-    }
-
-    // 3. Listen for Android/Chromium install prompt
     const handleBeforeInstall = (e: Event) => {
       e.preventDefault()
-      setDeferredPrompt(e)
+      deferredPromptRef.current = e
+      setHasDeferredPrompt(true)
 
       const dismissedTime = localStorage.getItem('cpl_pwa_install_dismissed')
       if (dismissedTime && Date.now() - parseInt(dismissedTime, 10) < 24 * 60 * 60 * 1000) {
-        return // snoozed for 24h
+        return
       }
-
       setShowInstallBanner(true)
     }
 
     window.addEventListener('beforeinstallprompt', handleBeforeInstall)
 
-    const handleManualInstallRequest = () => {
-      if (deferredPrompt) {
-        deferredPrompt.prompt().catch(() => {})
-      } else {
-        setShowInstallBanner(true)
+    const handleManualInstallRequest = async () => {
+      const promptEvent = deferredPromptRef.current
+      if (promptEvent) {
+        try {
+          promptEvent.prompt()
+          const { outcome } = await promptEvent.userChoice
+          if (outcome === 'accepted') {
+            setShowInstallBanner(false)
+            deferredPromptRef.current = null
+            setHasDeferredPrompt(false)
+          }
+          return
+        } catch {
+          // Fall through to Separate App Install Guide
+        }
       }
+      setShowSeparateGuideModal(true)
     }
+
     window.addEventListener('crm-request-pwa-install', handleManualInstallRequest)
     window.addEventListener('app-request-pwa-install', handleManualInstallRequest)
 
-    // Keep manifest <link> aligned across standalone workspace PWAs
-    const manifestLink = document.querySelector('link[rel="manifest"]') as HTMLLinkElement | null
-    if (manifestLink) {
-      if (isCrmRoute) manifestLink.setAttribute('href', '/crm/manifest.webmanifest')
-      else if (isAdminRoute) manifestLink.setAttribute('href', '/admin/manifest.webmanifest')
-      else if (isDashboardRoute) manifestLink.setAttribute('href', '/dashboard/manifest.webmanifest')
-      else manifestLink.setAttribute('href', '/manifest.webmanifest')
-    }
-
-    // 4. Detect iOS Safari
+    // Detect iOS Safari
     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !(window as any).MSStream
     const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent)
     if (isIOS && isSafari && !isStandaloneMode) {
@@ -95,7 +101,6 @@ export function PWAController() {
       }
     }
 
-    // 5. Check if permissions were already granted
     if ('permissions' in navigator) {
       navigator.permissions
         .query({ name: 'geolocation' as PermissionName })
@@ -111,19 +116,82 @@ export function PWAController() {
       navigator.storage.persisted().then((isPersisted) => setStorageGranted(isPersisted))
     }
 
-    // 6. Check if storage persistence can be requested non-intrusively
     if (navigator.storage && navigator.storage.persist) {
       navigator.storage.persist().catch(() => {})
     }
 
     return () => {
       window.removeEventListener('beforeinstallprompt', handleBeforeInstall)
+      window.removeEventListener('crm-request-pwa-install', handleManualInstallRequest)
+      window.removeEventListener('app-request-pwa-install', handleManualInstallRequest)
     }
   }, [])
 
-  // Action: Trigger PWA Install
+  // Reactively sync manifest <link> & scoped Service Worker whenever route or host changes
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const hostFlavor = detectAppFlavorFromHost(window.location.hostname)
+    const activeFlavor = detectAppFlavor(pathname, window.location.hostname)
+
+    const targetManifestHref =
+      hostFlavor !== 'public'
+        ? '/manifest.webmanifest'
+        : activeFlavor === 'crm'
+          ? '/crm/manifest.webmanifest'
+          : activeFlavor === 'admin'
+            ? '/admin/manifest.webmanifest'
+            : activeFlavor === 'dashboard'
+              ? '/dashboard/manifest.webmanifest'
+              : '/manifest.webmanifest'
+
+    let manifestLink = document.querySelector('link[rel="manifest"]') as HTMLLinkElement | null
+    if (!manifestLink) {
+      manifestLink = document.createElement('link')
+      manifestLink.rel = 'manifest'
+      document.head.appendChild(manifestLink)
+    }
+    if (manifestLink.getAttribute('href') !== targetManifestHref) {
+      manifestLink.setAttribute('href', targetManifestHref)
+    }
+
+    if ('serviceWorker' in navigator && process.env.NODE_ENV !== 'development') {
+      const swUrl =
+        hostFlavor !== 'public'
+          ? '/sw.js'
+          : activeFlavor === 'crm'
+            ? '/crm/sw.js'
+            : activeFlavor === 'admin'
+              ? '/admin/sw.js'
+              : activeFlavor === 'dashboard'
+                ? '/dashboard/sw.js'
+                : '/sw.js'
+
+      const swScope =
+        hostFlavor !== 'public'
+          ? '/'
+          : activeFlavor === 'public'
+            ? '/'
+            : `/${activeFlavor}`
+
+      navigator.serviceWorker
+        .register(swUrl, { scope: swScope })
+        .then((reg) => {
+          reg.onupdatefound = () => {
+            const installing = reg.installing
+            if (installing) {
+              installing.onstatechange = () => {
+                if (installing.state === 'installed' && navigator.serviceWorker.controller) {
+                  console.log('[PWA] New version ready:', swUrl)
+                }
+              }
+            }
+          }
+        })
+        .catch((err) => console.warn('[PWA SW] Registration failed:', err))
+    }
+  }, [pathname])
+
   const handleInstallClick = async () => {
-    // Proactively request background capabilities on install trigger
     if ('geolocation' in navigator) {
       navigator.geolocation.getCurrentPosition(
         (pos) => {
@@ -135,15 +203,19 @@ export function PWAController() {
       )
     }
 
-    if (!deferredPrompt) return
-    deferredPrompt.prompt()
-    const { outcome } = await deferredPrompt.userChoice
+    const promptEvent = deferredPromptRef.current
+    if (!promptEvent) {
+      setShowSeparateGuideModal(true)
+      return
+    }
+    promptEvent.prompt()
+    const { outcome } = await promptEvent.userChoice
     if (outcome === 'accepted') {
       setShowInstallBanner(false)
-      // Offer permissions setup after install acceptance if needed
       setShowPermissionsModal(true)
     }
-    setDeferredPrompt(null)
+    deferredPromptRef.current = null
+    setHasDeferredPrompt(false)
   }
 
   const dismissInstallBanner = () => {
@@ -156,11 +228,17 @@ export function PWAController() {
     localStorage.setItem('cpl_pwa_ios_dismissed', Date.now().toString())
   }
 
-  // Action: Request All Permissions (Location, Notifications, Storage)
+  const handleCopyDirectUrl = () => {
+    if (typeof window === 'undefined') return
+    const url = `${window.location.origin}${appConfig.defaultEntryPath}`
+    navigator.clipboard?.writeText(url).catch(() => {})
+    setCopiedUrl(true)
+    setTimeout(() => setCopiedUrl(false), 2000)
+  }
+
   const handleGrantAllPermissions = async () => {
     setIsRequestingPermissions(true)
 
-    // 1. Location Request
     if ('geolocation' in navigator) {
       try {
         await new Promise((resolve) => {
@@ -178,7 +256,6 @@ export function PWAController() {
       } catch (_) {}
     }
 
-    // 2. Notifications Request
     if ('Notification' in window && Notification.permission !== 'granted') {
       try {
         const perm = await Notification.requestPermission()
@@ -186,7 +263,6 @@ export function PWAController() {
       } catch (_) {}
     }
 
-    // 3. Persistent Storage Request
     if (navigator.storage && navigator.storage.persist) {
       try {
         const isPersisted = await navigator.storage.persist()
@@ -204,46 +280,25 @@ export function PWAController() {
     setShowPermissionsModal(false)
   }
 
-  // Hide install prompts on dedicated login pages
+  // Hide floating install banners on dedicated login pages or active CRM chat view on mobile
   if (pathname === '/crm/login' || pathname === '/admin/login' || pathname === '/login') {
     return null
   }
 
-  const pwaTitle = isCrmRoute
-    ? 'Choutuppal CRM App'
-    : isAdminRoute
-      ? 'Choutuppal Admin App'
-      : isDashboardRoute
-        ? 'My Choutuppal App'
-        : 'చౌటుప్పల్ యాప్'
-
-  const pwaBadge = isCrmRoute
-    ? 'CRM Only'
-    : isAdminRoute
-      ? 'Admin Only'
-      : isDashboardRoute
-        ? 'Dashboard'
-        : 'ఆఫీషియల్'
-
-  const pwaSubtitle = isCrmRoute
-    ? 'Install standalone CRM app • Direct Inbox & Leads'
-    : isAdminRoute
-      ? 'Install standalone Admin Portal • Approvals & CMS'
-      : isDashboardRoute
-        ? 'Install My Business App • Track Leads & Ads'
-        : 'మొబైల్‌లో ఇన్‌స్టాల్ చేసుకోండి • వేగంగా పనిచేస్తుంది'
+  const directAppUrl =
+    typeof window !== 'undefined' ? `${window.location.origin}${appConfig.defaultEntryPath}` : appConfig.defaultEntryPath
 
   return (
     <>
-      {/* 1. High-Converting Mobile Install Floating Banner (Android / Desktop Chrome) */}
-      {showInstallBanner && !isStandalone && (
+      {/* 1. Floating Install Banner */}
+      {showInstallBanner && !isStandalone && !pathname?.startsWith('/crm/inbox') && (
         <div className="fixed bottom-20 left-3 right-3 md:bottom-6 md:left-4 md:right-4 z-50 max-w-md mx-auto animate-in slide-in-from-bottom duration-300 print:hidden">
           <div className="bg-slate-950/95 backdrop-blur-md text-white rounded-2xl p-3.5 shadow-2xl border border-blue-500/30 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-11 h-11 rounded-xl bg-white p-1 shrink-0 shadow-md overflow-hidden">
                 <Image
-                  src="/icon-192.png"
-                  alt="Choutuppal App"
+                  src={appConfig.icon192}
+                  alt={appConfig.title}
                   width={44}
                   height={44}
                   className="w-full h-full object-contain"
@@ -252,7 +307,7 @@ export function PWAController() {
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
                   <h4 className="text-xs font-black tracking-tight text-white truncate">
-                    {pwaTitle}
+                    {appConfig.title}
                   </h4>
                   <span
                     className={`text-[9px] font-bold px-1.5 py-0.5 rounded shrink-0 ${
@@ -263,22 +318,24 @@ export function PWAController() {
                           : 'bg-amber-500 text-slate-950'
                     }`}
                   >
-                    {pwaBadge}
+                    {appConfig.badge}
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-300 truncate mt-0.5">
-                  {pwaSubtitle}
-                </p>
+                <p className="text-[11px] text-slate-300 truncate mt-0.5">{appConfig.subtitle}</p>
               </div>
             </div>
 
             <div className="flex items-center gap-1.5 shrink-0">
               <button
                 onClick={handleInstallClick}
-                className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-xs shadow-md shadow-blue-600/30 active:scale-95 transition-all flex items-center gap-1.5"
+                className={`px-3.5 py-2 rounded-xl text-white font-bold text-xs shadow-md active:scale-95 transition-all flex items-center gap-1.5 ${
+                  isCrmRoute
+                    ? 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-600/30'
+                    : 'bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 shadow-blue-600/30'
+                }`}
               >
                 <Download className="w-3.5 h-3.5" />
-                ఇన్‌స్టాల్
+                {isCrmRoute || isAdminRoute || isDashboardRoute ? 'Install' : 'ఇన్‌స్టాల్'}
               </button>
               <button
                 onClick={dismissInstallBanner}
@@ -292,7 +349,110 @@ export function PWAController() {
         </div>
       )}
 
-      {/* 2. iOS Safari Add to Home Screen Tip */}
+      {/* 2. Separate Home Screen App Guide Modal (Solves Android "Already Choutuppal App Installed") */}
+      {showSeparateGuideModal && (
+        <div
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowSeparateGuideModal(false)
+          }}
+          className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-in fade-in duration-200 print:hidden"
+        >
+          <div className="bg-white rounded-t-3xl sm:rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-200 p-1 shrink-0 overflow-hidden shadow-sm">
+                  <Image
+                    src={appConfig.icon192}
+                    alt={appConfig.title}
+                    width={48}
+                    height={48}
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <div>
+                  <h3 className="text-sm font-black text-slate-900">
+                    Install Separate {appConfig.title}
+                  </h3>
+                  <p className="text-[11px] text-slate-500 mt-0.5">
+                    Home screen par alag app icon kaise lagayein
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowSeparateGuideModal(false)}
+                className="p-1.5 text-slate-400 hover:text-slate-800 rounded-lg"
+                aria-label="Close"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {hasDeferredPrompt && (
+              <button
+                type="button"
+                onClick={handleInstallClick}
+                className="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm"
+              >
+                <Download className="w-4 h-4" />
+                Install {appConfig.title} Now
+              </button>
+            )}
+
+            <div className="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-[11px] text-amber-950 space-y-1 leading-relaxed">
+              <p className="font-bold">“Already Choutuppal App hai” kyun aata hai?</p>
+              <p>
+                Android Chrome ek hi domain par sirf 1 main WebAPK app allow karta hai. Jab <strong>Choutuppal App</strong> installed hota hai, toh browser <em>Install app</em> par usi ko open karta hai.
+              </p>
+            </div>
+
+            <div className="space-y-2.5 text-xs text-slate-700">
+              <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+                <p className="font-extrabold text-slate-900 flex items-center gap-1.5">
+                  <span className="w-5 h-5 rounded-full bg-emerald-600 text-white text-[10px] grid place-items-center font-black">1</span>
+                  Abhi Alag App Icon Banayein (Create Shortcut)
+                </p>
+                <p className="text-[11px] leading-relaxed">
+                  Chrome menu (<strong className="font-mono">⋮</strong>) dabayein → <strong>Add to home screen</strong> → <strong className="text-emerald-700">Create shortcut</strong> chunein (<em>Install</em> nahi). Isse <strong>{appConfig.title}</strong> alag badge icon ke saath Home Screen par direct khulega!
+                </p>
+              </div>
+
+              <div className="p-3 rounded-2xl bg-blue-50/70 border border-blue-200 space-y-1.5">
+                <p className="font-extrabold text-blue-950 flex items-center gap-1.5">
+                  <span className="w-5 h-5 rounded-full bg-blue-700 text-white text-[10px] grid place-items-center font-black">2</span>
+                  100% Alag Android APKs (Subdomain Ready)
+                </p>
+                <p className="text-[11px] text-blue-900 leading-relaxed">
+                  Vercel Domains me <code className="bg-white px-1 rounded">admin.</code>, <code className="bg-white px-1 rounded">crm.</code> aur <code className="bg-white px-1 rounded">my.</code> subdomain add karne par teeno ke alag-alag standalone APKs seedha install honge!
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 pt-1">
+              <div className="flex-1 bg-slate-100 border border-slate-200 rounded-xl px-3 py-2 text-[11px] font-mono text-slate-700 truncate">
+                {directAppUrl}
+              </div>
+              <button
+                type="button"
+                onClick={handleCopyDirectUrl}
+                className="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5 shrink-0"
+              >
+                {copiedUrl ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                {copiedUrl ? 'Copied' : 'Copy'}
+              </button>
+              <a
+                href={appConfig.defaultEntryPath}
+                className="p-2 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 shrink-0"
+                title="Open App URL"
+              >
+                <ExternalLink className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 3. iOS Safari Add to Home Screen Tip */}
       {showIOSPrompt && !isStandalone && (
         <div className="fixed bottom-20 left-3 right-3 md:bottom-6 md:left-4 md:right-4 z-50 max-w-sm mx-auto animate-in slide-in-from-bottom duration-300 print:hidden">
           <div className="bg-slate-900/95 backdrop-blur-md text-white rounded-2xl p-3.5 shadow-2xl border border-slate-700 text-xs flex items-start justify-between gap-3">
@@ -305,7 +465,7 @@ export function PWAController() {
                     : isAdminRoute
                       ? 'Install Choutuppal Admin on iPhone:'
                       : isDashboardRoute
-                        ? 'Install My Business App on iPhone:'
+                        ? 'Install My Choutuppal on iPhone:'
                         : 'ఐఫోన్‌లో యాప్ ఇన్‌స్టాల్ చేసుకోండి:'}
                 </p>
                 <p className="text-[11px] text-slate-300 mt-1 leading-relaxed">
@@ -329,7 +489,7 @@ export function PWAController() {
         </div>
       )}
 
-      {/* 3. Comprehensive Permissions & Offline Cache Onboarding Modal */}
+      {/* 4. Permissions & Offline Cache Modal */}
       {showPermissionsModal && (
         <div
           onClick={(e) => {
@@ -360,7 +520,6 @@ export function PWAController() {
             </div>
 
             <div className="space-y-3 pt-1">
-              {/* Permission 1: Location */}
               <div className="p-3 rounded-2xl border border-slate-100 bg-slate-50/50 flex items-start gap-3">
                 <div className="w-8 h-8 rounded-xl bg-blue-100/70 text-blue-700 grid place-items-center shrink-0 mt-0.5">
                   <MapPin className="w-4 h-4" />
@@ -376,7 +535,6 @@ export function PWAController() {
                 </div>
               </div>
 
-              {/* Permission 2: Notifications */}
               <div className="p-3 rounded-2xl border border-slate-100 bg-slate-50/50 flex items-start gap-3">
                 <div className="w-8 h-8 rounded-xl bg-amber-100/70 text-amber-700 grid place-items-center shrink-0 mt-0.5">
                   <Bell className="w-4 h-4" />
@@ -392,7 +550,6 @@ export function PWAController() {
                 </div>
               </div>
 
-              {/* Permission 3: Storage & Offline Cache */}
               <div className="p-3 rounded-2xl border border-slate-100 bg-slate-50/50 flex items-start gap-3">
                 <div className="w-8 h-8 rounded-xl bg-emerald-100/70 text-emerald-700 grid place-items-center shrink-0 mt-0.5">
                   <HardDrive className="w-4 h-4" />
@@ -400,7 +557,7 @@ export function PWAController() {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between">
                     <p className="text-xs font-bold text-slate-900">ఆఫ్‌లైన్ క్యాష్ & డేటా ఆదా (Offline Save)</p>
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                    {storageGranted && <CheckCircle2 className="w-4 h-4 text-emerald-600" />}
                   </div>
                   <p className="text-[11px] text-slate-600 mt-0.5 leading-relaxed">
                     ఒకసారి బ్రౌజ్ చేసిన ఫోటోలు మీ ఫోన్‌లో సేవ్ అవుతాయి. నెట్ లేకపోయినా యాప్ పనిచేస్తుంది!

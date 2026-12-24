@@ -32,7 +32,7 @@ export function SiteFooter({ tenant = DEFAULT_TENANT }: SiteFooterProps) {
   const waLinkNumber = waDigitsOnly.length === 10 ? `91${waDigitsOnly}` : waDigitsOnly || '919494348175'
   const displayWa = formatPhoneNumber(rawWa)
 
-  if (pathname.startsWith('/admin') || pathname.startsWith('/crm') || pathname.startsWith('/franchise') || isFranchiseSubdomain) return null
+  if (pathname.startsWith('/admin') || pathname.startsWith('/crm') || pathname.startsWith('/dashboard') || pathname.startsWith('/franchise') || isFranchiseSubdomain) return null
 
   return (
     <footer

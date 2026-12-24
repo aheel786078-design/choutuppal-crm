@@ -6,6 +6,13 @@ export const metadata: Metadata = {
   description: 'Standalone Merchant & User Dashboard — Manage listings, WhatsApp leads & 24h stories.',
   manifest: '/dashboard/manifest.webmanifest',
   applicationName: 'My Choutuppal',
+  icons: {
+    icon: [
+      { url: '/pwa-icons/dashboard-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/pwa-icons/dashboard-512.png', sizes: '512x512', type: 'image/png' },
+    ],
+    apple: [{ url: '/pwa-icons/dashboard-192.png', sizes: '192x192', type: 'image/png' }],
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',

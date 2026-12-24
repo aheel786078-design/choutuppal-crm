@@ -11,7 +11,7 @@ interface WhatsAppFloatProps {
 export function WhatsAppFloat({ tenant = DEFAULT_TENANT }: WhatsAppFloatProps) {
   const pathname = usePathname()
 
-  if (pathname.startsWith('/admin') || pathname.startsWith('/crm') || pathname.startsWith('/franchise')) return null
+  if (pathname.startsWith('/admin') || pathname.startsWith('/crm') || pathname.startsWith('/dashboard') || pathname.startsWith('/franchise')) return null
 
   const rawPhone = (tenant.whatsappNumber || tenant.adminPhone || '9494348175').replace(/\D/g, '')
   const waPhone = rawPhone.length === 10 ? `91${rawPhone}` : rawPhone || '919494348175'

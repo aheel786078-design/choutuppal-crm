@@ -155,7 +155,7 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
   }
 
   return (
-    <div className="bg-slate-50 text-slate-900 pb-6 selection:bg-blue-600 selection:text-white">
+    <div className="min-h-screen bg-slate-50 text-slate-900 pb-20 md:pb-8 selection:bg-blue-600 selection:text-white">
       {/* 1. TOP HEADER & GREETING */}
       <div className="bg-white border-b border-slate-200/80 shadow-sm">
         <div className="max-w-7xl mx-auto px-3 py-4 sm:px-6 lg:px-8 sm:py-6">
@@ -932,6 +932,50 @@ export function UserDashboardView({ user, listings = [], allListings = [], stori
           </div>
         )}
       </div>
+
+      {/* Standalone Mobile Bottom App Bar (Merchant PWA) */}
+      <nav
+        aria-label="Merchant App Navigation"
+        className="fixed bottom-0 left-0 right-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur-md md:hidden shadow-lg"
+        style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+      >
+        <div className="grid grid-cols-5 h-16 items-center px-1">
+          {[
+            { id: 'overview' as TabType, label: 'Home', icon: LayoutDashboard },
+            { id: 'listings' as TabType, label: 'Listings', icon: Store },
+            { id: 'stories' as TabType, label: 'Stories', icon: Flame },
+            { id: 'profile' as TabType, label: 'Account', icon: UserIcon },
+          ].map((item) => {
+            const Icon = item.icon
+            const active = activeTab === item.id
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  setActiveTab(item.id)
+                  window.scrollTo({ top: 0, behavior: 'smooth' })
+                }}
+                className="flex flex-col items-center justify-center gap-0.5 py-1.5"
+              >
+                <Icon
+                  className={`w-5 h-5 transition-colors ${active ? 'text-blue-700 stroke-[2.4]' : 'text-slate-500'}`}
+                />
+                <span className={`text-[10px] font-bold leading-none ${active ? 'text-blue-700' : 'text-slate-500'}`}>
+                  {item.label}
+                </span>
+              </button>
+            )
+          })}
+          <Link
+            href="/"
+            className="flex flex-col items-center justify-center gap-0.5 py-1.5 text-slate-500 hover:text-blue-700"
+          >
+            <ExternalLink className="w-5 h-5" />
+            <span className="text-[10px] font-bold leading-none">Site</span>
+          </Link>
+        </div>
+      </nav>
     </div>
   )
 }

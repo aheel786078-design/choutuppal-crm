@@ -13,6 +13,13 @@ export const metadata: Metadata = {
   description: 'Dedicated Mobile & Desktop WhatsApp CRM Workspace — Live Inbox, Leads, Tasks & Flows.',
   manifest: '/crm/manifest.webmanifest',
   applicationName: 'Choutuppal CRM',
+  icons: {
+    icon: [
+      { url: '/pwa-icons/crm-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/pwa-icons/crm-512.png', sizes: '512x512', type: 'image/png' },
+    ],
+    apple: [{ url: '/pwa-icons/crm-192.png', sizes: '192x192', type: 'image/png' }],
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
@@ -21,7 +28,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#059669',
+  themeColor: '#008069',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
