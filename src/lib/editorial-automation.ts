@@ -9,6 +9,8 @@ import {
   stripHtmlTags,
 } from './blog-utils'
 import { isStockFallbackImage, pickTopicNewsImage } from './news-images'
+import { buildNewsSyndicationPayload, syndicatePublishedContent } from './social-syndication'
+import { enqueueBackgroundJob } from './job-queue'
 
 const DAILY_NEWS_COOLDOWN_MS = 20 * 60 * 60 * 1000 // 20 hours
 const WEEKLY_BLOG_COOLDOWN_MS = 6.5 * 24 * 60 * 60 * 1000 // ~Once per week
@@ -874,6 +876,15 @@ export async function runDailyNewsAutomation(
   saveStore(store)
   await persistEditorialToSupabase(store)
 
+  if (cfg.dailyNewsAutoPublish && createdPosts.length > 0) {
+    for (const post of createdPosts) {
+      void enqueueBackgroundJob({
+        type: 'social:syndicate_daily_news',
+        fallbackTask: async () => syndicatePublishedContent(buildNewsSyndicationPayload(post), store),
+      })
+    }
+  }
+
   return {
     ran: true,
     addedCount: createdPosts.length,
@@ -933,6 +944,13 @@ export async function runWeeklyBlogAutomation(
   store.settings.weeklyBlogLastStatus = statusMsg
   saveStore(store)
   await persistEditorialToSupabase(store)
+
+  if (cfg.weeklyBlogAutoPublish) {
+    void enqueueBackgroundJob({
+      type: 'social:syndicate_weekly_blog',
+      fallbackTask: async () => syndicatePublishedContent(buildNewsSyndicationPayload(created), store),
+    })
+  }
 
   return {
     ran: true,

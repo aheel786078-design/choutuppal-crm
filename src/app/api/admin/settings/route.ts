@@ -4,6 +4,7 @@ import { requireSuperAdmin } from '@/lib/auth-server'
 import { getBaseUrl } from '@/lib/utils'
 import { getSupabaseAdminClient } from '@/lib/supabase'
 import { restoreInstagramSettingsFromSupabase } from '@/lib/instagram-reels'
+import { persistSocialSettingsToSupabase, restoreSocialSettingsFromSupabase } from '@/lib/social-syndication'
 
 export const dynamic = 'force-dynamic'
 
@@ -51,6 +52,7 @@ export async function GET(req: Request) {
 
     const settings = store.settings
     await restoreInstagramSettingsFromSupabase(store)
+    await restoreSocialSettingsFromSupabase(store)
     const token = settings.whatsappToken || ''
     const maskedToken = token.length > 8
       ? `${token.slice(0, 4)}...${token.slice(-4)}`
@@ -60,6 +62,16 @@ export async function GET(req: Request) {
     const maskedInstagramToken = igToken.length > 8
       ? `${igToken.slice(0, 4)}...${igToken.slice(-4)}`
       : (igToken ? '********' : '')
+
+    const fbToken = settings.facebookPageAccessToken || process.env.FACEBOOK_PAGE_ACCESS_TOKEN || ''
+    const maskedFbToken = fbToken.length > 8
+      ? `${fbToken.slice(0, 4)}...${fbToken.slice(-4)}`
+      : (fbToken ? '********' : '')
+
+    const tgToken = settings.telegramBotToken || process.env.TELEGRAM_BOT_TOKEN || ''
+    const maskedTgToken = tgToken.length > 8
+      ? `${tgToken.slice(0, 4)}...${tgToken.slice(-4)}`
+      : (tgToken ? '********' : '')
 
     // 2. Fetch recent WhatsApp activity from Supabase (persistent across all serverless containers)
     let recentActivity: Array<{
@@ -135,6 +147,23 @@ export async function GET(req: Request) {
         crmLeadScoreWarmThreshold: Number(settings.crmLeadScoreWarmThreshold) || 40,
         crmDefaultFollowupHours: Number(settings.crmDefaultFollowupHours) || 24,
         crmWorkingHoursText: settings.crmWorkingHoursText || '9:00 AM - 8:00 PM IST',
+        // Zero-Risk Social Auto-Publish & Telegram Bridge
+        socialAutoPublishEnabled: Boolean(settings.socialAutoPublishEnabled),
+        socialAutoPublishNews: settings.socialAutoPublishNews !== false,
+        socialAutoPublishBlogs: settings.socialAutoPublishBlogs !== false,
+        socialAutoPublishListings: settings.socialAutoPublishListings !== false,
+        facebookPageId: settings.facebookPageId || process.env.FACEBOOK_PAGE_ID || '',
+        hasFacebookToken: Boolean(fbToken),
+        maskedFacebookToken: maskedFbToken,
+        instagramPublishEnabled: Boolean(settings.instagramPublishEnabled),
+        whatsappChannelForwardEnabled: settings.whatsappChannelForwardEnabled !== false,
+        whatsappForwardPhone: settings.whatsappForwardPhone || process.env.WHATSAPP_FORWARD_PHONE || '9441348175',
+        hasTelegramToken: Boolean(tgToken),
+        maskedTelegramToken: maskedTgToken,
+        telegramChannelUsername: settings.telegramChannelUsername || process.env.TELEGRAM_CHANNEL_USERNAME || '',
+        telegramAutoPublishToSite: settings.telegramAutoPublishToSite !== false,
+        telegramWebhookUrl: `${getBaseUrl()}/api/webhooks/telegram`,
+        socialPublishLogs: settings.socialPublishLogs || [],
       },
       webhookCallbackUrl: `${getBaseUrl()}/api/whatsapp/webhook`,
       recentActivity,
@@ -224,7 +253,45 @@ export async function POST(req: Request) {
       store.settings.crmWorkingHoursText = body.crmWorkingHoursText.trim() || '9:00 AM - 8:00 PM IST'
     }
 
+    if (typeof body.socialAutoPublishEnabled === 'boolean') {
+      store.settings.socialAutoPublishEnabled = body.socialAutoPublishEnabled
+    }
+    if (typeof body.socialAutoPublishNews === 'boolean') {
+      store.settings.socialAutoPublishNews = body.socialAutoPublishNews
+    }
+    if (typeof body.socialAutoPublishBlogs === 'boolean') {
+      store.settings.socialAutoPublishBlogs = body.socialAutoPublishBlogs
+    }
+    if (typeof body.socialAutoPublishListings === 'boolean') {
+      store.settings.socialAutoPublishListings = body.socialAutoPublishListings
+    }
+    if (typeof body.facebookPageId === 'string') {
+      store.settings.facebookPageId = body.facebookPageId.trim()
+    }
+    if (body.facebookPageAccessToken && !body.facebookPageAccessToken.includes('...') && !body.facebookPageAccessToken.startsWith('****')) {
+      store.settings.facebookPageAccessToken = body.facebookPageAccessToken.trim()
+    }
+    if (typeof body.instagramPublishEnabled === 'boolean') {
+      store.settings.instagramPublishEnabled = body.instagramPublishEnabled
+    }
+    if (typeof body.whatsappChannelForwardEnabled === 'boolean') {
+      store.settings.whatsappChannelForwardEnabled = body.whatsappChannelForwardEnabled
+    }
+    if (typeof body.whatsappForwardPhone === 'string') {
+      store.settings.whatsappForwardPhone = body.whatsappForwardPhone.replace(/\D/g, '')
+    }
+    if (body.telegramBotToken && !body.telegramBotToken.includes('...') && !body.telegramBotToken.startsWith('****')) {
+      store.settings.telegramBotToken = body.telegramBotToken.trim()
+    }
+    if (typeof body.telegramChannelUsername === 'string') {
+      store.settings.telegramChannelUsername = body.telegramChannelUsername.trim().replace(/^@+/, '')
+    }
+    if (typeof body.telegramAutoPublishToSite === 'boolean') {
+      store.settings.telegramAutoPublishToSite = body.telegramAutoPublishToSite
+    }
+
     saveStore(store)
+    await persistSocialSettingsToSupabase(store)
 
     // Persist settings to Supabase territory_choutuppal branding so they survive serverless restarts
     const supabase = getSupabaseAdminClient()

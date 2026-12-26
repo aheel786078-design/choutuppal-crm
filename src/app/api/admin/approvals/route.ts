@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server'
 import { loadStore, saveStore, syncListingToCrm, generateMagicToken, FLAGSHIP_TERRITORY_ID, logAuditEvent } from '@/lib/store'
 import type { ApprovalItem, Listing, Territory, Franchise, TerritoryDomain } from '@/lib/types'
 import { requireAuth, requireTerritoryAccess, requireSuperAdmin } from '@/lib/auth-server'
+import { buildListingSyndicationPayload, syndicatePublishedContent } from '@/lib/social-syndication'
+import { enqueueBackgroundJob } from '@/lib/job-queue'
 
 export const dynamic = 'force-dynamic'
 
@@ -137,6 +139,11 @@ export async function POST(req: Request) {
           action: 'LISTING_APPROVED',
           details: `Approved listing "${d.title}" in territory ${itemTerritoryId}`,
           metadata: { listingId: newListing.id, title: d.title },
+        })
+
+        void enqueueBackgroundJob({
+          type: 'social:syndicate_listing',
+          fallbackTask: async () => syndicatePublishedContent(buildListingSyndicationPayload(newListing), store),
         })
       } else if (item.type === 'LISTING_EDIT') {
         const listingId = item.data?.listingId || item.data?.id

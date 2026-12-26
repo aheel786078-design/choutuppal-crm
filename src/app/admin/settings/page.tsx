@@ -88,6 +88,24 @@ export default function SettingsAdminPage() {
   const [syncingIg, setSyncingIg] = useState(false)
   const [igSyncStatus, setIgSyncStatus] = useState<{ ok: boolean; message: string } | null>(null)
 
+  // Zero-Risk Social Auto-Publish & Telegram Bridge State
+  const [socialAutoPublish, setSocialAutoPublish] = useState(false)
+  const [socialPublishNews, setSocialPublishNews] = useState(true)
+  const [socialPublishBlogs, setSocialPublishBlogs] = useState(true)
+  const [socialPublishListings, setSocialPublishListings] = useState(true)
+  const [fbPageId, setFbPageId] = useState('')
+  const [fbPageToken, setFbPageToken] = useState('')
+  const [igPublishEnabled, setIgPublishEnabled] = useState(false)
+  const [waForwardEnabled, setWaForwardEnabled] = useState(true)
+  const [waForwardPhone, setWaForwardPhone] = useState('9441348175')
+  const [tgBotToken, setTgBotToken] = useState('')
+  const [tgChannelUsername, setTgChannelUsername] = useState('')
+  const [tgAutoPublishSite, setTgAutoPublishSite] = useState(true)
+  const [tgWebhookUrl, setTgWebhookUrl] = useState('')
+  const [socialLogs, setSocialLogs] = useState<any[]>([])
+  const [socialBusy, setSocialBusy] = useState(false)
+  const [socialActionMsg, setSocialActionMsg] = useState<{ ok: boolean; text: string } | null>(null)
+
   const handleRegisterPhone = async () => {
     setRegisteringPhone(true)
     setRegisterMsg(null)
@@ -137,6 +155,20 @@ export default function SettingsAdminPage() {
         setIgLastSyncedAt(data.settings.instagramLastSyncedAt || '')
         setIgSyncError(data.settings.instagramSyncError || '')
         setHasIgToken(Boolean(data.settings.hasInstagramToken))
+        setSocialAutoPublish(Boolean(data.settings.socialAutoPublishEnabled))
+        setSocialPublishNews(data.settings.socialAutoPublishNews !== false)
+        setSocialPublishBlogs(data.settings.socialAutoPublishBlogs !== false)
+        setSocialPublishListings(data.settings.socialAutoPublishListings !== false)
+        setFbPageId(data.settings.facebookPageId || '')
+        setFbPageToken(data.settings.maskedFacebookToken || '')
+        setIgPublishEnabled(Boolean(data.settings.instagramPublishEnabled))
+        setWaForwardEnabled(data.settings.whatsappChannelForwardEnabled !== false)
+        setWaForwardPhone(data.settings.whatsappForwardPhone || '9441348175')
+        setTgBotToken(data.settings.maskedTelegramToken || '')
+        setTgChannelUsername(data.settings.telegramChannelUsername || '')
+        setTgAutoPublishSite(data.settings.telegramAutoPublishToSite !== false)
+        setTgWebhookUrl(data.settings.telegramWebhookUrl || '')
+        setSocialLogs(data.settings.socialPublishLogs || [])
         if (data.webhookCallbackUrl) {
           setWebhookUrl(data.webhookCallbackUrl.replace(/\s+/g, ''))
         }
@@ -178,6 +210,18 @@ export default function SettingsAdminPage() {
           instagramUserId: igUserId,
           instagramAccessToken: igToken,
           instagramAutoSync: igAutoSync,
+          socialAutoPublishEnabled: socialAutoPublish,
+          socialAutoPublishNews: socialPublishNews,
+          socialAutoPublishBlogs: socialPublishBlogs,
+          socialAutoPublishListings: socialPublishListings,
+          facebookPageId: fbPageId,
+          facebookPageAccessToken: fbPageToken,
+          instagramPublishEnabled: igPublishEnabled,
+          whatsappChannelForwardEnabled: waForwardEnabled,
+          whatsappForwardPhone: waForwardPhone,
+          telegramBotToken: tgBotToken,
+          telegramChannelUsername: tgChannelUsername,
+          telegramAutoPublishToSite: tgAutoPublishSite,
         }),
       })
 
@@ -208,6 +252,18 @@ export default function SettingsAdminPage() {
           instagramUserId: igUserId,
           instagramAccessToken: igToken,
           instagramAutoSync: igAutoSync,
+          socialAutoPublishEnabled: socialAutoPublish,
+          socialAutoPublishNews: socialPublishNews,
+          socialAutoPublishBlogs: socialPublishBlogs,
+          socialAutoPublishListings: socialPublishListings,
+          facebookPageId: fbPageId,
+          facebookPageAccessToken: fbPageToken,
+          instagramPublishEnabled: igPublishEnabled,
+          whatsappChannelForwardEnabled: waForwardEnabled,
+          whatsappForwardPhone: waForwardPhone,
+          telegramBotToken: tgBotToken,
+          telegramChannelUsername: tgChannelUsername,
+          telegramAutoPublishToSite: tgAutoPublishSite,
         }),
       })
       const data = await res.json()
@@ -671,6 +727,237 @@ export default function SettingsAdminPage() {
             <p>2. In Meta Developer App → Instagram API with Instagram Login (or Facebook Login), generate a Long-Lived Access Token with <code className="text-slate-800">instagram_basic</code> / <code className="text-slate-800">instagram_business_basic</code> permission.</p>
             <p>3. Paste the token above and click <strong>Save &amp; Sync Instagram Reels</strong> (or set <code className="text-slate-800">INSTAGRAM_ACCESS_TOKEN</code> in Vercel environment variables).</p>
           </div>
+        </div>
+
+        {/* 1C. ZERO-RISK SOCIAL AUTO-PUBLISH & TELEGRAM BRIDGE HUB */}
+        <div id="social" className="bg-white border border-slate-200/80 rounded-2xl p-6 space-y-5 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div className="flex items-center gap-2.5">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-emerald-600 text-white grid place-items-center shadow-sm">
+                <Send className="w-4 h-4" />
+              </div>
+              <div>
+                <h3 className="font-bold text-sm text-slate-900">
+                  Zero-Risk Auto-Publish Hub (Facebook + Instagram + Telegram → WhatsApp Forward)
+                </h3>
+                <p className="text-[11px] text-slate-500">
+                  Auto-post new News, Blogs &amp; Approved Listings safely without WhatsApp ban risk.
+                </p>
+              </div>
+            </div>
+            <label className="inline-flex items-center gap-2 text-xs font-bold text-slate-800 cursor-pointer bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
+              <input
+                type="checkbox"
+                checked={socialAutoPublish}
+                onChange={(e) => setSocialAutoPublish(e.target.checked)}
+                className="rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+              />
+              <span>Enable Master Auto-Publish</span>
+            </label>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <label className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+              <input type="checkbox" checked={socialPublishNews} onChange={(e) => setSocialPublishNews(e.target.checked)} />
+              <span className="font-semibold">Auto-Post News</span>
+            </label>
+            <label className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+              <input type="checkbox" checked={socialPublishBlogs} onChange={(e) => setSocialPublishBlogs(e.target.checked)} />
+              <span className="font-semibold">Auto-Post Blogs</span>
+            </label>
+            <label className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+              <input type="checkbox" checked={socialPublishListings} onChange={(e) => setSocialPublishListings(e.target.checked)} />
+              <span className="font-semibold">Auto-Post Listings</span>
+            </label>
+            <label className="flex items-center gap-2 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 cursor-pointer">
+              <input type="checkbox" checked={igPublishEnabled} onChange={(e) => setIgPublishEnabled(e.target.checked)} />
+              <span className="font-semibold text-emerald-900">Publish to IG Feed</span>
+            </label>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div className="space-y-1.5">
+              <label className="block font-bold text-slate-700">Facebook Page ID</label>
+              <input
+                type="text"
+                value={fbPageId}
+                onChange={(e) => setFbPageId(e.target.value)}
+                placeholder="e.g. 123456789012345"
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-mono text-slate-900 outline-none focus:border-blue-500"
+              />
+            </div>
+            <div className="space-y-1.5">
+              <label className="block font-bold text-slate-700">Facebook Page Access Token</label>
+              <input
+                type="password"
+                value={fbPageToken}
+                onChange={(e) => setFbPageToken(e.target.value)}
+                placeholder="EAAG... (Page token with pages_manage_posts)"
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-mono text-slate-900 outline-none focus:border-blue-500"
+              />
+            </div>
+            <div className="space-y-1.5">
+              <label className="block font-bold text-slate-700">WhatsApp 1-Tap Channel Forward Phone (Zero Ban Risk)</label>
+              <div className="flex items-center gap-2">
+                <input
+                  type="tel"
+                  value={waForwardPhone}
+                  onChange={(e) => setWaForwardPhone(e.target.value)}
+                  placeholder="9441348175"
+                  className="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-mono text-slate-900 outline-none focus:border-emerald-500"
+                />
+                <label className="inline-flex items-center gap-1.5 font-semibold text-slate-700 shrink-0">
+                  <input
+                    type="checkbox"
+                    checked={waForwardEnabled}
+                    onChange={(e) => setWaForwardEnabled(e.target.checked)}
+                  />
+                  <span>Active</span>
+                </label>
+              </div>
+            </div>
+            <div className="space-y-1.5">
+              <label className="block font-bold text-slate-700">RSS 2.0 Feed (Make.com / Zapier Ready)</label>
+              <div className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-mono text-blue-700 truncate">
+                https://choutuppal.in/rss.xml
+              </div>
+            </div>
+          </div>
+
+          {/* Telegram Channel -> App + FB + Insta + WA Forward Bridge */}
+          <div className="p-4 rounded-2xl bg-sky-50/70 border border-sky-200 space-y-3 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 className="font-extrabold text-sky-950">Telegram Channel Bridge (@BotFather Webhook)</h4>
+                <p className="text-[11px] text-sky-800">
+                  Add your bot as Admin in your Telegram Channel — posts auto-sync to Choutuppal.in, Facebook, Instagram &amp; WhatsApp Ready-to-Forward!
+                </p>
+              </div>
+              <label className="inline-flex items-center gap-1.5 font-bold text-sky-900 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={tgAutoPublishSite}
+                  onChange={(e) => setTgAutoPublishSite(e.target.checked)}
+                />
+                <span>Auto-Publish to Site</span>
+              </label>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <input
+                type="password"
+                value={tgBotToken}
+                onChange={(e) => setTgBotToken(e.target.value)}
+                placeholder="Telegram Bot Token (123456:ABC-DEF...)"
+                className="bg-white border border-sky-200 rounded-xl px-3 py-2 font-mono text-slate-900 outline-none focus:border-sky-500"
+              />
+              <input
+                type="text"
+                value={tgChannelUsername}
+                onChange={(e) => setTgChannelUsername(e.target.value)}
+                placeholder="Allowed Channel @username or Chat ID (optional)"
+                className="bg-white border border-sky-200 rounded-xl px-3 py-2 font-mono text-slate-900 outline-none focus:border-sky-500"
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                disabled={socialBusy}
+                onClick={async () => {
+                  setSocialBusy(true)
+                  setSocialActionMsg(null)
+                  try {
+                    const res = await fetch('/api/admin/social-syndicate', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({ action: 'register_telegram_webhook', telegramBotToken: tgBotToken }),
+                    })
+                    const data = await res.json()
+                    setSocialActionMsg({ ok: Boolean(data.success), text: data.message || data.error })
+                  } catch (e: any) {
+                    setSocialActionMsg({ ok: false, text: e?.message || 'Network error' })
+                  } finally {
+                    setSocialBusy(false)
+                  }
+                }}
+                className="px-4 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold text-xs disabled:opacity-50"
+              >
+                {socialBusy ? 'Working...' : '1-Click Connect Telegram Webhook'}
+              </button>
+
+              <button
+                type="button"
+                disabled={socialBusy}
+                onClick={async () => {
+                  setSocialBusy(true)
+                  setSocialActionMsg(null)
+                  try {
+                    const res = await fetch('/api/admin/social-syndicate', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({ action: 'test_forward_card' }),
+                    })
+                    const data = await res.json()
+                    if (Array.isArray(data.logs)) setSocialLogs(data.logs)
+                    setSocialActionMsg({ ok: Boolean(data.success), text: data.message || data.error })
+                  } catch (e: any) {
+                    setSocialActionMsg({ ok: false, text: e?.message || 'Network error' })
+                  } finally {
+                    setSocialBusy(false)
+                  }
+                }}
+                className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs disabled:opacity-50"
+              >
+                Send Test WhatsApp Forward Card
+              </button>
+
+              {tgWebhookUrl && (
+                <span className="text-[10px] font-mono text-sky-800 truncate">
+                  Webhook: {tgWebhookUrl}
+                </span>
+              )}
+            </div>
+
+            {socialActionMsg && (
+              <div
+                className={`p-2.5 rounded-xl border text-xs font-medium ${
+                  socialActionMsg.ok
+                    ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                    : 'bg-red-50 border-red-200 text-red-800'
+                }`}
+              >
+                {socialActionMsg.text}
+              </div>
+            )}
+          </div>
+
+          {socialLogs.length > 0 && (
+            <div className="space-y-2">
+              <h4 className="text-xs font-bold text-slate-800">Recent Social Auto-Publish Log</h4>
+              <div className="divide-y divide-slate-100 rounded-xl border border-slate-200 overflow-hidden text-[11px]">
+                {socialLogs.slice(0, 6).map((log) => (
+                  <div key={log.id} className="p-2.5 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
+                    <div className="min-w-0 flex-1">
+                      <span className="uppercase font-extrabold text-[9px] px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 mr-1.5">
+                        {log.contentType}
+                      </span>
+                      <span className="font-semibold text-slate-900 truncate">{log.title}</span>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5 font-mono text-[10px]">
+                      <span className="px-1.5 py-0.5 rounded bg-white border border-slate-200">FB: {log.fbStatus}</span>
+                      <span className="px-1.5 py-0.5 rounded bg-white border border-slate-200">IG: {log.igStatus}</span>
+                      <span className="px-1.5 py-0.5 rounded bg-white border border-slate-200">WA: {log.waStatus}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <p className="text-[11px] text-slate-500">
+            Note: Click <strong>Save Settings</strong> above after editing Facebook Page / Telegram / Forward Phone fields.
+          </p>
         </div>
 
         {/* 2. TEST API CONNECTION & LIVE DIAGNOSTICS */}

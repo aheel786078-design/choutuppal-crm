@@ -518,7 +518,7 @@ export interface NewsItem {
   // Automated Daily News & Weekly Blog fields
   sourceUrl?: string
   sourceName?: string
-  automationSource?: 'manual' | 'daily_news_auto' | 'weekly_blog_auto'
+  automationSource?: 'manual' | 'daily_news_auto' | 'weekly_blog_auto' | 'telegram_channel'
 }
 
 export interface ShortItem {
@@ -942,6 +942,30 @@ export interface AdminDataStore {
     crmLeadScoreWarmThreshold?: number
     crmDefaultFollowupHours?: number
     crmWorkingHoursText?: string
+    // Zero-Risk Social Auto-Publish & Telegram Bridge
+    socialAutoPublishEnabled?: boolean
+    socialAutoPublishNews?: boolean
+    socialAutoPublishBlogs?: boolean
+    socialAutoPublishListings?: boolean
+    facebookPageId?: string
+    facebookPageAccessToken?: string
+    instagramPublishEnabled?: boolean
+    whatsappChannelForwardEnabled?: boolean
+    whatsappForwardPhone?: string
+    telegramBotToken?: string
+    telegramChannelUsername?: string
+    telegramAutoPublishToSite?: boolean
+    telegramWebhookSecret?: string
+    socialPublishLogs?: Array<{
+      id: string
+      contentType: 'news' | 'blog' | 'listing' | 'telegram'
+      title: string
+      url: string
+      fbStatus: string
+      igStatus: string
+      waStatus: string
+      createdAt: string
+    }>
   }
 }
 

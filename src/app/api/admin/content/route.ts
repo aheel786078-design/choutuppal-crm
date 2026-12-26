@@ -9,6 +9,8 @@ import {
   estimateReadingTime,
 } from '@/lib/blog-utils'
 import { restoreEditorialFromSupabase } from '@/lib/editorial-automation'
+import { buildNewsSyndicationPayload, syndicatePublishedContent } from '@/lib/social-syndication'
+import { enqueueBackgroundJob } from '@/lib/job-queue'
 
 export const dynamic = 'force-dynamic'
 
@@ -363,6 +365,15 @@ export async function POST(req: Request) {
               updatedAt: new Date().toISOString(),
             }
       saveStore(store)
+      if (type === 'news' && item.isPublished) {
+        const updatedItem = list[existingIdx]
+        if (updatedItem && !existingItem?.isPublished) {
+          void enqueueBackgroundJob({
+            type: 'social:syndicate_news_update',
+            fallbackTask: async () => syndicatePublishedContent(buildNewsSyndicationPayload(updatedItem), store),
+          })
+        }
+      }
       return NextResponse.json({
         success: true,
         message: 'Updated successfully',
@@ -380,6 +391,12 @@ export async function POST(req: Request) {
       const newItem = type === 'news' ? normalizeNewsItem(rawNew) : rawNew
       list.unshift(newItem)
       saveStore(store)
+      if (type === 'news' && newItem.isPublished) {
+        void enqueueBackgroundJob({
+          type: 'social:syndicate_news_create',
+          fallbackTask: async () => syndicatePublishedContent(buildNewsSyndicationPayload(newItem), store),
+        })
+      }
       return NextResponse.json({
         success: true,
         message: 'Created successfully',
