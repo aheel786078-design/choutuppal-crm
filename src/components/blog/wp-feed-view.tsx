@@ -24,6 +24,7 @@ import type { NewsItem } from '@/lib/types'
 import { getPostType, getPostUrl } from '@/lib/blog-utils'
 import { pickTopicNewsImage } from '@/lib/news-images'
 import { sanitizeImageUrl } from '@/lib/utils'
+import { useDebounce } from '@/hooks/use-debounce'
 
 interface WpFeedViewProps {
   posts: NewsItem[]
@@ -42,6 +43,7 @@ export function WpFeedView({
 }: WpFeedViewProps) {
   const [scope, setScope] = useState<'all' | 'news' | 'blog'>(mode)
   const [searchQuery, setSearchQuery] = useState(initialQuery)
+  const debouncedSearch = useDebounce(searchQuery, 250)
   const [selectedCategory, setSelectedCategory] = useState(initialCategory)
   const [selectedTag, setSelectedTag] = useState(initialTag)
   const [failedImages, setFailedImages] = useState<Record<string, string>>({})
@@ -94,7 +96,7 @@ export function WpFeedView({
   }, [posts])
 
   const filteredPosts = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase()
+    const q = debouncedSearch.trim().toLowerCase()
     return scopedPosts.filter((p) => {
       if (selectedCategory !== 'All' && (p.category || 'Local News') !== selectedCategory) {
         return false
@@ -109,7 +111,7 @@ export function WpFeedView({
       }
       return true
     })
-  }, [scopedPosts, selectedCategory, selectedTag, searchQuery])
+  }, [scopedPosts, selectedCategory, selectedTag, debouncedSearch])
 
   const hasActiveFilters = Boolean(searchQuery.trim() || selectedCategory !== 'All' || selectedTag)
   const featuredPost = !hasActiveFilters && filteredPosts.length > 0 ? filteredPosts[0] : null

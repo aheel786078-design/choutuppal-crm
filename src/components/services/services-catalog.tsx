@@ -25,6 +25,7 @@ import {
   ShieldAlert,
 } from 'lucide-react'
 import { sanitizeImageUrl } from '@/lib/utils'
+import { useDebounce } from '@/hooks/use-debounce'
 import {
   WHATSAPP_BOT_NUMBER,
   getTaxiBookingWhatsAppUrl,
@@ -209,6 +210,7 @@ const FALLBACK_SERVICE_IMAGE =
 export function ServicesCatalog({ initialStoreListings }: ServicesCatalogProps) {
   const [activeCategory, setActiveCategory] = useState<string>('all')
   const [searchQuery, setSearchQuery] = useState<string>('')
+  const debouncedSearch = useDebounce(searchQuery, 250)
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({})
 
   // Map store listings into uniform ServiceItem structure
@@ -264,7 +266,7 @@ export function ServicesCatalog({ initialStoreListings }: ServicesCatalogProps) 
     return allServices.filter((item) => {
       const matchesCategory =
         activeCategory === 'all' || item.categorySlug === activeCategory
-      const q = searchQuery.toLowerCase().trim()
+      const q = debouncedSearch.toLowerCase().trim()
       const matchesSearch =
         !q ||
         item.title.toLowerCase().includes(q) ||
@@ -274,7 +276,7 @@ export function ServicesCatalog({ initialStoreListings }: ServicesCatalogProps) 
         item.specialties.some((s) => s.toLowerCase().includes(q))
       return matchesCategory && matchesSearch
     })
-  }, [allServices, activeCategory, searchQuery])
+  }, [allServices, activeCategory, debouncedSearch])
 
   const categories = [
     { id: 'all', label: 'All Services', telugu: 'అన్ని సేవలు', icon: Sparkles, count: allServices.length },

@@ -1,9 +1,10 @@
 import { loadStore, FLAGSHIP_TERRITORY_ID, isListingPublished } from './store'
 import { STANDARD_CATEGORIES, STANDARD_VILLAGES, PRESET_PHOTO_COVERS } from './constants'
 import type { Listing, UserStory, BannerItem, NewsItem, ShortItem, TickerItem } from './types'
-import { isListingFeatured, isListingPremium } from './entitlement-resolver'
+import { getListingEntitlementsMap } from './entitlement-resolver'
 import { getResolvedPosts, isPostPublished } from './blog-utils'
 import { restoreEditorialFromSupabase } from './editorial-automation'
+import { withRedisCache } from './redis-cache'
 
 const DEFAULT_STORIES: UserStory[] = [
   {
@@ -107,14 +108,19 @@ export async function getFeaturedListings(): Promise<Listing[]> {
       (l.territoryId || FLAGSHIP_TERRITORY_ID) === FLAGSHIP_TERRITORY_ID
   )
 
-  // Sort featured & premium first using authoritative live entitlement resolver
+  // Pre-compute entitlement map once in O(L+S+P) instead of resolving inside comparator O(L log L)
+  const entitlementsMap = getListingEntitlementsMap(store)
+
+  // Sort featured & premium first using pre-indexed entitlement map
   return valid.sort((a, b) => {
-    const featA = isListingFeatured(a, store) ? 1 : 0
-    const featB = isListingFeatured(b, store) ? 1 : 0
+    const entA = entitlementsMap.get(a.id)
+    const entB = entitlementsMap.get(b.id)
+    const featA = entA?.isFeatured ? 1 : 0
+    const featB = entB?.isFeatured ? 1 : 0
     if (featB !== featA) return featB - featA
 
-    const premA = isListingPremium(a, store) ? 1 : 0
-    const premB = isListingPremium(b, store) ? 1 : 0
+    const premA = entA?.isPremium ? 1 : 0
+    const premB = entB?.isPremium ? 1 : 0
     if (premB !== premA) return premB - premA
 
     return (b.views || 0) - (a.views || 0)
@@ -200,45 +206,49 @@ export async function getBlogs(): Promise<BlogItem[]> {
 }
 
 export async function getHomePageData() {
-  await restoreEditorialFromSupabase(loadStore())
-  const [
-    stories,
-    banners,
-    categories,
-    featured,
-    realEstate,
-    services,
-    shorts,
-    villages,
-    latestNews,
-    tickers,
-    blogs,
-  ] = await Promise.all([
-    getActiveStories(),
-    getActiveBanners(),
-    getCategories(),
-    getFeaturedListings(),
-    getRealEstateListings(),
-    getServiceListings(),
-    getShorts(),
-    getVillages(),
-    getLatestNews(),
-    getTickers(),
-    getBlogs(),
-  ])
+  const { data } = await withRedisCache('home:page_data:v1', 45, async () => {
+    await restoreEditorialFromSupabase(loadStore())
+    const [
+      stories,
+      banners,
+      categories,
+      featured,
+      realEstate,
+      services,
+      shorts,
+      villages,
+      latestNews,
+      tickers,
+      blogs,
+    ] = await Promise.all([
+      getActiveStories(),
+      getActiveBanners(),
+      getCategories(),
+      getFeaturedListings(),
+      getRealEstateListings(),
+      getServiceListings(),
+      getShorts(),
+      getVillages(),
+      getLatestNews(),
+      getTickers(),
+      getBlogs(),
+    ])
 
-  return {
-    stories,
-    banners,
-    categories,
-    featured: featured.slice(0, 50),
-    realEstate: realEstate.slice(0, 20),
-    services: services.slice(0, 20),
-    shorts,
-    villages,
-    latestNews,
-    tickers,
-    blogs,
-    totalListings: featured.length,
-  }
+    return {
+      stories,
+      banners,
+      categories,
+      featured: featured.slice(0, 50),
+      realEstate: realEstate.slice(0, 20),
+      services: services.slice(0, 20),
+      shorts,
+      villages,
+      latestNews,
+      tickers,
+      blogs,
+      totalListings: featured.length,
+    }
+  })
+
+  return data
 }

@@ -134,21 +134,23 @@ export function StoryViewer({
       .catch(() => {})
   }, [story, ownerMode])
 
-  // Toggle like (non-owner only)
+  // Toggle like with immediate optimistic UI + clean rollback on error
   const toggleLike = useCallback(async () => {
-    if (!story || ownerMode) return
+    if (!story || ownerMode || likeBusy) return
+    const prevLiked = liked
+    setLiked(!prevLiked)
     setLikeBusy(true)
     try {
       const res = await fetch(`/api/stories/${story.id}/like`, { method: 'POST' })
       const j = await res.json()
       if (!res.ok || !j.ok) throw new Error(j.error || 'Failed')
-      setLiked(j.liked)
+      setLiked(Boolean(j.liked))
     } catch {
-      // silent — like toggle is non-critical
+      setLiked(prevLiked)
     } finally {
       setLikeBusy(false)
     }
-  }, [story, ownerMode])
+  }, [story, ownerMode, liked, likeBusy])
 
   const sendReply = useCallback(async () => {
     if (!story || !replyText.trim()) return

@@ -4,13 +4,23 @@ import { createSignedSessionToken, SESSION_COOKIE_NAME } from '@/lib/auth-server
 import { FLAGSHIP_TERRITORY_ID, loadStore, saveStore, logAuditEvent } from '@/lib/store'
 import { normalizeIndianPhoneNumber } from '@/lib/crm-duplicates'
 import { upsertContactDAO, upsertListingDAO } from '@/lib/supabase-dao'
+import { hashPasswordArgon2id } from '@/lib/password-hash'
+import { getClientIp, rateLimit, rateLimitExceededResponse } from '@/lib/rate-limit'
+import { withTelemetry } from '@/lib/telemetry'
 import type { CRMContact, Listing } from '@/lib/types'
 
 export const dynamic = 'force-dynamic'
 
 export async function POST(req: Request) {
-  try {
-    const body = await req.json().catch(() => ({}))
+  return withTelemetry('/api/auth/register', req, async () => {
+    try {
+      const ip = getClientIp(req)
+      const rl = await rateLimit(`auth:register:${ip}`, 8, 300)
+      if (!rl.allowed) {
+        return rateLimitExceededResponse(rl, 'Too many registration attempts. Please try again in a few minutes.')
+      }
+
+      const body = await req.json().catch(() => ({}))
     const {
       name,
       phone,
@@ -222,16 +232,18 @@ export async function POST(req: Request) {
       )
     }
 
-    // 4. Update local store users array for offline resilience
+    // 4. Hash password with Argon2id & update local store users array for offline resilience
+    const passwordHash = await hashPasswordArgon2id(password)
     try {
       const store = loadStore()
       if (!store.users) store.users = []
       const existingIdx = store.users.findIndex((u: any) => u.phone === cleanPhone || u.email === cleanEmail)
-      const userRecord = {
+      const userRecord: any = {
         id: userId,
         name: cleanName,
         phone: cleanPhone,
         email: cleanEmail,
+        passwordHash,
         role: role as any,
         territoryId,
         isBanned: false,
@@ -303,15 +315,17 @@ export async function POST(req: Request) {
         maxAge: 24 * 60 * 60, // 24 hours
       })
     } else {
+      const sec = process.env.NODE_ENV === 'production' ? '; Secure' : ''
       response.headers.append(
         'set-cookie',
-        `${SESSION_COOKIE_NAME}=${sessionToken}; Path=/; Max-Age=${24 * 60 * 60}; HttpOnly; SameSite=lax`
+        `${SESSION_COOKIE_NAME}=${sessionToken}; Path=/; Max-Age=${24 * 60 * 60}; HttpOnly; SameSite=Lax${sec}`
       )
     }
 
     return response
-  } catch (err: any) {
-    console.error('[API Auth Register] Unhandled error:', err)
-    return NextResponse.json({ success: false, error: err.message || 'Registration failed' }, { status: 500 })
-  }
+    } catch (err: any) {
+      console.error('[API Auth Register] Unhandled error:', err)
+      return NextResponse.json({ success: false, error: err.message || 'Registration failed' }, { status: 500 })
+    }
+  })
 }

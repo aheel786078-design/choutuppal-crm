@@ -6,12 +6,17 @@ import { requireAuth } from '@/lib/auth-server'
 import { getDataFilePath } from '@/lib/store'
 import { isR2Configured } from '@/lib/r2-storage'
 import { getPaymentGatewayAdapter } from '@/lib/payment-gateway'
+import { withTelemetry, getLatencyStats } from '@/lib/telemetry'
+import { getCacheStats } from '@/lib/redis-cache'
+import { getAllCircuitBreakerStates } from '@/lib/circuit-breaker'
+import { getRecentJobs } from '@/lib/job-queue'
 import type { SystemHealthReport, HealthStatusLabel } from '@/lib/types'
 
 export const dynamic = 'force-dynamic'
 
 export async function GET(req: Request) {
-  try {
+  return withTelemetry('/api/admin/health', req, async () => {
+    try {
     // 1. Enforce Server-Side Authentication
     const auth = await requireAuth(req)
     if (auth.errorResponse) return auth.errorResponse
@@ -174,15 +179,22 @@ export async function GET(req: Request) {
     return NextResponse.json({
       success: true,
       report: healthReport,
-    })
-  } catch (err: any) {
-    return NextResponse.json(
-      {
-        success: false,
-        error: 'System health diagnostic inspection failed.',
-        details: err?.message || 'Unknown internal diagnostic error',
+      performance: {
+        latency: getLatencyStats(),
+        cache: getCacheStats(),
+        circuitBreakers: getAllCircuitBreakerStates(),
+        recentJobs: getRecentJobs(),
       },
-      { status: 500 }
-    )
-  }
+    })
+    } catch (err: any) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: 'System health diagnostic inspection failed.',
+          details: err?.message || 'Unknown internal diagnostic error',
+        },
+        { status: 500 }
+      )
+    }
+  })
 }

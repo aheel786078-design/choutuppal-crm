@@ -170,16 +170,120 @@ export function resolveListingEntitlements(
   }
 }
 
+export function resolveListingEntitlementsFromIndex(
+  listing: Listing,
+  subsByListing: Map<string, ListingSubscription[]>,
+  promosByListing: Map<string, FeaturedPromotion[]>,
+  now: number
+): ListingEntitlements {
+  const sevenDaysMs = 7 * 24 * 60 * 60 * 1000
+  const reasons: string[] = []
+  const isPublishedOrApproved = ['published', 'approved', 'APPROVED'].includes(listing.status)
+
+  if (!isPublishedOrApproved) {
+    reasons.push(`Listing status is '${listing.status}' (requires published or approved)`)
+  }
+
+  let isPremium = false
+  let activeSubscription: ListingSubscription | null = null
+  let subExpiringSoon = false
+
+  const listingSubs = subsByListing.get(listing.id) || (listing.slug ? subsByListing.get(listing.slug) : undefined) || []
+
+  if (listingSubs.length > 0) {
+    const activeSub = listingSubs.find((s) => {
+      if (s.status !== 'active') return false
+      const starts = new Date(s.startsAt).getTime()
+      const expires = new Date(s.expiresAt).getTime()
+      return starts <= now && expires >= now
+    })
+
+    if (activeSub) {
+      activeSubscription = activeSub
+      isPremium = isPublishedOrApproved
+      const expires = new Date(activeSub.expiresAt).getTime()
+      if (expires >= now && expires <= now + sevenDaysMs) subExpiringSoon = true
+    } else {
+      isPremium = false
+    }
+  } else if (listing.isPremium) {
+    isPremium = isPublishedOrApproved
+  }
+
+  let isFeatured = false
+  let activePromotion: FeaturedPromotion | null = null
+  let featuredPriority = 0
+  let promoExpiringSoon = false
+
+  const listingPromos = promosByListing.get(listing.id) || (listing.slug ? promosByListing.get(listing.slug) : undefined) || []
+
+  if (listingPromos.length > 0) {
+    const activePromo = listingPromos.find((p) => {
+      if (p.status !== 'active') return false
+      const starts = new Date(p.startsAt).getTime()
+      const expires = new Date(p.expiresAt).getTime()
+      return starts <= now && expires >= now
+    })
+
+    if (activePromo) {
+      activePromotion = activePromo
+      isFeatured = isPublishedOrApproved
+      featuredPriority = typeof activePromo.priority === 'number' ? activePromo.priority : 100
+      const expires = new Date(activePromo.expiresAt).getTime()
+      if (expires >= now && expires <= now + sevenDaysMs) promoExpiringSoon = true
+    } else {
+      isFeatured = false
+    }
+  } else if (listing.isFeatured) {
+    isFeatured = isPublishedOrApproved
+    featuredPriority = isFeatured ? 10 : 0
+  }
+
+  return {
+    listingId: listing.id,
+    isPremium,
+    isFeatured,
+    activeSubscription,
+    activePromotion,
+    eligibleForWebsite: isPublishedOrApproved,
+    eligibleForWhatsApp: isPublishedOrApproved,
+    featuredPriority,
+    reasons,
+    expiringSoon: subExpiringSoon || promoExpiringSoon,
+  }
+}
+
 /**
- * Returns a bulk map of ListingEntitlements for all listings in the store.
+ * Returns a bulk map of ListingEntitlements for all listings in the store in O(L + S + P) time,
+ * avoiding nested per-listing array scans (N+1 lookups).
  */
 export function getListingEntitlementsMap(
   store: AdminDataStore,
   asOf?: Date | string | number
 ): Map<string, ListingEntitlements> {
+  const now = asOf ? new Date(asOf).getTime() : Date.now()
+  const subsByListing = new Map<string, ListingSubscription[]>()
+  for (const sub of store.subscriptions || []) {
+    if (!sub.listingId) continue
+    const arr = subsByListing.get(sub.listingId) || []
+    arr.push(sub)
+    subsByListing.set(sub.listingId, arr)
+  }
+
+  const promosByListing = new Map<string, FeaturedPromotion[]>()
+  for (const promo of store.featuredPromotions || []) {
+    if (!promo.listingId) continue
+    const arr = promosByListing.get(promo.listingId) || []
+    arr.push(promo)
+    promosByListing.set(promo.listingId, arr)
+  }
+
   const map = new Map<string, ListingEntitlements>()
   for (const listing of store.listings || []) {
-    map.set(listing.id, resolveListingEntitlements(listing.id, store, asOf))
+    map.set(
+      listing.id,
+      resolveListingEntitlementsFromIndex(listing, subsByListing, promosByListing, now)
+    )
   }
   return map
 }

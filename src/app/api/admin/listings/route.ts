@@ -4,40 +4,70 @@ import type { Listing } from '@/lib/types'
 import { STANDARD_CATEGORIES, STANDARD_VILLAGES, PRESET_PHOTO_COVERS } from '@/lib/constants'
 import { requireAuth, requireTerritoryAccess, getAuthenticatedUser } from '@/lib/auth-server'
 import { getListingsDAO, upsertListingDAO, deleteListingDAO, upsertContactDAO } from '@/lib/supabase-dao'
+import { withRedisCache, cacheDel } from '@/lib/redis-cache'
+import { withTelemetry } from '@/lib/telemetry'
 
 export const dynamic = 'force-dynamic'
 
 export async function GET(req: Request) {
-  try {
-    const { searchParams } = new URL(req.url)
-    const territoryId = searchParams.get('territoryId')
+  return withTelemetry('/api/admin/listings:GET', req, async () => {
+    try {
+      const { searchParams } = new URL(req.url)
+      const territoryId = searchParams.get('territoryId')
+      const search = searchParams.get('search')?.trim() || ''
+      const category = searchParams.get('category')?.trim() || ''
+      const pageParam = searchParams.get('page')
+      const pageSizeParam = searchParams.get('pageSize') || searchParams.get('limit')
 
-    const user = await getAuthenticatedUser(req)
+      const page = pageParam ? Math.max(1, parseInt(pageParam, 10) || 1) : 1
+      const pageSize = pageSizeParam
+        ? Math.min(200, Math.max(1, parseInt(pageSizeParam, 10) || 24))
+        : 1000
 
-    const targetTerritory = !user
-      ? (territoryId && territoryId !== 'all' ? territoryId : FLAGSHIP_TERRITORY_ID)
-      : user.role === 'SUPER_ADMIN'
-        ? (territoryId || 'all')
-        : user.territoryId
+      const user = await getAuthenticatedUser(req)
 
-    const daoResult = await getListingsDAO({
-      territoryId: targetTerritory,
-      publishedOnly: !user,
-      pageSize: 1000,
-    })
+      const targetTerritory = !user
+        ? (territoryId && territoryId !== 'all' ? territoryId : FLAGSHIP_TERRITORY_ID)
+        : user.role === 'SUPER_ADMIN'
+          ? (territoryId || 'all')
+          : user.territoryId
 
-    return NextResponse.json({
-      success: true,
-      ...(user ? {} : { isPublic: true }),
-      listings: daoResult.data,
-      total: daoResult.count,
-      isRemote: daoResult.isRemote,
-      categories: STANDARD_CATEGORIES,
-      villages: STANDARD_VILLAGES,
-    })
-  } catch (err: any) {
-    return NextResponse.json({ success: false, error: err.message }, { status: 500 })
-  }
+      const cacheKey = `api:listings:${targetTerritory}:${user ? 'auth' : 'pub'}:${category}:${search.toLowerCase()}:${page}:${pageSize}`
+      const { data: payload, cached, backend } = await withRedisCache(cacheKey, 30, async () => {
+        const daoResult = await getListingsDAO({
+          territoryId: targetTerritory,
+          publishedOnly: !user,
+          search: search || undefined,
+          categoryId: category || undefined,
+          page,
+          pageSize,
+        })
+
+        return {
+          success: true,
+          ...(user ? {} : { isPublic: true }),
+          listings: daoResult.data,
+          total: daoResult.count,
+          pagination: {
+            page: daoResult.page,
+            pageSize: daoResult.pageSize,
+            total: daoResult.count,
+            totalPages: daoResult.totalPages,
+          },
+          isRemote: daoResult.isRemote,
+          categories: STANDARD_CATEGORIES,
+          villages: STANDARD_VILLAGES,
+        }
+      })
+
+      return NextResponse.json(
+        { ...payload, cached, cacheBackend: backend },
+        { headers: { 'X-Cache': cached ? `HIT:${backend}` : 'MISS' } }
+      )
+    } catch (err: any) {
+      return NextResponse.json({ success: false, error: err.message }, { status: 500 })
+    }
+  })
 }
 
 export async function POST(req: Request) {
@@ -258,6 +288,8 @@ export async function PUT(req: Request) {
     if (synced.contact) {
       upsertContactDAO(synced.contact).catch((err) => console.warn('[Supabase Sync Warning]', err.message))
     }
+    await cacheDel('api:listings:')
+    await cacheDel('home:page_data:')
 
     return NextResponse.json({
       success: true,
@@ -310,6 +342,8 @@ export async function DELETE(req: Request) {
     })
 
     deleteListingDAO(id, existingTerritoryId).catch((err) => console.warn('[Supabase Sync Warning]', err.message))
+    await cacheDel('api:listings:')
+    await cacheDel('home:page_data:')
 
     return NextResponse.json({ success: true, message: 'Listing deleted successfully' })
   } catch (err: any) {

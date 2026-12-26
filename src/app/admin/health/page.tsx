@@ -82,6 +82,9 @@ function formatUptime(seconds: number): string {
 
 export default function SystemHealthAdminPage() {
   const [report, setReport] = useState<SystemHealthReport | null>(null)
+  const [perf, setPerf] = useState<any>(null)
+  const [backupBusy, setBackupBusy] = useState(false)
+  const [backupInfo, setBackupInfo] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
   const [lastFetchTime, setLastFetchTime] = useState<string>('')
@@ -94,6 +97,7 @@ export default function SystemHealthAdminPage() {
       const data = await res.json()
       if (data.success && data.report) {
         setReport(data.report)
+        setPerf(data.performance || null)
         setLastFetchTime(new Date().toLocaleTimeString())
       } else {
         setErrorMsg(data.error || 'Failed to fetch system health diagnostics.')
@@ -102,6 +106,23 @@ export default function SystemHealthAdminPage() {
       setErrorMsg(err?.message || 'Network error fetching system health.')
     } finally {
       setLoading(false)
+    }
+  }
+
+  const triggerManualBackup = async () => {
+    try {
+      setBackupBusy(true)
+      const res = await fetch('/api/cron/backup')
+      const data = await res.json()
+      if (data.success) {
+        setBackupInfo(`Snapshot ${data.filename} (${Math.round((data.sizeBytes || 0) / 1024)} KB) • SHA256: ${String(data.sha256 || '').slice(0, 12)}...`)
+      } else {
+        setBackupInfo(data.error || 'Backup failed')
+      }
+    } catch (err: any) {
+      setBackupInfo(err?.message || 'Backup failed')
+    } finally {
+      setBackupBusy(false)
     }
   }
 
@@ -442,6 +463,67 @@ export default function SystemHealthAdminPage() {
                 </div>
               </div>
             </div>
+
+            {/* Observability: p95 Latency, Redis Cache, Circuit Breakers & Backups */}
+            {perf && (
+              <div className="bg-white border border-slate-200/80 rounded-2xl shadow-sm p-5 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+                  <div className="flex items-center gap-2">
+                    <Activity className="w-4 h-4 text-indigo-600" />
+                    <h3 className="font-bold text-sm text-slate-900">API p95 Latency, Cache, Circuit Breakers &amp; Backups</h3>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={triggerManualBackup}
+                      disabled={backupBusy}
+                      className="px-3 py-1.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold disabled:opacity-50"
+                    >
+                      {backupBusy ? 'Creating Snapshot...' : 'Run Backup Snapshot'}
+                    </button>
+                    <a
+                      href="/api/cron/backup?download=1"
+                      className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold border border-slate-200"
+                    >
+                      Download JSON
+                    </a>
+                  </div>
+                </div>
+
+                {backupInfo && (
+                  <p className="text-xs bg-emerald-50 border border-emerald-200 text-emerald-800 px-3 py-2 rounded-xl font-mono">
+                    {backupInfo}
+                  </p>
+                )}
+
+                <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+                  <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <span className="text-[10px] text-slate-500 block">p50 Latency</span>
+                    <span className="font-black text-slate-900">{perf.latency?.p50Ms ?? 0} ms</span>
+                  </div>
+                  <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <span className="text-[10px] text-slate-500 block">p95 Latency</span>
+                    <span className="font-black text-indigo-700">{perf.latency?.p95Ms ?? 0} ms</span>
+                  </div>
+                  <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <span className="text-[10px] text-slate-500 block">p99 Latency</span>
+                    <span className="font-black text-amber-700">{perf.latency?.p99Ms ?? 0} ms</span>
+                  </div>
+                  <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <span className="text-[10px] text-slate-500 block">Cache Backend</span>
+                    <span className="font-bold text-slate-900">
+                      {perf.cache?.redisConfigured ? 'Upstash Redis' : `Memory (${perf.cache?.memoryEntries ?? 0})`}
+                    </span>
+                  </div>
+                  <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <span className="text-[10px] text-slate-500 block">OpenTelemetry</span>
+                    <span className="font-bold text-slate-900">
+                      {perf.latency?.otelConfigured ? 'OTLP Active' : 'W3C Trace Ready'}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            )}
 
             {/* Privacy & Zero-Side-Effect Guarantee Banner */}
             <div className="p-4 bg-slate-100 border border-slate-200/80 rounded-xl flex items-center gap-3 text-xs text-slate-700">

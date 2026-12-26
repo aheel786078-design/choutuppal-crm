@@ -7,6 +7,7 @@ import { SiteFooter } from '@/components/home/site-footer'
 import { BottomNav } from '@/components/home/bottom-nav'
 import { WhatsAppFloat } from '@/components/home/whatsapp-float'
 import { PWAController } from '@/components/pwa/pwa-controller'
+import { RouteProgress } from '@/components/ui/route-progress'
 
 const SITE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://choutuppal.in'
 
@@ -98,8 +99,9 @@ export default function RootLayout({
       </head>
       <body className="antialiased min-h-screen flex flex-col font-sans">
         <Providers>
+          <RouteProgress />
           <SiteHeader />
-          <div className="flex-1 pb-16 md:pb-0">
+          <div className="flex-1 pb-16 md:pb-0 page-transition-enter">
             {children}
           </div>
           <SiteFooter />

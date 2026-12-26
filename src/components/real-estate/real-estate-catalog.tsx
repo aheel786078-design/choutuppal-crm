@@ -24,6 +24,7 @@ import {
 } from 'lucide-react'
 import { sanitizeImageUrl } from '@/lib/utils'
 import { getRealEstateWhatsAppUrl } from '@/lib/constants'
+import { useDebounce } from '@/hooks/use-debounce'
 import type { Listing } from '@/lib/types'
 
 export interface PropertyItem {
@@ -62,6 +63,7 @@ export function RealEstateCatalog({ initialStoreListings }: RealEstateCatalogPro
   const [activeType, setActiveType] = useState<string>('all')
   const [selectedVillage, setSelectedVillage] = useState<string>('all')
   const [searchQuery, setSearchQuery] = useState<string>('')
+  const debouncedSearch = useDebounce(searchQuery, 250)
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({})
 
   // Map store listings into uniform PropertyItem structure
@@ -108,7 +110,7 @@ export function RealEstateCatalog({ initialStoreListings }: RealEstateCatalogPro
     return allProperties.filter((item) => {
       const matchesType = activeType === 'all' || item.propertyType === activeType
       const matchesVillage = selectedVillage === 'all' || item.village.toLowerCase().includes(selectedVillage.toLowerCase())
-      const q = searchQuery.toLowerCase().trim()
+      const q = debouncedSearch.toLowerCase().trim()
       const matchesSearch =
         !q ||
         item.title.toLowerCase().includes(q) ||
@@ -118,7 +120,7 @@ export function RealEstateCatalog({ initialStoreListings }: RealEstateCatalogPro
         item.description.toLowerCase().includes(q)
       return matchesType && matchesVillage && matchesSearch
     })
-  }, [allProperties, activeType, selectedVillage, searchQuery])
+  }, [allProperties, activeType, selectedVillage, debouncedSearch])
 
   const propertyTypes = [
     { id: 'all', label: 'All Properties', telugu: 'అన్ని ప్రాపర్టీలు', icon: Sparkles, count: allProperties.length },

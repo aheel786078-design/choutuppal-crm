@@ -220,9 +220,12 @@ export function StoriesRail({ stories, viewer }: StoriesRailProps) {
             likesCount: data.likesCount,
           },
         }))
+      } else {
+        setStoryDataMap((prev) => ({ ...prev, [storyId]: current }))
       }
     } catch {
-      // rollback if failed
+      // Optimistic UI rollback when request fails
+      setStoryDataMap((prev) => ({ ...prev, [storyId]: current }))
     }
   }
 

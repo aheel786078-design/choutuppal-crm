@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server'
 import { loadStore, saveStore } from '@/lib/store'
 import { requireAuth } from '@/lib/auth-server'
+import { enqueueBackgroundJob } from '@/lib/job-queue'
+import { withTelemetry } from '@/lib/telemetry'
 import {
   DEFAULT_NEWS_QUERIES,
   getEffectiveEditorialConfig,
@@ -55,7 +57,8 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
-  try {
+  return withTelemetry('/api/admin/editorial-automation', req, async () => {
+    try {
     const auth = await requireAuth(req)
     if (auth.errorResponse) return auth.errorResponse
 
@@ -114,6 +117,30 @@ export async function POST(req: Request) {
     saveStore(store)
     await persistEditorialToSupabase(store)
 
+    // Optional background queue execution (`async: true`) for heavy editorial/AI jobs
+    if (body.async === true && (action === 'run_daily_news' || action === 'run_weekly_blog' || action === 'run_both')) {
+      const job = await enqueueBackgroundJob({
+        type: `editorial:${action}`,
+        endpointPath: '/api/cron/editorial',
+        payload: { action },
+        fallbackTask: async () => {
+          if (action === 'run_daily_news' || action === 'run_both') {
+            await runDailyNewsAutomation(store, { force: true })
+          }
+          if (action === 'run_weekly_blog' || action === 'run_both') {
+            await runWeeklyBlogAutomation(store, { force: true })
+          }
+        },
+      })
+      return NextResponse.json({
+        success: true,
+        queued: true,
+        job,
+        message: 'Editorial automation queued in background worker!',
+        config: buildSafeConfigResponse(store),
+      })
+    }
+
     let newsResult: Awaited<ReturnType<typeof runDailyNewsAutomation>> | null = null
     let blogResult: Awaited<ReturnType<typeof runWeeklyBlogAutomation>> | null = null
 
@@ -147,11 +174,12 @@ export async function POST(req: Request) {
       newsResult,
       blogResult,
     })
-  } catch (err: any) {
-    console.error('[Admin Editorial Automation Error]:', err)
-    return NextResponse.json(
-      { success: false, error: err.message || 'Automation request failed' },
-      { status: 500 }
-    )
-  }
+    } catch (err: any) {
+      console.error('[Admin Editorial Automation Error]:', err)
+      return NextResponse.json(
+        { success: false, error: err.message || 'Automation request failed' },
+        { status: 500 }
+      )
+    }
+  })
 }

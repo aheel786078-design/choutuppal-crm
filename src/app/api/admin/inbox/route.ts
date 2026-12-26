@@ -4,10 +4,13 @@ import type { WhatsAppMessage, ConversationSummary, CRMContact } from '@/lib/typ
 import { requireAuth, requireTerritoryAccess } from '@/lib/auth-server'
 import { getSupabaseAdminClient } from '@/lib/supabase'
 import { sendWhatsAppFlowMessage } from '@/lib/whatsapp-cloud-api'
+import { sanitizeDigits } from '@/lib/sql-safe'
+import { withTelemetry } from '@/lib/telemetry'
 
 export const dynamic = 'force-dynamic'
 
 export async function GET(req: Request) {
+  return withTelemetry('/api/admin/inbox:GET', req, async () => {
   try {
     const auth = await requireAuth(req)
     if (auth.errorResponse) return auth.errorResponse
@@ -34,13 +37,15 @@ export async function GET(req: Request) {
           .limit(1000)
 
         if (phoneParam) {
-          const clean = phoneParam.replace(/\D/g, '')
+          const clean = sanitizeDigits(phoneParam, 15)
           const last10 = clean.slice(-10)
-          sbQuery = supabase
-            .from('whatsapp_messages')
-            .select('*')
-            .or(`phone.eq.${clean},phone.eq.91${last10},phone.eq.${last10}`)
-            .order('timestamp', { ascending: true })
+          if (clean.length >= 10) {
+            sbQuery = supabase
+              .from('whatsapp_messages')
+              .select('*')
+              .or(`phone.eq.${clean},phone.eq.91${last10},phone.eq.${last10}`)
+              .order('timestamp', { ascending: true })
+          }
         }
 
         const { data: sbMsgs } = await sbQuery
@@ -232,13 +237,15 @@ export async function GET(req: Request) {
       conversations,
       total: conversations.length,
     })
-  } catch (err: any) {
-    return NextResponse.json({ success: false, error: err.message }, { status: 500 })
-  }
+    } catch (err: any) {
+      return NextResponse.json({ success: false, error: err.message }, { status: 500 })
+    }
+  })
 }
 
 export async function POST(req: Request) {
-  try {
+  return withTelemetry('/api/admin/inbox:POST', req, async () => {
+    try {
     const auth = await requireAuth(req)
     if (auth.errorResponse) return auth.errorResponse
 
@@ -469,7 +476,8 @@ export async function POST(req: Request) {
       },
       { status: 201 }
     )
-  } catch (err: any) {
-    return NextResponse.json({ success: false, error: err.message }, { status: 500 })
-  }
+    } catch (err: any) {
+      return NextResponse.json({ success: false, error: err.message }, { status: 500 })
+    }
+  })
 }

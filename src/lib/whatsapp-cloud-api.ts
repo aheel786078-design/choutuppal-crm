@@ -1,5 +1,7 @@
 import { loadStore, saveStore, FLAGSHIP_TERRITORY_ID } from './store'
 import { getSupabaseAdminClient } from './supabase'
+import { fetchWithTimeout } from './fetch-with-timeout'
+import { getCircuitBreaker, CircuitOpenError } from './circuit-breaker'
 import type { Listing } from './types'
 
 export interface WhatsAppSendOptions {
@@ -324,56 +326,71 @@ export async function sendWhatsAppFlowMessage(
   let metaMessageId: string | undefined
 
   if (token && phoneId) {
+    const whatsappBreaker = getCircuitBreaker('meta-whatsapp-cloud-api', { failureThreshold: 4, cooldownMs: 30_000 })
     try {
       const url = `https://graph.facebook.com/v21.0/${phoneId}/messages`
-      let payload = buildWhatsAppPayload(options, cleanPhone)
+      const payload = buildWhatsAppPayload(options, cleanPhone)
 
-      let res = await fetch(url, {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${token}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(payload),
-      })
-
-      // If dispatch failed and (options.imageUrl || options.mediaUrl) was provided, retry without image as pure interactive / text fallback
-      const hasImage = Boolean(options.imageUrl || options.mediaUrl)
-      if (!res.ok && hasImage) {
-        console.warn(`[WhatsApp Meta API] Dispatch failed with image header (${res.status}), retrying without image header...`)
-        const fallbackOptions = { ...options, imageUrl: undefined, mediaUrl: undefined }
-        const fallbackPayload = buildWhatsAppPayload(fallbackOptions, cleanPhone)
-        const fallbackRes = await fetch(url, {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${token}`,
-            'Content-Type': 'application/json',
+      const res = await whatsappBreaker.execute(async () => {
+        let attemptRes = await fetchWithTimeout(
+          url,
+          {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${token}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(payload),
           },
-          body: JSON.stringify(fallbackPayload),
-        })
-        if (fallbackRes.ok) {
-          res = fallbackRes
+          8000
+        )
+
+        // If dispatch failed with image header, retry without image as text/interactive fallback
+        const hasImage = Boolean(options.imageUrl || options.mediaUrl)
+        if (!attemptRes.ok && hasImage) {
+          const fallbackOptions = { ...options, imageUrl: undefined, mediaUrl: undefined }
+          const fallbackPayload = buildWhatsAppPayload(fallbackOptions, cleanPhone)
+          const fallbackRes = await fetchWithTimeout(
+            url,
+            {
+              method: 'POST',
+              headers: {
+                Authorization: `Bearer ${token}`,
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify(fallbackPayload),
+            },
+            8000
+          )
+          if (fallbackRes.ok) {
+            attemptRes = fallbackRes
+          }
         }
-      }
+
+        if (attemptRes.status >= 500) {
+          throw new Error(`Meta WhatsApp API upstream HTTP ${attemptRes.status}`)
+        }
+        return attemptRes
+      })
 
       if (res.ok) {
         providerDelivered = true
         msgStatus = 'sent'
         const resData = await res.json().catch(() => ({}))
         metaMessageId = resData?.messages?.[0]?.id
-        console.log(`[WhatsApp Meta API] Successfully delivered to ${cleanPhone}, msgId: ${metaMessageId}`)
       } else {
         const errData = await res.json().catch(() => ({}))
         providerDelivered = false
         msgStatus = 'failed'
         dispatchError = errData?.error?.message || `WhatsApp Meta API error (${res.status})`
-        console.warn('[WhatsApp Meta API] Dispatch failed:', errData)
       }
     } catch (apiErr: any) {
       providerDelivered = false
       msgStatus = 'failed'
-      dispatchError = apiErr?.message || 'WhatsApp Meta API network call failed'
-      console.warn('[WhatsApp Meta API] Network call failed:', apiErr)
+      dispatchError =
+        apiErr instanceof CircuitOpenError
+          ? apiErr.message
+          : apiErr?.message || 'WhatsApp Meta API network call failed'
     }
   } else {
     // Sandbox mode: credentials not configured. Save locally without falsely claiming external delivery.
@@ -477,18 +494,22 @@ export async function markWhatsAppMessageAsRead(messageId: string): Promise<bool
   if (!token || !phoneId) return false
 
   try {
-    const res = await fetch(`https://graph.facebook.com/v21.0/${phoneId}/messages`, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${token}`,
-        'Content-Type': 'application/json',
+    const res = await fetchWithTimeout(
+      `https://graph.facebook.com/v21.0/${phoneId}/messages`,
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          messaging_product: 'whatsapp',
+          status: 'read',
+          message_id: messageId,
+        }),
       },
-      body: JSON.stringify({
-        messaging_product: 'whatsapp',
-        status: 'read',
-        message_id: messageId,
-      }),
-    })
+      5000
+    )
     return res.ok
   } catch {
     return false

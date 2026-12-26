@@ -29,6 +29,7 @@ import {
 import { toast } from 'sonner'
 import { WhatsAppMessage, ConversationSummary } from '@/lib/types'
 import { cn } from '@/lib/utils'
+import { useDebounce } from '@/hooks/use-debounce'
 
 type FilterTab = 'all' | 'unread' | 'assigned' | 'leads'
 
@@ -115,6 +116,7 @@ export default function SharedInboxPage() {
   const [providerNotice, setProviderNotice] = useState<string | null>(null)
 
   const [searchQuery, setSearchQuery] = useState('')
+  const debouncedSearch = useDebounce(searchQuery, 200)
   const [showMobileSearch, setShowMobileSearch] = useState(false)
   const [filterTab, setFilterTab] = useState<FilterTab>('all')
   const [inputText, setInputText] = useState('')
@@ -377,14 +379,14 @@ export default function SharedInboxPage() {
       if (filterTab === 'assigned' && !c.assignedStaffName) return false
       if (filterTab === 'leads' && (c.totalMessages || 0) > 1) return false
 
-      if (!searchQuery.trim()) return true
-      const q = searchQuery.toLowerCase()
+      if (!debouncedSearch.trim()) return true
+      const q = debouncedSearch.toLowerCase()
       const name = (c.contactName || '').toLowerCase()
       const phone = c.phone || ''
       const lastMsg = (c.lastMessage || '').toLowerCase()
       return name.includes(q) || phone.includes(q) || lastMsg.includes(q)
     })
-  }, [conversations, filterTab, searchQuery])
+  }, [conversations, filterTab, debouncedSearch])
 
   // Group messages by day for sticky date divider pills
   const groupedMessages = useMemo(() => {
@@ -852,7 +854,13 @@ export default function SharedInboxPage() {
                               {m.imageUrl && (
                                 <div className="mb-1.5 rounded-lg overflow-hidden max-h-56 bg-slate-100 border border-black/10">
                                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                                  <img src={m.imageUrl} alt="Attachment" className="w-full h-full object-cover" />
+                                  <img
+                                    src={m.imageUrl}
+                                    alt="Attachment"
+                                    loading="lazy"
+                                    decoding="async"
+                                    className="w-full h-full object-cover"
+                                  />
                                 </div>
                               )}
                               <p className="whitespace-pre-wrap leading-snug">{m.messageText}</p>

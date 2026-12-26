@@ -2,13 +2,23 @@ import { NextRequest, NextResponse } from 'next/server'
 import crypto from 'crypto'
 import { getStore, saveStore } from '@/lib/store'
 import { getPaymentGatewayAdapter, getAuthoritativePlan } from '@/lib/payment-gateway'
+import { runIdempotent } from '@/lib/idempotency'
+import { getClientIp, rateLimit, rateLimitExceededResponse } from '@/lib/rate-limit'
+import { withTelemetry } from '@/lib/telemetry'
 import type { PaymentOrder } from '@/lib/types'
 
 export async function POST(req: NextRequest) {
-  try {
-    const body = await req.json().catch(() => ({}))
-    const { listingId, planId, ownerPhone } = body
-    const idempotencyKey = body.idempotencyKey || `idem_${crypto.randomBytes(8).toString('hex')}`
+  return withTelemetry('/api/checkout', req, async () => {
+    try {
+      const rl = await rateLimit(`checkout:${getClientIp(req)}`, 20, 60)
+      if (!rl.allowed) return rateLimitExceededResponse(rl)
+
+      const body = await req.json().catch(() => ({}))
+      const { listingId, planId, ownerPhone } = body
+      const idempotencyKey =
+        req.headers.get('idempotency-key') ||
+        body.idempotencyKey ||
+        `idem_${crypto.randomBytes(8).toString('hex')}`
 
     if (!listingId || typeof listingId !== 'string') {
       return NextResponse.json({ error: 'listingId is required' }, { status: 400 })
@@ -49,57 +59,67 @@ export async function POST(req: NextRequest) {
       })
     }
 
-    const orderId = `ord_${Date.now()}_${crypto.randomBytes(4).toString('hex')}`
-    const adapter = getPaymentGatewayAdapter()
-
-    // Create gateway order
-    const gatewayResult = await adapter.createOrder({
-      orderId,
-      amount: plan.price,
-      currency: plan.currency || 'INR',
-      receipt: `rcpt_${orderId}`,
-      notes: {
-        listingId: listing.id,
-        listingTitle: listing.title,
-        planId: plan.id,
-        planName: plan.name,
-      },
-    })
-
-    const newOrder: PaymentOrder = {
-      id: orderId,
-      listingId: listing.id,
-      planId: plan.id,
-      amount: plan.price,
-      currency: plan.currency || 'INR',
-      status: 'pending',
-      gateway: adapter.name,
-      gatewayOrderId: gatewayResult.gatewayOrderId,
+    // Idempotency lock (distributed Redis/memory + store check)
+    const { deduplicated, data: checkoutResult } = await runIdempotent(
+      `checkout:${listing.id}:${plan.id}`,
       idempotencyKey,
-      territoryId: listing.territoryId,
-      ownerPhone: ownerPhone || listing.phone,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
+      3600,
+      async () => {
+        const orderId = `ord_${Date.now()}_${crypto.randomBytes(4).toString('hex')}`
+        const adapter = getPaymentGatewayAdapter()
+
+        const gatewayResult = await adapter.createOrder({
+          orderId,
+          amount: plan.price,
+          currency: plan.currency || 'INR',
+          receipt: `rcpt_${orderId}`,
+          notes: {
+            listingId: listing.id,
+            listingTitle: listing.title,
+            planId: plan.id,
+            planName: plan.name,
+          },
+        })
+
+        const newOrder: PaymentOrder = {
+          id: orderId,
+          listingId: listing.id,
+          planId: plan.id,
+          amount: plan.price,
+          currency: plan.currency || 'INR',
+          status: 'pending',
+          gateway: adapter.name,
+          gatewayOrderId: gatewayResult.gatewayOrderId,
+          idempotencyKey,
+          territoryId: listing.territoryId,
+          ownerPhone: ownerPhone || listing.phone,
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+        }
+
+        store.orders.push(newOrder)
+        saveStore(store)
+
+        return {
+          success: true,
+          orderId: newOrder.id,
+          amount: newOrder.amount,
+          currency: newOrder.currency,
+          planName: plan.name,
+          planType: plan.type,
+          durationDays: plan.durationDays,
+          gatewayOrderId: gatewayResult.gatewayOrderId,
+          keyId: gatewayResult.keyId,
+          mock: gatewayResult.mock,
+          idempotencyKey,
+        }
+      }
+    )
+
+    return NextResponse.json({ ...checkoutResult, idempotent: deduplicated })
+    } catch (err: any) {
+      console.error('[Checkout API] Error:', err)
+      return NextResponse.json({ error: err.message || 'Internal server error' }, { status: 500 })
     }
-
-    store.orders.push(newOrder)
-    saveStore(store)
-
-    return NextResponse.json({
-      success: true,
-      orderId: newOrder.id,
-      amount: newOrder.amount,
-      currency: newOrder.currency,
-      planName: plan.name,
-      planType: plan.type,
-      durationDays: plan.durationDays,
-      gatewayOrderId: gatewayResult.gatewayOrderId,
-      keyId: gatewayResult.keyId,
-      mock: gatewayResult.mock,
-      idempotencyKey,
-    })
-  } catch (err: any) {
-    console.error('[Checkout API] Error:', err)
-    return NextResponse.json({ error: err.message || 'Internal server error' }, { status: 500 })
-  }
+  })
 }
