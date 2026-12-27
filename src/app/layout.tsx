@@ -7,6 +7,7 @@ import { SiteFooter } from '@/components/home/site-footer'
 import { BottomNav } from '@/components/home/bottom-nav'
 import { WhatsAppFloat } from '@/components/home/whatsapp-float'
 import { PWAController } from '@/components/pwa/pwa-controller'
+import { PWASplash } from '@/components/pwa/pwa-splash'
 import { RouteProgress } from '@/components/ui/route-progress'
 
 const SITE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://choutuppal.in'
@@ -107,6 +108,7 @@ export default function RootLayout({
           <SiteFooter />
           <BottomNav />
           <WhatsAppFloat />
+          <PWASplash />
           <PWAController />
           <SonnerToaster position="top-center" richColors closeButton />
         </Providers>
