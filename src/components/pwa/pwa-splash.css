@@ -4,7 +4,7 @@
   position: fixed;
   inset: 0;
   z-index: 9999;
-  display: flex;
+  display: none;
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -20,6 +20,10 @@
   transition: opacity 0.25s ease;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
+}
+
+html[data-pwa-splash='1'] #choutuppal-pwa-splash {
+  display: flex;
 }
 
 #choutuppal-pwa-splash.hide {

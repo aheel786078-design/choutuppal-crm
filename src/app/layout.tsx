@@ -97,8 +97,20 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://images.unsplash.com" />
+        <style
+          dangerouslySetInnerHTML={{
+            __html:
+              '#choutuppal-pwa-splash{display:none}html[data-pwa-splash="1"] body{overflow:hidden!important}html[data-pwa-splash="1"] #choutuppal-pwa-splash{display:flex!important}',
+          }}
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var h=location.hostname.toLowerCase(),p=location.pathname;if(p.indexOf('/crm')===0||p.indexOf('/admin')===0||p.indexOf('/dashboard')===0)return;if(h.indexOf('admin.')===0||h.indexOf('crm.')===0||h.indexOf('my.')===0||h.indexOf('dashboard.')===0||h.indexOf('merchant.')===0||h.indexOf('inbox.')===0||h.indexOf('choutuppal-admin.')===0||h.indexOf('crm-choutuppal.')===0||h.indexOf('my-choutuppal.')===0)return;var mob=window.matchMedia('(max-width:900px)').matches||window.matchMedia('(pointer:coarse)').matches;if(!mob)return;var pwa=window.matchMedia('(display-mode:standalone)').matches||navigator.standalone===true||document.referrer.indexOf('android-app://')!==-1||location.search.indexOf('source=pwa')!==-1;if(!pwa)return;if(sessionStorage.getItem('choutuppal_pwa_splash_v1')==='1')return;sessionStorage.setItem('choutuppal_pwa_splash_v1','1');document.documentElement.setAttribute('data-pwa-splash','1');var pre=new Image();pre.src='/assets/choutuppal-splash-pin.png';var done=false;function close(){if(done)return;done=true;var el=document.getElementById('choutuppal-pwa-splash');if(el)el.classList.add('hide');try{window.dispatchEvent(new Event('choutuppal:splash-hiding'));}catch(e){}setTimeout(function(){document.documentElement.removeAttribute('data-pwa-splash');},260);}window.__choutuppalSplashDismiss=close;setTimeout(close,2000);}catch(e){document.documentElement.removeAttribute('data-pwa-splash');}})();`,
+          }}
+        />
       </head>
       <body className="antialiased min-h-screen flex flex-col font-sans">
+        <PWASplash />
         <Providers>
           <RouteProgress />
           <SiteHeader />
@@ -108,7 +120,6 @@ export default function RootLayout({
           <SiteFooter />
           <BottomNav />
           <WhatsAppFloat />
-          <PWASplash />
           <PWAController />
           <SonnerToaster position="top-center" richColors closeButton />
         </Providers>

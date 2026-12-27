@@ -1,82 +1,51 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { detectAppFlavor } from '@/lib/pwa-apps'
+import { useCallback, useEffect, useState } from 'react'
 import './pwa-splash.css'
 
-const SPLASH_SESSION_KEY = 'choutuppal_pwa_splash_v1'
 const LAYER_COUNT = 16
-const SPLASH_DURATION_MS = 2000
 const FADE_OUT_MS = 250
 
+declare global {
+  interface Window {
+    __choutuppalSplashDismiss?: () => void
+  }
+}
+
 /**
- * Renders the 2s CSS 3D Choutuppal App launch splash once per mobile PWA standalone session.
- * Skips desktop, regular browser tabs, and admin/CRM/dashboard sub-apps.
+ * Renders the SSR-ready 2s CSS 3D Choutuppal App launch splash.
+ * Visibility is gated synchronously before first paint by the <head> script via
+ * `html[data-pwa-splash="1"]` so the website never flashes before the splash starts.
  */
 export function PWASplash() {
-  const [phase, setPhase] = useState<'idle' | 'active' | 'hiding'>('idle')
-  const hideTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const removeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const [hiding, setHiding] = useState(false)
 
-  const clearTimers = useCallback(() => {
-    if (hideTimerRef.current) clearTimeout(hideTimerRef.current)
-    if (removeTimerRef.current) clearTimeout(removeTimerRef.current)
-    hideTimerRef.current = null
-    removeTimerRef.current = null
+  const dismissNow = useCallback(() => {
+    setHiding(true)
+    if (typeof window !== 'undefined' && window.__choutuppalSplashDismiss) {
+      window.__choutuppalSplashDismiss()
+      return
+    }
+    setTimeout(() => {
+      if (typeof document !== 'undefined') {
+        document.documentElement.removeAttribute('data-pwa-splash')
+      }
+    }, FADE_OUT_MS)
   }, [])
 
-  const dismissSplash = useCallback(() => {
-    clearTimers()
-    setPhase('hiding')
-    removeTimerRef.current = setTimeout(() => {
-      setPhase('idle')
-    }, FADE_OUT_MS)
-  }, [clearTimers])
-
   useEffect(() => {
-    if (typeof window === 'undefined') return
-
-    const flavor = detectAppFlavor(window.location.pathname, window.location.hostname)
-    if (flavor !== 'public') return
-
-    const isMobile =
-      window.matchMedia('(max-width: 900px)').matches ||
-      window.matchMedia('(pointer: coarse)').matches
-    if (!isMobile) return
-
-    const params = new URLSearchParams(window.location.search)
-    const isPwaLaunch =
-      window.matchMedia('(display-mode: standalone)').matches ||
-      (window.navigator as Navigator & { standalone?: boolean }).standalone === true ||
-      document.referrer.includes('android-app://') ||
-      params.get('source') === 'pwa'
-
-    if (!isPwaLaunch) return
-
-    try {
-      if (window.sessionStorage.getItem(SPLASH_SESSION_KEY) === '1') return
-      window.sessionStorage.setItem(SPLASH_SESSION_KEY, '1')
-    } catch {
-      // Ignore storage access failures in restricted WebViews
-    }
-
-    setPhase('active')
-    hideTimerRef.current = setTimeout(() => {
-      dismissSplash()
-    }, SPLASH_DURATION_MS)
-
-    return clearTimers
-  }, [clearTimers, dismissSplash])
-
-  if (phase === 'idle') return null
+    const onDismissEvent = () => setHiding(true)
+    window.addEventListener('choutuppal:splash-hiding', onDismissEvent)
+    return () => window.removeEventListener('choutuppal:splash-hiding', onDismissEvent)
+  }, [])
 
   return (
     <div
       id="choutuppal-pwa-splash"
-      className={phase === 'hiding' ? 'hide' : undefined}
+      className={hiding ? 'hide' : undefined}
       role="status"
       aria-label="Choutuppal App loading"
-      onClick={dismissSplash}
+      onClick={dismissNow}
     >
       <div className="cpwa-box">
         <div className="cpwa-glow" />

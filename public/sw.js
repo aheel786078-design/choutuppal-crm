@@ -1,7 +1,7 @@
 // Choutuppal App Progressive Web App (PWA) Service Worker v5.0
 // High-performance intelligent offline caching, image persistence & resilient fallback
 
-const CACHE_NAME = 'choutuppal-app-shell-v7'
+const CACHE_NAME = 'choutuppal-app-shell-v8'
 const IMAGE_CACHE = 'choutuppal-images-v6'
 const DATA_CACHE = 'choutuppal-data-v6'
 
