@@ -8,7 +8,7 @@
       "whatsapp": "9848012345",
       "address": "చిన్నకొండూర్ రోడ్డు, చౌటుప్పల్, యాదాద్రి భువనగిరి జిల్లా",
       "description": "అన్ని రకాల కొత్త మొబైల్స్ అమ్మకాలు, ఒరిజినల్ డిస్ప్లే రీప్లేస్‌మెంట్, చిప్ లెవల్ రిపేరింగ్, టెంపర్డ్ గ్లాస్ & మొబైల్ యాక్సెసరీస్ లభించును.",
-      "coverImage": "https://images.choutuppal.in/listings/lst_sri_laxmi_mobiles/cover.jpg",
+      "coverImage": "/listings-banners/lst_sri_laxmi_mobiles.webp",
       "categoryId": "cat-electronics",
       "categoryName": "Electronics & Mobiles",
       "territoryId": "territory_choutuppal",
@@ -21,7 +21,7 @@
       "createdAt": "2026-11-12T13:49:25.893Z",
       "updatedAt": "2026-11-12T13:49:25.914Z",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_sri_laxmi_mobiles/gallery_1.jpg"
+        "/listings-banners/lst_sri_laxmi_mobiles.webp"
       ]
     },
     {
@@ -33,9 +33,9 @@
       "type": "BUSINESS",
       "isFeatured": true,
       "isPremium": true,
-      "coverImage": "https://images.choutuppal.in/listings/lst_1/cover.jpg",
+      "coverImage": "/listings-banners/lst_1.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_1/gallery_1.jpg"
+        "/listings-banners/lst_1.webp"
       ],
       "phone": "9848012345",
       "secondaryPhone": "",
@@ -67,9 +67,9 @@
       "type": "REAL_ESTATE",
       "isFeatured": true,
       "isPremium": true,
-      "coverImage": "https://images.choutuppal.in/listings/lst_2/cover.jpg",
+      "coverImage": "/listings-banners/lst_2.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_2/gallery_1.jpg"
+        "/listings-banners/lst_2.webp"
       ],
       "phone": "9848099887",
       "secondaryPhone": "",
@@ -101,9 +101,9 @@
       "type": "SERVICE",
       "isFeatured": false,
       "isPremium": true,
-      "coverImage": "https://images.choutuppal.in/listings/lst_3/cover.jpg",
+      "coverImage": "/listings-banners/lst_3.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_3/gallery_1.jpg"
+        "/listings-banners/lst_3.webp"
       ],
       "phone": "9440155443",
       "secondaryPhone": "",
@@ -135,9 +135,9 @@
       "type": "BUSINESS",
       "isFeatured": true,
       "isPremium": true,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_1/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_1.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_1/gallery_1.jpg"
+        "/listings-banners/lst_dir_1.webp"
       ],
       "phone": "9885374861",
       "secondaryPhone": "",
@@ -169,9 +169,9 @@
       "type": "BUSINESS",
       "isFeatured": true,
       "isPremium": true,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_2/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_2.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_2/gallery_1.jpg"
+        "/listings-banners/lst_dir_2.webp"
       ],
       "phone": "9912567621",
       "secondaryPhone": "",
@@ -203,9 +203,9 @@
       "type": "BUSINESS",
       "isFeatured": true,
       "isPremium": true,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_3/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_3.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_3/gallery_1.jpg"
+        "/listings-banners/lst_dir_3.webp"
       ],
       "phone": "9848325187",
       "secondaryPhone": "",
@@ -237,9 +237,9 @@
       "type": "BUSINESS",
       "isFeatured": true,
       "isPremium": true,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_4/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_4.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_4/gallery_1.jpg"
+        "/listings-banners/lst_dir_4.webp"
       ],
       "phone": "9348914632",
       "secondaryPhone": "",
@@ -271,9 +271,9 @@
       "type": "BUSINESS",
       "isFeatured": true,
       "isPremium": true,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_5/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_5.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_5/gallery_1.jpg"
+        "/listings-banners/lst_dir_5.webp"
       ],
       "phone": "9866073224",
       "secondaryPhone": "",
@@ -305,9 +305,9 @@
       "type": "BUSINESS",
       "isFeatured": true,
       "isPremium": true,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_6/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_6.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_6/gallery_1.jpg"
+        "/listings-banners/lst_dir_6.webp"
       ],
       "phone": "9948485484",
       "secondaryPhone": "",
@@ -339,9 +339,9 @@
       "type": "BUSINESS",
       "isFeatured": true,
       "isPremium": true,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_7/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_7.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_7/gallery_1.jpg"
+        "/listings-banners/lst_dir_7.webp"
       ],
       "phone": "9908710508",
       "secondaryPhone": "",
@@ -373,9 +373,9 @@
       "type": "BUSINESS",
       "isFeatured": true,
       "isPremium": true,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_8/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_8.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_8/gallery_1.jpg"
+        "/listings-banners/lst_dir_8.webp"
       ],
       "phone": "9848850776",
       "secondaryPhone": "",
@@ -407,9 +407,9 @@
       "type": "BUSINESS",
       "isFeatured": true,
       "isPremium": true,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_9/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_9.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_9/gallery_1.jpg"
+        "/listings-banners/lst_dir_9.webp"
       ],
       "phone": "9666346344",
       "secondaryPhone": "",
@@ -441,9 +441,9 @@
       "type": "BUSINESS",
       "isFeatured": true,
       "isPremium": true,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_10/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_10.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_10/gallery_1.jpg"
+        "/listings-banners/lst_dir_10.webp"
       ],
       "phone": "8008774663",
       "secondaryPhone": "",
@@ -475,9 +475,9 @@
       "type": "BUSINESS",
       "isFeatured": true,
       "isPremium": true,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_11/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_11.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_11/gallery_1.jpg"
+        "/listings-banners/lst_dir_11.webp"
       ],
       "phone": "8309316793",
       "secondaryPhone": "",
@@ -509,9 +509,9 @@
       "type": "BUSINESS",
       "isFeatured": true,
       "isPremium": true,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_12/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_12.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_12/gallery_1.jpg"
+        "/listings-banners/lst_dir_12.webp"
       ],
       "phone": "9912595059",
       "secondaryPhone": "",
@@ -543,9 +543,9 @@
       "type": "BUSINESS",
       "isFeatured": true,
       "isPremium": true,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_13/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_13.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_13/gallery_1.jpg"
+        "/listings-banners/lst_dir_13.webp"
       ],
       "phone": "9912625347",
       "secondaryPhone": "",
@@ -577,9 +577,9 @@
       "type": "BUSINESS",
       "isFeatured": true,
       "isPremium": true,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_14/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_14.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_14/gallery_1.jpg"
+        "/listings-banners/lst_dir_14.webp"
       ],
       "phone": "9505573462",
       "secondaryPhone": "",
@@ -611,9 +611,9 @@
       "type": "BUSINESS",
       "isFeatured": true,
       "isPremium": true,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_15/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_15.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_15/gallery_1.jpg"
+        "/listings-banners/lst_dir_15.webp"
       ],
       "phone": "9505550363",
       "secondaryPhone": "",
@@ -645,9 +645,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": true,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_16/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_16.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_16/gallery_1.jpg"
+        "/listings-banners/lst_dir_16.webp"
       ],
       "phone": "9010879649",
       "secondaryPhone": "",
@@ -679,9 +679,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": true,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_17/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_17.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_17/gallery_1.jpg"
+        "/listings-banners/lst_dir_17.webp"
       ],
       "phone": "9848563570",
       "secondaryPhone": "",
@@ -713,9 +713,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": true,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_18/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_18.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_18/gallery_1.jpg"
+        "/listings-banners/lst_dir_18.webp"
       ],
       "phone": "9985599665",
       "secondaryPhone": "",
@@ -747,9 +747,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": true,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_19/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_19.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_19/gallery_1.jpg"
+        "/listings-banners/lst_dir_19.webp"
       ],
       "phone": "9959360255",
       "secondaryPhone": "",
@@ -781,9 +781,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": true,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_20/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_20.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_20/gallery_1.jpg"
+        "/listings-banners/lst_dir_20.webp"
       ],
       "phone": "9848563292",
       "secondaryPhone": "",
@@ -815,9 +815,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": true,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_21/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_21.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_21/gallery_1.jpg"
+        "/listings-banners/lst_dir_21.webp"
       ],
       "phone": "9948489462",
       "secondaryPhone": "",
@@ -849,9 +849,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": true,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_22/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_22.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_22/gallery_1.jpg"
+        "/listings-banners/lst_dir_22.webp"
       ],
       "phone": "9848455987",
       "secondaryPhone": "",
@@ -883,9 +883,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": true,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_23/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_23.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_23/gallery_1.jpg"
+        "/listings-banners/lst_dir_23.webp"
       ],
       "phone": "9618779089",
       "secondaryPhone": "",
@@ -917,9 +917,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": true,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_24/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_24.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_24/gallery_1.jpg"
+        "/listings-banners/lst_dir_24.webp"
       ],
       "phone": "9912080812",
       "secondaryPhone": "",
@@ -951,9 +951,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": true,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_25/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_25.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_25/gallery_1.jpg"
+        "/listings-banners/lst_dir_25.webp"
       ],
       "phone": "9666108908",
       "secondaryPhone": "",
@@ -985,9 +985,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": true,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_26/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_26.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_26/gallery_1.jpg"
+        "/listings-banners/lst_dir_26.webp"
       ],
       "phone": "9948770651",
       "secondaryPhone": "",
@@ -1019,9 +1019,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": true,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_27/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_27.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_27/gallery_1.jpg"
+        "/listings-banners/lst_dir_27.webp"
       ],
       "phone": "7702348845",
       "secondaryPhone": "",
@@ -1053,9 +1053,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": true,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_28/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_28.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_28/gallery_1.jpg"
+        "/listings-banners/lst_dir_28.webp"
       ],
       "phone": "9966025089",
       "secondaryPhone": "",
@@ -1087,9 +1087,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": true,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_29/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_29.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_29/gallery_1.jpg"
+        "/listings-banners/lst_dir_29.webp"
       ],
       "phone": "9010222101",
       "secondaryPhone": "",
@@ -1121,9 +1121,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": true,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_30/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_30.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_30/gallery_1.jpg"
+        "/listings-banners/lst_dir_30.webp"
       ],
       "phone": "9705142002",
       "secondaryPhone": "",
@@ -1155,9 +1155,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_31/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_31.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_31/gallery_1.jpg"
+        "/listings-banners/lst_dir_31.webp"
       ],
       "phone": "9959894827",
       "secondaryPhone": "",
@@ -1189,9 +1189,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_32/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_32.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_32/gallery_1.jpg"
+        "/listings-banners/lst_dir_32.webp"
       ],
       "phone": "9912761434",
       "secondaryPhone": "",
@@ -1223,9 +1223,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_33/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_33.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_33/gallery_1.jpg"
+        "/listings-banners/lst_dir_33.webp"
       ],
       "phone": "9666281743",
       "secondaryPhone": "",
@@ -1257,9 +1257,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_34/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_34.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_34/gallery_1.jpg"
+        "/listings-banners/lst_dir_34.webp"
       ],
       "phone": "9553591601",
       "secondaryPhone": "",
@@ -1291,9 +1291,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_35/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_35.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_35/gallery_1.jpg"
+        "/listings-banners/lst_dir_35.webp"
       ],
       "phone": "9666456767",
       "secondaryPhone": "",
@@ -1325,9 +1325,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_36/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_36.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_36/gallery_1.jpg"
+        "/listings-banners/lst_dir_36.webp"
       ],
       "phone": "8121378378",
       "secondaryPhone": "",
@@ -1359,9 +1359,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_37/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_37.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_37/gallery_1.jpg"
+        "/listings-banners/lst_dir_37.webp"
       ],
       "phone": "9550999089",
       "secondaryPhone": "",
@@ -1393,9 +1393,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_38/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_38.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_38/gallery_1.jpg"
+        "/listings-banners/lst_dir_38.webp"
       ],
       "phone": "9014692282",
       "secondaryPhone": "",
@@ -1427,9 +1427,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_39/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_39.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_39/gallery_1.jpg"
+        "/listings-banners/lst_dir_39.webp"
       ],
       "phone": "9550606050",
       "secondaryPhone": "",
@@ -1461,9 +1461,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_40/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_40.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_40/gallery_1.jpg"
+        "/listings-banners/lst_dir_40.webp"
       ],
       "phone": "9848363847",
       "secondaryPhone": "",
@@ -1495,9 +1495,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_41/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_41.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_41/gallery_1.jpg"
+        "/listings-banners/lst_dir_41.webp"
       ],
       "phone": "7660959566",
       "secondaryPhone": "",
@@ -1529,9 +1529,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_42/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_42.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_42/gallery_1.jpg"
+        "/listings-banners/lst_dir_42.webp"
       ],
       "phone": "9848508649",
       "secondaryPhone": "",
@@ -1563,9 +1563,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_43/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_43.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_43/gallery_1.jpg"
+        "/listings-banners/lst_dir_43.webp"
       ],
       "phone": "9848178482",
       "secondaryPhone": "",
@@ -1597,9 +1597,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_44/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_44.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_44/gallery_1.jpg"
+        "/listings-banners/lst_dir_44.webp"
       ],
       "phone": "9951957357",
       "secondaryPhone": "",
@@ -1631,9 +1631,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_45/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_45.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_45/gallery_1.jpg"
+        "/listings-banners/lst_dir_45.webp"
       ],
       "phone": "9912972737",
       "secondaryPhone": "",
@@ -1665,9 +1665,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_46/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_46.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_46/gallery_1.jpg"
+        "/listings-banners/lst_dir_46.webp"
       ],
       "phone": "9852189325",
       "secondaryPhone": "",
@@ -1699,9 +1699,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_47/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_47.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_47/gallery_1.jpg"
+        "/listings-banners/lst_dir_47.webp"
       ],
       "phone": "9640201084",
       "secondaryPhone": "",
@@ -1733,9 +1733,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_48/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_48.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_48/gallery_1.jpg"
+        "/listings-banners/lst_dir_48.webp"
       ],
       "phone": "9948184391",
       "secondaryPhone": "",
@@ -1767,9 +1767,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_49/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_49.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_49/gallery_1.jpg"
+        "/listings-banners/lst_dir_49.webp"
       ],
       "phone": "9848612988",
       "secondaryPhone": "",
@@ -1801,9 +1801,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_50/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_50.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_50/gallery_1.jpg"
+        "/listings-banners/lst_dir_50.webp"
       ],
       "phone": "9848774941",
       "secondaryPhone": "",
@@ -1835,9 +1835,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_51/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_51.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_51/gallery_1.jpg"
+        "/listings-banners/lst_dir_51.webp"
       ],
       "phone": "9666680871",
       "secondaryPhone": "",
@@ -1869,9 +1869,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_52/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_52.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_52/gallery_1.jpg"
+        "/listings-banners/lst_dir_52.webp"
       ],
       "phone": "9550545362",
       "secondaryPhone": "",
@@ -1903,9 +1903,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_53/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_53.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_53/gallery_1.jpg"
+        "/listings-banners/lst_dir_53.webp"
       ],
       "phone": "9912422120",
       "secondaryPhone": "",
@@ -1937,9 +1937,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_54/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_54.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_54/gallery_1.jpg"
+        "/listings-banners/lst_dir_54.webp"
       ],
       "phone": "9550850501",
       "secondaryPhone": "",
@@ -1971,9 +1971,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_55/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_55.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_55/gallery_1.jpg"
+        "/listings-banners/lst_dir_55.webp"
       ],
       "phone": "9848923365",
       "secondaryPhone": "",
@@ -2005,9 +2005,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_56/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_56.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_56/gallery_1.jpg"
+        "/listings-banners/lst_dir_56.webp"
       ],
       "phone": "9849379305",
       "secondaryPhone": "",
@@ -2039,9 +2039,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_57/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_57.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_57/gallery_1.jpg"
+        "/listings-banners/lst_dir_57.webp"
       ],
       "phone": "9848266323",
       "secondaryPhone": "",
@@ -2073,9 +2073,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_58/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_58.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_58/gallery_1.jpg"
+        "/listings-banners/lst_dir_58.webp"
       ],
       "phone": "9948630095",
       "secondaryPhone": "",
@@ -2107,9 +2107,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_59/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_59.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_59/gallery_1.jpg"
+        "/listings-banners/lst_dir_59.webp"
       ],
       "phone": "9951021871",
       "secondaryPhone": "",
@@ -2141,9 +2141,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_60/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_60.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_60/gallery_1.jpg"
+        "/listings-banners/lst_dir_60.webp"
       ],
       "phone": "9848836847",
       "secondaryPhone": "",
@@ -2175,9 +2175,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_61/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_61.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_61/gallery_1.jpg"
+        "/listings-banners/lst_dir_61.webp"
       ],
       "phone": "9948809577",
       "secondaryPhone": "",
@@ -2209,9 +2209,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_62/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_62.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_62/gallery_1.jpg"
+        "/listings-banners/lst_dir_62.webp"
       ],
       "phone": "9912665903",
       "secondaryPhone": "",
@@ -2243,9 +2243,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_63/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_63.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_63/gallery_1.jpg"
+        "/listings-banners/lst_dir_63.webp"
       ],
       "phone": "9912435548",
       "secondaryPhone": "",
@@ -2277,9 +2277,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_64/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_64.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_64/gallery_1.jpg"
+        "/listings-banners/lst_dir_64.webp"
       ],
       "phone": "9502368505",
       "secondaryPhone": "",
@@ -2311,9 +2311,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_65/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_65.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_65/gallery_1.jpg"
+        "/listings-banners/lst_dir_65.webp"
       ],
       "phone": "9701453579",
       "secondaryPhone": "",
@@ -2345,9 +2345,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_66/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_66.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_66/gallery_1.jpg"
+        "/listings-banners/lst_dir_66.webp"
       ],
       "phone": "9848526706",
       "secondaryPhone": "",
@@ -2379,9 +2379,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_67/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_67.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_67/gallery_1.jpg"
+        "/listings-banners/lst_dir_67.webp"
       ],
       "phone": "9848442638",
       "secondaryPhone": "",
@@ -2413,9 +2413,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_68/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_68.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_68/gallery_1.jpg"
+        "/listings-banners/lst_dir_68.webp"
       ],
       "phone": "9848592424",
       "secondaryPhone": "",
@@ -2447,9 +2447,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_69/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_69.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_69/gallery_1.jpg"
+        "/listings-banners/lst_dir_69.webp"
       ],
       "phone": "9440761815",
       "secondaryPhone": "",
@@ -2481,9 +2481,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_70/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_70.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_70/gallery_1.jpg"
+        "/listings-banners/lst_dir_70.webp"
       ],
       "phone": "8309396117",
       "secondaryPhone": "",
@@ -2515,9 +2515,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_71/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_71.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_71/gallery_1.jpg"
+        "/listings-banners/lst_dir_71.webp"
       ],
       "phone": "9949034297",
       "secondaryPhone": "",
@@ -2549,9 +2549,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_72/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_72.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_72/gallery_1.jpg"
+        "/listings-banners/lst_dir_72.webp"
       ],
       "phone": "8374691172",
       "secondaryPhone": "",
@@ -2583,9 +2583,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_73/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_73.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_73/gallery_1.jpg"
+        "/listings-banners/lst_dir_73.webp"
       ],
       "phone": "9494853704",
       "secondaryPhone": "",
@@ -2617,9 +2617,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_74/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_74.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_74/gallery_1.jpg"
+        "/listings-banners/lst_dir_74.webp"
       ],
       "phone": "8498880142",
       "secondaryPhone": "",
@@ -2651,9 +2651,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_75/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_75.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_75/gallery_1.jpg"
+        "/listings-banners/lst_dir_75.webp"
       ],
       "phone": "9848927017",
       "secondaryPhone": "",
@@ -2685,9 +2685,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_76/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_76.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_76/gallery_1.jpg"
+        "/listings-banners/lst_dir_76.webp"
       ],
       "phone": "9948909577",
       "secondaryPhone": "",
@@ -2719,9 +2719,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_77/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_77.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_77/gallery_1.jpg"
+        "/listings-banners/lst_dir_77.webp"
       ],
       "phone": "9912972793",
       "secondaryPhone": "",
@@ -2753,9 +2753,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_78/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_78.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_78/gallery_1.jpg"
+        "/listings-banners/lst_dir_78.webp"
       ],
       "phone": "7893450363",
       "secondaryPhone": "",
@@ -2787,9 +2787,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_79/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_79.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_79/gallery_1.jpg"
+        "/listings-banners/lst_dir_79.webp"
       ],
       "phone": "9848740000",
       "secondaryPhone": "",
@@ -2821,9 +2821,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_80/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_80.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_80/gallery_1.jpg"
+        "/listings-banners/lst_dir_80.webp"
       ],
       "phone": "9441079555",
       "secondaryPhone": "",
@@ -2855,9 +2855,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_81/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_81.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_81/gallery_1.jpg"
+        "/listings-banners/lst_dir_81.webp"
       ],
       "phone": "8712904415",
       "secondaryPhone": "",
@@ -2889,9 +2889,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_82/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_82.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_82/gallery_1.jpg"
+        "/listings-banners/lst_dir_82.webp"
       ],
       "phone": "9912669088",
       "secondaryPhone": "",
@@ -2923,9 +2923,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_83/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_83.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_83/gallery_1.jpg"
+        "/listings-banners/lst_dir_83.webp"
       ],
       "phone": "9948322930",
       "secondaryPhone": "",
@@ -2957,9 +2957,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_84/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_84.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_84/gallery_1.jpg"
+        "/listings-banners/lst_dir_84.webp"
       ],
       "phone": "9848560372",
       "secondaryPhone": "",
@@ -2991,9 +2991,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_85/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_85.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_85/gallery_1.jpg"
+        "/listings-banners/lst_dir_85.webp"
       ],
       "phone": "9948485475",
       "secondaryPhone": "",
@@ -3025,9 +3025,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_86/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_86.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_86/gallery_1.jpg"
+        "/listings-banners/lst_dir_86.webp"
       ],
       "phone": "9848606666",
       "secondaryPhone": "",
@@ -3059,9 +3059,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_87/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_87.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_87/gallery_1.jpg"
+        "/listings-banners/lst_dir_87.webp"
       ],
       "phone": "9848660503",
       "secondaryPhone": "",
@@ -3093,9 +3093,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_88/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_88.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_88/gallery_1.jpg"
+        "/listings-banners/lst_dir_88.webp"
       ],
       "phone": "9912191201",
       "secondaryPhone": "",
@@ -3127,9 +3127,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_89/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_89.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_89/gallery_1.jpg"
+        "/listings-banners/lst_dir_89.webp"
       ],
       "phone": "9848991318",
       "secondaryPhone": "",
@@ -3161,9 +3161,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_90/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_90.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_90/gallery_1.jpg"
+        "/listings-banners/lst_dir_90.webp"
       ],
       "phone": "9908317166",
       "secondaryPhone": "",
@@ -3195,9 +3195,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_91/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_91.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_91/gallery_1.jpg"
+        "/listings-banners/lst_dir_91.webp"
       ],
       "phone": "9948903896",
       "secondaryPhone": "",
@@ -3229,9 +3229,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_92/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_92.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_92/gallery_1.jpg"
+        "/listings-banners/lst_dir_92.webp"
       ],
       "phone": "9912354391",
       "secondaryPhone": "",
@@ -3263,9 +3263,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_93/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_93.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_93/gallery_1.jpg"
+        "/listings-banners/lst_dir_93.webp"
       ],
       "phone": "9912665941",
       "secondaryPhone": "",
@@ -3297,9 +3297,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_94/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_94.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_94/gallery_1.jpg"
+        "/listings-banners/lst_dir_94.webp"
       ],
       "phone": "9949853865",
       "secondaryPhone": "",
@@ -3331,9 +3331,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_95/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_95.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_95/gallery_1.jpg"
+        "/listings-banners/lst_dir_95.webp"
       ],
       "phone": "9248036645",
       "secondaryPhone": "",
@@ -3365,9 +3365,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_96/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_96.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_96/gallery_1.jpg"
+        "/listings-banners/lst_dir_96.webp"
       ],
       "phone": "9848706659",
       "secondaryPhone": "",
@@ -3399,9 +3399,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_97/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_97.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_97/gallery_1.jpg"
+        "/listings-banners/lst_dir_97.webp"
       ],
       "phone": "9848834842",
       "secondaryPhone": "",
@@ -3433,9 +3433,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_98/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_98.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_98/gallery_1.jpg"
+        "/listings-banners/lst_dir_98.webp"
       ],
       "phone": "9010838151",
       "secondaryPhone": "",
@@ -3467,9 +3467,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_99/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_99.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_99/gallery_1.jpg"
+        "/listings-banners/lst_dir_99.webp"
       ],
       "phone": "9848927143",
       "secondaryPhone": "",
@@ -3501,9 +3501,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_100/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_100.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_100/gallery_1.jpg"
+        "/listings-banners/lst_dir_100.webp"
       ],
       "phone": "9542081177",
       "secondaryPhone": "",
@@ -3535,9 +3535,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_101/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_101.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_101/gallery_1.jpg"
+        "/listings-banners/lst_dir_101.webp"
       ],
       "phone": "9948458557",
       "secondaryPhone": "",
@@ -3569,9 +3569,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_102/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_102.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_102/gallery_1.jpg"
+        "/listings-banners/lst_dir_102.webp"
       ],
       "phone": "9849078227",
       "secondaryPhone": "",
@@ -3603,9 +3603,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_103/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_103.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_103/gallery_1.jpg"
+        "/listings-banners/lst_dir_103.webp"
       ],
       "phone": "9912101391",
       "secondaryPhone": "",
@@ -3637,9 +3637,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_104/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_104.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_104/gallery_1.jpg"
+        "/listings-banners/lst_dir_104.webp"
       ],
       "phone": "9912669050",
       "secondaryPhone": "",
@@ -3671,9 +3671,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_105/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_105.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_105/gallery_1.jpg"
+        "/listings-banners/lst_dir_105.webp"
       ],
       "phone": "9848228026",
       "secondaryPhone": "",
@@ -3705,9 +3705,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_106/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_106.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_106/gallery_1.jpg"
+        "/listings-banners/lst_dir_106.webp"
       ],
       "phone": "9177675777",
       "secondaryPhone": "",
@@ -3739,9 +3739,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_107/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_107.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_107/gallery_1.jpg"
+        "/listings-banners/lst_dir_107.webp"
       ],
       "phone": "7661906717",
       "secondaryPhone": "",
@@ -3773,9 +3773,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_108/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_108.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_108/gallery_1.jpg"
+        "/listings-banners/lst_dir_108.webp"
       ],
       "phone": "9030939896",
       "secondaryPhone": "",
@@ -3807,9 +3807,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_109/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_109.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_109/gallery_1.jpg"
+        "/listings-banners/lst_dir_109.webp"
       ],
       "phone": "9848409837",
       "secondaryPhone": "",
@@ -3841,9 +3841,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_110/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_110.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_110/gallery_1.jpg"
+        "/listings-banners/lst_dir_110.webp"
       ],
       "phone": "9848842616",
       "secondaryPhone": "",
@@ -3875,9 +3875,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_111/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_111.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_111/gallery_1.jpg"
+        "/listings-banners/lst_dir_111.webp"
       ],
       "phone": "9948138552",
       "secondaryPhone": "",
@@ -3909,9 +3909,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_112/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_112.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_112/gallery_1.jpg"
+        "/listings-banners/lst_dir_112.webp"
       ],
       "phone": "9948417525",
       "secondaryPhone": "",
@@ -3943,9 +3943,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_113/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_113.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_113/gallery_1.jpg"
+        "/listings-banners/lst_dir_113.webp"
       ],
       "phone": "9247495676",
       "secondaryPhone": "",
@@ -3977,9 +3977,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_114/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_114.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_114/gallery_1.jpg"
+        "/listings-banners/lst_dir_114.webp"
       ],
       "phone": "9963312614",
       "secondaryPhone": "",
@@ -4011,9 +4011,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_115/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_115.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_115/gallery_1.jpg"
+        "/listings-banners/lst_dir_115.webp"
       ],
       "phone": "9948234248",
       "secondaryPhone": "",
@@ -4045,9 +4045,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_116/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_116.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_116/gallery_1.jpg"
+        "/listings-banners/lst_dir_116.webp"
       ],
       "phone": "9849294931",
       "secondaryPhone": "",
@@ -4079,9 +4079,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_117/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_117.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_117/gallery_1.jpg"
+        "/listings-banners/lst_dir_117.webp"
       ],
       "phone": "9912654777",
       "secondaryPhone": "",
@@ -4113,9 +4113,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_118/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_118.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_118/gallery_1.jpg"
+        "/listings-banners/lst_dir_118.webp"
       ],
       "phone": "9948938668",
       "secondaryPhone": "",
@@ -4147,9 +4147,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_119/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_119.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_119/gallery_1.jpg"
+        "/listings-banners/lst_dir_119.webp"
       ],
       "phone": "9848227693",
       "secondaryPhone": "",
@@ -4181,9 +4181,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_120/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_120.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_120/gallery_1.jpg"
+        "/listings-banners/lst_dir_120.webp"
       ],
       "phone": "9848665237",
       "secondaryPhone": "",
@@ -4215,9 +4215,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_121/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_121.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_121/gallery_1.jpg"
+        "/listings-banners/lst_dir_121.webp"
       ],
       "phone": "9640047092",
       "secondaryPhone": "",
@@ -4249,9 +4249,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_122/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_122.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_122/gallery_1.jpg"
+        "/listings-banners/lst_dir_122.webp"
       ],
       "phone": "9848768589",
       "secondaryPhone": "",
@@ -4283,9 +4283,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_123/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_123.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_123/gallery_1.jpg"
+        "/listings-banners/lst_dir_123.webp"
       ],
       "phone": "9948225446",
       "secondaryPhone": "",
@@ -4317,9 +4317,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_124/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_124.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_124/gallery_1.jpg"
+        "/listings-banners/lst_dir_124.webp"
       ],
       "phone": "9912665823",
       "secondaryPhone": "",
@@ -4351,9 +4351,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_125/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_125.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_125/gallery_1.jpg"
+        "/listings-banners/lst_dir_125.webp"
       ],
       "phone": "9951114406",
       "secondaryPhone": "",
@@ -4385,9 +4385,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_126/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_126.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_126/gallery_1.jpg"
+        "/listings-banners/lst_dir_126.webp"
       ],
       "phone": "9848322141",
       "secondaryPhone": "",
@@ -4419,9 +4419,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_127/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_127.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_127/gallery_1.jpg"
+        "/listings-banners/lst_dir_127.webp"
       ],
       "phone": "9515444271",
       "secondaryPhone": "",
@@ -4453,9 +4453,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_128/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_128.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_128/gallery_1.jpg"
+        "/listings-banners/lst_dir_128.webp"
       ],
       "phone": "9701525223",
       "secondaryPhone": "",
@@ -4487,9 +4487,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_129/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_129.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_129/gallery_1.jpg"
+        "/listings-banners/lst_dir_129.webp"
       ],
       "phone": "9010003382",
       "secondaryPhone": "",
@@ -4521,9 +4521,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_130/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_130.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_130/gallery_1.jpg"
+        "/listings-banners/lst_dir_130.webp"
       ],
       "phone": "9948161786",
       "secondaryPhone": "",
@@ -4555,9 +4555,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_131/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_131.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_131/gallery_1.jpg"
+        "/listings-banners/lst_dir_131.webp"
       ],
       "phone": "9912139210",
       "secondaryPhone": "",
@@ -4589,9 +4589,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_132/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_132.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_132/gallery_1.jpg"
+        "/listings-banners/lst_dir_132.webp"
       ],
       "phone": "9701601613",
       "secondaryPhone": "",
@@ -4623,9 +4623,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_133/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_133.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_133/gallery_1.jpg"
+        "/listings-banners/lst_dir_133.webp"
       ],
       "phone": "9666365552",
       "secondaryPhone": "",
@@ -4657,9 +4657,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_134/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_134.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_134/gallery_1.jpg"
+        "/listings-banners/lst_dir_134.webp"
       ],
       "phone": "9948485483",
       "secondaryPhone": "",
@@ -4691,9 +4691,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_135/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_135.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_135/gallery_1.jpg"
+        "/listings-banners/lst_dir_135.webp"
       ],
       "phone": "9912578497",
       "secondaryPhone": "",
@@ -4725,9 +4725,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_136/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_136.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_136/gallery_1.jpg"
+        "/listings-banners/lst_dir_136.webp"
       ],
       "phone": "9948647472",
       "secondaryPhone": "",
@@ -4759,9 +4759,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_137/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_137.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_137/gallery_1.jpg"
+        "/listings-banners/lst_dir_137.webp"
       ],
       "phone": "9989765666",
       "secondaryPhone": "",
@@ -4793,9 +4793,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_138/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_138.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_138/gallery_1.jpg"
+        "/listings-banners/lst_dir_138.webp"
       ],
       "phone": "9912640673",
       "secondaryPhone": "",
@@ -4827,9 +4827,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_139/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_139.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_139/gallery_1.jpg"
+        "/listings-banners/lst_dir_139.webp"
       ],
       "phone": "9505103009",
       "secondaryPhone": "",
@@ -4861,9 +4861,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_140/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_140.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_140/gallery_1.jpg"
+        "/listings-banners/lst_dir_140.webp"
       ],
       "phone": "9110383477",
       "secondaryPhone": "",
@@ -4895,9 +4895,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_141/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_141.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_141/gallery_1.jpg"
+        "/listings-banners/lst_dir_141.webp"
       ],
       "phone": "6281298982",
       "secondaryPhone": "",
@@ -4929,9 +4929,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_142/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_142.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_142/gallery_1.jpg"
+        "/listings-banners/lst_dir_142.webp"
       ],
       "phone": "9912640613",
       "secondaryPhone": "",
@@ -4963,9 +4963,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_143/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_143.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_143/gallery_1.jpg"
+        "/listings-banners/lst_dir_143.webp"
       ],
       "phone": "9848730946",
       "secondaryPhone": "",
@@ -4997,9 +4997,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_144/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_144.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_144/gallery_1.jpg"
+        "/listings-banners/lst_dir_144.webp"
       ],
       "phone": "9397171789",
       "secondaryPhone": "",
@@ -5031,9 +5031,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_145/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_145.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_145/gallery_1.jpg"
+        "/listings-banners/lst_dir_145.webp"
       ],
       "phone": "6303991635",
       "secondaryPhone": "",
@@ -5065,9 +5065,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_146/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_146.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_146/gallery_1.jpg"
+        "/listings-banners/lst_dir_146.webp"
       ],
       "phone": "7013550117",
       "secondaryPhone": "",
@@ -5099,9 +5099,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_147/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_147.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_147/gallery_1.jpg"
+        "/listings-banners/lst_dir_147.webp"
       ],
       "phone": "7675046164",
       "secondaryPhone": "",
@@ -5133,9 +5133,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_148/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_148.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_148/gallery_1.jpg"
+        "/listings-banners/lst_dir_148.webp"
       ],
       "phone": "9885676198",
       "secondaryPhone": "",
@@ -5167,9 +5167,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_149/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_149.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_149/gallery_1.jpg"
+        "/listings-banners/lst_dir_149.webp"
       ],
       "phone": "9290169419",
       "secondaryPhone": "",
@@ -5201,9 +5201,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_150/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_150.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_150/gallery_1.jpg"
+        "/listings-banners/lst_dir_150.webp"
       ],
       "phone": "9866313215",
       "secondaryPhone": "",
@@ -5235,9 +5235,9 @@
       "type": "REAL_ESTATE",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_151/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_151.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_151/gallery_1.jpg"
+        "/listings-banners/lst_dir_151.webp"
       ],
       "phone": "9553727705",
       "secondaryPhone": "",
@@ -5269,9 +5269,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_152/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_152.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_152/gallery_1.jpg"
+        "/listings-banners/lst_dir_152.webp"
       ],
       "phone": "9848732428",
       "secondaryPhone": "",
@@ -5303,9 +5303,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_153/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_153.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_153/gallery_1.jpg"
+        "/listings-banners/lst_dir_153.webp"
       ],
       "phone": "9440102093",
       "secondaryPhone": "",
@@ -5337,9 +5337,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_154/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_154.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_154/gallery_1.jpg"
+        "/listings-banners/lst_dir_154.webp"
       ],
       "phone": "9246334470",
       "secondaryPhone": "",
@@ -5371,9 +5371,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_155/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_155.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_155/gallery_1.jpg"
+        "/listings-banners/lst_dir_155.webp"
       ],
       "phone": "9912640534",
       "secondaryPhone": "",
@@ -5405,9 +5405,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_156/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_156.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_156/gallery_1.jpg"
+        "/listings-banners/lst_dir_156.webp"
       ],
       "phone": "9848285568",
       "secondaryPhone": "",
@@ -5439,9 +5439,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_157/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_157.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_157/gallery_1.jpg"
+        "/listings-banners/lst_dir_157.webp"
       ],
       "phone": "8328316035",
       "secondaryPhone": "",
@@ -5473,9 +5473,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_158/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_158.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_158/gallery_1.jpg"
+        "/listings-banners/lst_dir_158.webp"
       ],
       "phone": "9963774545",
       "secondaryPhone": "",
@@ -5507,9 +5507,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_159/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_159.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_159/gallery_1.jpg"
+        "/listings-banners/lst_dir_159.webp"
       ],
       "phone": "9440714358",
       "secondaryPhone": "",
@@ -5541,9 +5541,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_160/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_160.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_160/gallery_1.jpg"
+        "/listings-banners/lst_dir_160.webp"
       ],
       "phone": "9848011533",
       "secondaryPhone": "",
@@ -5575,9 +5575,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_161/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_161.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_161/gallery_1.jpg"
+        "/listings-banners/lst_dir_161.webp"
       ],
       "phone": "9505084109",
       "secondaryPhone": "",
@@ -5609,9 +5609,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_162/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_162.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_162/gallery_1.jpg"
+        "/listings-banners/lst_dir_162.webp"
       ],
       "phone": "9948188095",
       "secondaryPhone": "",
@@ -5643,9 +5643,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_163/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_163.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_163/gallery_1.jpg"
+        "/listings-banners/lst_dir_163.webp"
       ],
       "phone": "9542556997",
       "secondaryPhone": "",
@@ -5677,9 +5677,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_164/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_164.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_164/gallery_1.jpg"
+        "/listings-banners/lst_dir_164.webp"
       ],
       "phone": "8499997575",
       "secondaryPhone": "",
@@ -5711,9 +5711,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_165/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_165.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_165/gallery_1.jpg"
+        "/listings-banners/lst_dir_165.webp"
       ],
       "phone": "9848951562",
       "secondaryPhone": "",
@@ -5745,9 +5745,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_166/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_166.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_166/gallery_1.jpg"
+        "/listings-banners/lst_dir_166.webp"
       ],
       "phone": "9948004549",
       "secondaryPhone": "",
@@ -5779,9 +5779,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_167/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_167.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_167/gallery_1.jpg"
+        "/listings-banners/lst_dir_167.webp"
       ],
       "phone": "9848395030",
       "secondaryPhone": "",
@@ -5813,9 +5813,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_168/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_168.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_168/gallery_1.jpg"
+        "/listings-banners/lst_dir_168.webp"
       ],
       "phone": "6305864392",
       "secondaryPhone": "",
@@ -5847,9 +5847,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_169/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_169.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_169/gallery_1.jpg"
+        "/listings-banners/lst_dir_169.webp"
       ],
       "phone": "9848912418",
       "secondaryPhone": "",
@@ -5881,9 +5881,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_170/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_170.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_170/gallery_1.jpg"
+        "/listings-banners/lst_dir_170.webp"
       ],
       "phone": "9848287983",
       "secondaryPhone": "",
@@ -5915,9 +5915,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_171/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_171.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_171/gallery_1.jpg"
+        "/listings-banners/lst_dir_171.webp"
       ],
       "phone": "9948257424",
       "secondaryPhone": "",
@@ -5949,9 +5949,9 @@
       "type": "REAL_ESTATE",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_172/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_172.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_172/gallery_1.jpg"
+        "/listings-banners/lst_dir_172.webp"
       ],
       "phone": "9948078062",
       "secondaryPhone": "",
@@ -5983,9 +5983,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_173/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_173.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_173/gallery_1.jpg"
+        "/listings-banners/lst_dir_173.webp"
       ],
       "phone": "9553905779",
       "secondaryPhone": "",
@@ -6017,9 +6017,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_174/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_174.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_174/gallery_1.jpg"
+        "/listings-banners/lst_dir_174.webp"
       ],
       "phone": "9848419203",
       "secondaryPhone": "",
@@ -6051,9 +6051,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_175/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_175.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_175/gallery_1.jpg"
+        "/listings-banners/lst_dir_175.webp"
       ],
       "phone": "7661044133",
       "secondaryPhone": "",
@@ -6085,9 +6085,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_176/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_176.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_176/gallery_1.jpg"
+        "/listings-banners/lst_dir_176.webp"
       ],
       "phone": "9948825187",
       "secondaryPhone": "",
@@ -6119,9 +6119,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_177/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_177.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_177/gallery_1.jpg"
+        "/listings-banners/lst_dir_177.webp"
       ],
       "phone": "9985006274",
       "secondaryPhone": "",
@@ -6153,9 +6153,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_178/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_178.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_178/gallery_1.jpg"
+        "/listings-banners/lst_dir_178.webp"
       ],
       "phone": "9848242274",
       "secondaryPhone": "",
@@ -6187,9 +6187,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_179/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_179.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_179/gallery_1.jpg"
+        "/listings-banners/lst_dir_179.webp"
       ],
       "phone": "9848276768",
       "secondaryPhone": "",
@@ -6221,9 +6221,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_180/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_180.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_180/gallery_1.jpg"
+        "/listings-banners/lst_dir_180.webp"
       ],
       "phone": "9912163094",
       "secondaryPhone": "",
@@ -6255,9 +6255,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_181/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_181.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_181/gallery_1.jpg"
+        "/listings-banners/lst_dir_181.webp"
       ],
       "phone": "9010220245",
       "secondaryPhone": "",
@@ -6289,9 +6289,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_182/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_182.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_182/gallery_1.jpg"
+        "/listings-banners/lst_dir_182.webp"
       ],
       "phone": "9951255481",
       "secondaryPhone": "",
@@ -6323,9 +6323,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_183/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_183.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_183/gallery_1.jpg"
+        "/listings-banners/lst_dir_183.webp"
       ],
       "phone": "9848578478",
       "secondaryPhone": "",
@@ -6357,9 +6357,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_184/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_184.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_184/gallery_1.jpg"
+        "/listings-banners/lst_dir_184.webp"
       ],
       "phone": "9876543210",
       "secondaryPhone": "",
@@ -6391,9 +6391,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_185/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_185.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_185/gallery_1.jpg"
+        "/listings-banners/lst_dir_185.webp"
       ],
       "phone": "9393631656",
       "secondaryPhone": "",
@@ -6425,9 +6425,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_186/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_186.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_186/gallery_1.jpg"
+        "/listings-banners/lst_dir_186.webp"
       ],
       "phone": "7842227538",
       "secondaryPhone": "",
@@ -6459,9 +6459,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_187/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_187.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_187/gallery_1.jpg"
+        "/listings-banners/lst_dir_187.webp"
       ],
       "phone": "9848873214",
       "secondaryPhone": "",
@@ -6493,9 +6493,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_188/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_188.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_188/gallery_1.jpg"
+        "/listings-banners/lst_dir_188.webp"
       ],
       "phone": "9010326209",
       "secondaryPhone": "",
@@ -6527,9 +6527,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_189/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_189.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_189/gallery_1.jpg"
+        "/listings-banners/lst_dir_189.webp"
       ],
       "phone": "9848961434",
       "secondaryPhone": "",
@@ -6561,9 +6561,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_190/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_190.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_190/gallery_1.jpg"
+        "/listings-banners/lst_dir_190.webp"
       ],
       "phone": "9948408202",
       "secondaryPhone": "",
@@ -6595,9 +6595,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_191/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_191.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_191/gallery_1.jpg"
+        "/listings-banners/lst_dir_191.webp"
       ],
       "phone": "9948261667",
       "secondaryPhone": "",
@@ -6629,9 +6629,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_192/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_192.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_192/gallery_1.jpg"
+        "/listings-banners/lst_dir_192.webp"
       ],
       "phone": "9640174201",
       "secondaryPhone": "",
@@ -6663,9 +6663,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_193/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_193.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_193/gallery_1.jpg"
+        "/listings-banners/lst_dir_193.webp"
       ],
       "phone": "9502461005",
       "secondaryPhone": "",
@@ -6697,9 +6697,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_194/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_194.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_194/gallery_1.jpg"
+        "/listings-banners/lst_dir_194.webp"
       ],
       "phone": "9948949037",
       "secondaryPhone": "",
@@ -6731,9 +6731,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_195/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_195.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_195/gallery_1.jpg"
+        "/listings-banners/lst_dir_195.webp"
       ],
       "phone": "9866361431",
       "secondaryPhone": "",
@@ -6765,9 +6765,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_196/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_196.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_196/gallery_1.jpg"
+        "/listings-banners/lst_dir_196.webp"
       ],
       "phone": "9848112630",
       "secondaryPhone": "",
@@ -6799,9 +6799,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_197/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_197.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_197/gallery_1.jpg"
+        "/listings-banners/lst_dir_197.webp"
       ],
       "phone": "8499870219",
       "secondaryPhone": "",
@@ -6833,9 +6833,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_198/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_198.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_198/gallery_1.jpg"
+        "/listings-banners/lst_dir_198.webp"
       ],
       "phone": "9542724488",
       "secondaryPhone": "",
@@ -6867,9 +6867,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_199/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_199.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_199/gallery_1.jpg"
+        "/listings-banners/lst_dir_199.webp"
       ],
       "phone": "9573453174",
       "secondaryPhone": "",
@@ -6901,9 +6901,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_200/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_200.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_200/gallery_1.jpg"
+        "/listings-banners/lst_dir_200.webp"
       ],
       "phone": "9948108923",
       "secondaryPhone": "",
@@ -6935,9 +6935,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_201/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_201.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_201/gallery_1.jpg"
+        "/listings-banners/lst_dir_201.webp"
       ],
       "phone": "7981438858",
       "secondaryPhone": "",
@@ -6969,9 +6969,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_202/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_202.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_202/gallery_1.jpg"
+        "/listings-banners/lst_dir_202.webp"
       ],
       "phone": "9492143100",
       "secondaryPhone": "",
@@ -7003,9 +7003,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_203/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_203.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_203/gallery_1.jpg"
+        "/listings-banners/lst_dir_203.webp"
       ],
       "phone": "9848668398",
       "secondaryPhone": "",
@@ -7037,9 +7037,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_204/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_204.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_204/gallery_1.jpg"
+        "/listings-banners/lst_dir_204.webp"
       ],
       "phone": "8106492218",
       "secondaryPhone": "",
@@ -7071,9 +7071,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_205/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_205.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_205/gallery_1.jpg"
+        "/listings-banners/lst_dir_205.webp"
       ],
       "phone": "9848069503",
       "secondaryPhone": "",
@@ -7105,9 +7105,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_206/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_206.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_206/gallery_1.jpg"
+        "/listings-banners/lst_dir_206.webp"
       ],
       "phone": "9949034281",
       "secondaryPhone": "",
@@ -7139,9 +7139,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_207/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_207.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_207/gallery_1.jpg"
+        "/listings-banners/lst_dir_207.webp"
       ],
       "phone": "9912138904",
       "secondaryPhone": "",
@@ -7173,9 +7173,9 @@
       "type": "BUSINESS",
       "isFeatured": false,
       "isPremium": false,
-      "coverImage": "https://images.choutuppal.in/listings/lst_dir_208/cover.jpg",
+      "coverImage": "/listings-banners/lst_dir_208.webp",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_dir_208/gallery_1.jpg"
+        "/listings-banners/lst_dir_208.webp"
       ],
       "phone": "9100280082",
       "secondaryPhone": "",
@@ -7205,10 +7205,10 @@
       "slug": "nalgonda-sweets-&-bakers-territory_nalgonda",
       "status": "APPROVED",
       "phone": "9848011223",
-      "coverImage": "https://images.choutuppal.in/listings/lst_test_1793019978277/cover.jpg",
+      "coverImage": "/listings-banners/lst_test_1793019978277.webp",
       "address": "Clock Tower Center, Nalgonda",
       "gallery": [
-        "https://images.choutuppal.in/listings/lst_test_1793019978277/gallery_1.jpg"
+        "/listings-banners/lst_test_1793019978277.webp"
       ]
     }
   ],
@@ -11735,6 +11735,727 @@
       "views": 1250,
       "createdAt": "2026-10-25T00:00:00.000Z",
       "territoryId": "territory_choutuppal"
+    },
+    {
+      "id": "news_auto_1798242822055_mpuw",
+      "slug": "choutuppal-news-my3nchpj",
+      "title": "సంక్రాంతికి పంతంగి త్వరగా దాటేలా ప్రయత్నాలు - హైదరాబాద్ -విజయవాడ ...",
+      "teluguTitle": "Local News Desk • చౌటుప్పల్ తాజా వార్త",
+      "summary": "Hyderabad To Vijayawada Road Works: హైదరాబాద్​-విజయవాడ వెళ్లే జాతీయ రహదారిపై నిర్మాణంలో ఉన్న పైవంతెనల కారణంగా తీవ్ర ట్రాఫిక్​ సమస్య తలెత్తుతోంది. సంక్రాంతి నేపథ్యంలో ఈ రూట్​లో వెళ్లే వాహనదారులు ఆందోళన",
+      "content": "<h2>చౌటుప్పల్ తాజా వార్త సారాంశం</h2>\n<p>Hyderabad To Vijayawada Road Works: హైదరాబాద్​-విజయవాడ వెళ్లే జాతీయ రహదారిపై నిర్మాణంలో ఉన్న పైవంతెనల కారణంగా తీవ్ర ట్రాఫిక్​ సమస్య తలెత్తుతోంది. సంక్రాంతి నేపథ్యంలో ఈ రూట్​లో వెళ్లే వాహనదారులు ఆందోళన</p>\n<ul>\n  <li><strong>ప్రాంతం:</strong> చౌటుప్పల్ / యాదాద్రి భువనగిరి జిల్లా</li>\n  <li><strong>విభాగం:</strong> Municipality & Infra</li>\n  <li><strong>వార్తా మూలం (Source):</strong> Local News Desk (25 డిసెంబర్, 2026)</li>\n</ul>\n<blockquote><p>మరిన్ని వివరాల కోసం అసలు వార్తా కథనాన్ని దిగువ లింక్ ద్వారా చదవవచ్చు: <a href=\"https://www.etvbharat.com/te/opinion/progress-of-work-on-the-national-highway-from-vijayawada-to-hyderabad-tgn26122502531\" target=\"_blank\" rel=\"noopener noreferrer\">Local News Desk — పూర్తి వార్త చదవండి</a></p></blockquote>",
+      "coverImage": "https://www.bing.com/th?id=ONUT.B86BJKyddH3pX9iTElZkcg&pid=News",
+      "category": "Municipality & Infra",
+      "territoryId": "territory_choutuppal",
+      "isPublished": true,
+      "status": "published",
+      "postType": "news",
+      "authorName": "చౌటుప్పల్ న్యూస్ డెస్క్",
+      "authorRole": "Auto News Curated (Local News Desk)",
+      "tags": [
+        "Choutuppal",
+        "చౌటుప్పల్",
+        "Municipality & Infra"
+      ],
+      "featured": false,
+      "readingTimeMinutes": 1,
+      "seoTitle": "సంక్రాంతికి పంతంగి త్వరగా దాటేలా ప్రయత్నాలు - హైదరాబాద్ -వ | Choutuppal News",
+      "seoDescription": "Hyderabad To Vijayawada Road Works: హైదరాబాద్​-విజయవాడ వెళ్లే జాతీయ రహదారిపై నిర్మాణంలో ఉన్న పైవంతెనల కారణంగా తీవ్ర ట్రాఫిక్​ సమస్య తలెత్తుతోంది. సంక్రాంతి",
+      "focusKeyword": "Choutuppal latest news",
+      "allowComments": true,
+      "reactions": {
+        "like": 0,
+        "love": 0,
+        "insightful": 0
+      },
+      "comments": [],
+      "views": 0,
+      "createdAt": "2026-12-25T02:26:00.000Z",
+      "publishedAt": "2026-12-25T23:53:42.055Z",
+      "updatedAt": "2026-12-25T02:26:00.000Z",
+      "sourceUrl": "https://www.etvbharat.com/te/opinion/progress-of-work-on-the-national-highway-from-vijayawada-to-hyderabad-tgn26122502531",
+      "sourceName": "Local News Desk",
+      "automationSource": "daily_news_auto"
+    },
+    {
+      "id": "news_auto_1798242822055_84f7",
+      "slug": "choutuppal-news-my3nchpj",
+      "title": "జాతీయ రహదారిపై వాహనాల రద్దీ",
+      "teluguTitle": "Local News Desk • చౌటుప్పల్ తాజా వార్త",
+      "summary": "క్రిస్మస్‌, వరుస సెలవుల నేపథ్యంలో హైదరాబాద్‌-విజయవాడ ప్రాంతాలవైపు వెళ్లే వారి వాహనాలతో యాదాద్రి భువనగిరి జిల్లా చౌటుప్పల్‌ పట్టణంలో రద్దీ నెలకొంది.",
+      "content": "<h2>చౌటుప్పల్ తాజా వార్త సారాంశం</h2>\n<p>క్రిస్మస్‌, వరుస సెలవుల నేపథ్యంలో హైదరాబాద్‌-విజయవాడ ప్రాంతాలవైపు వెళ్లే వారి వాహనాలతో యాదాద్రి భువనగిరి జిల్లా చౌటుప్పల్‌ పట్టణంలో రద్దీ నెలకొంది.</p>\n<ul>\n  <li><strong>ప్రాంతం:</strong> చౌటుప్పల్ / యాదాద్రి భువనగిరి జిల్లా</li>\n  <li><strong>విభాగం:</strong> Local News</li>\n  <li><strong>వార్తా మూలం (Source):</strong> Local News Desk (25 డిసెంబర్, 2026)</li>\n</ul>\n<blockquote><p>మరిన్ని వివరాల కోసం అసలు వార్తా కథనాన్ని దిగువ లింక్ ద్వారా చదవవచ్చు: <a href=\"https://www.andhrajyothy.com/2026/telangana/nalgonda/hyderabad-vijayawada-highway-traffic-jam-choutuppal-5-km-congestion-1589325.html\" target=\"_blank\" rel=\"noopener noreferrer\">Local News Desk — పూర్తి వార్త చదవండి</a></p></blockquote>",
+      "coverImage": "https://www.bing.com/th?id=ONUT.LKhe7YLuuyRoylE_Rl8w3A&pid=News",
+      "category": "Local News",
+      "territoryId": "territory_choutuppal",
+      "isPublished": true,
+      "status": "published",
+      "postType": "news",
+      "authorName": "చౌటుప్పల్ న్యూస్ డెస్క్",
+      "authorRole": "Auto News Curated (Local News Desk)",
+      "tags": [
+        "Choutuppal",
+        "చౌటుప్పల్",
+        "Local News"
+      ],
+      "featured": false,
+      "readingTimeMinutes": 1,
+      "seoTitle": "జాతీయ రహదారిపై వాహనాల రద్దీ | Choutuppal News",
+      "seoDescription": "క్రిస్మస్‌, వరుస సెలవుల నేపథ్యంలో హైదరాబాద్‌-విజయవాడ ప్రాంతాలవైపు వెళ్లే వారి వాహనాలతో యాదాద్రి భువనగిరి జిల్లా చౌటుప్పల్‌ పట్టణంలో రద్దీ నెలకొంది.",
+      "focusKeyword": "Choutuppal latest news",
+      "allowComments": true,
+      "reactions": {
+        "like": 0,
+        "love": 0,
+        "insightful": 0
+      },
+      "comments": [],
+      "views": 0,
+      "createdAt": "2026-12-25T05:22:00.000Z",
+      "publishedAt": "2026-12-25T23:53:42.055Z",
+      "updatedAt": "2026-12-25T05:22:00.000Z",
+      "sourceUrl": "https://www.andhrajyothy.com/2026/telangana/nalgonda/hyderabad-vijayawada-highway-traffic-jam-choutuppal-5-km-congestion-1589325.html",
+      "sourceName": "Local News Desk",
+      "automationSource": "daily_news_auto"
+    },
+    {
+      "id": "news_auto_1798165342562_a05y",
+      "slug": "choutuppal-news-my2d7tve",
+      "title": "శబరిమల ఘటనలపై NHRCకి ఫిర్యాదు.. మృతుల కుటుంబాలకు రూ.కోటి పరిహారం ...",
+      "teluguTitle": "Local News Desk • చౌటుప్పల్ తాజా వార్త",
+      "summary": "చౌటుప్పల్, మేజర్ న్యూస్: శబరిమల అయ్యప్ప స్వామి దర్శనానికి వెళ్తున్న భక్తుల మరణాలు, రోడ్డు ప్రమాదాలు, గాయాలు, రద్దీ నియంత్రణలో వైఫల్యాలు, కనీస సౌకర్యాల ...",
+      "content": "<h2>చౌటుప్పల్ తాజా వార్త సారాంశం</h2>\n<p>చౌటుప్పల్, మేజర్ న్యూస్: శబరిమల అయ్యప్ప స్వామి దర్శనానికి వెళ్తున్న భక్తుల మరణాలు, రోడ్డు ప్రమాదాలు, గాయాలు, రద్దీ నియంత్రణలో వైఫల్యాలు, కనీస సౌకర్యాల ...</p>\n<ul>\n  <li><strong>ప్రాంతం:</strong> చౌటుప్పల్ / యాదాద్రి భువనగిరి జిల్లా</li>\n  <li><strong>విభాగం:</strong> Municipality & Infra</li>\n  <li><strong>వార్తా మూలం (Source):</strong> Local News Desk (24 డిసెంబర్, 2026)</li>\n</ul>\n<blockquote><p>మరిన్ని వివరాల కోసం అసలు వార్తా కథనాన్ని దిగువ లింక్ ద్వారా చదవవచ్చు: <a href=\"https://www.suryaa.com/telugu-news/telangana/letter-4\" target=\"_blank\" rel=\"noopener noreferrer\">Local News Desk — పూర్తి వార్త చదవండి</a></p></blockquote>",
+      "coverImage": "https://suryaa.com/cms/postImages/2026-12-24/1798125304_IMG20261224WA0138_16x9.jpg",
+      "category": "Municipality & Infra",
+      "territoryId": "territory_choutuppal",
+      "isPublished": true,
+      "status": "published",
+      "postType": "news",
+      "authorName": "చౌటుప్పల్ న్యూస్ డెస్క్",
+      "authorRole": "Auto News Curated (Local News Desk)",
+      "tags": [
+        "Choutuppal",
+        "చౌటుప్పల్",
+        "Municipality & Infra"
+      ],
+      "featured": false,
+      "readingTimeMinutes": 1,
+      "seoTitle": "శబరిమల ఘటనలపై NHRCకి ఫిర్యాదు.. మృతుల కుటుంబాలకు రూ.కోటి ప | Choutuppal News",
+      "seoDescription": "చౌటుప్పల్, మేజర్ న్యూస్: శబరిమల అయ్యప్ప స్వామి దర్శనానికి వెళ్తున్న భక్తుల మరణాలు, రోడ్డు ప్రమాదాలు, గాయాలు, రద్దీ నియంత్రణలో వైఫల్యాలు, కనీస సౌకర్యాల ...",
+      "focusKeyword": "Choutuppal latest news",
+      "allowComments": true,
+      "reactions": {
+        "like": 0,
+        "love": 0,
+        "insightful": 0
+      },
+      "comments": [],
+      "views": 0,
+      "createdAt": "2026-12-24T07:15:00.000Z",
+      "publishedAt": "2026-12-25T02:22:22.562Z",
+      "updatedAt": "2026-12-24T07:15:00.000Z",
+      "sourceUrl": "https://www.suryaa.com/telugu-news/telangana/letter-4",
+      "sourceName": "Local News Desk",
+      "automationSource": "daily_news_auto"
+    },
+    {
+      "id": "news_auto_1798165342201_9k04",
+      "slug": "choutuppal-news-my2d7tvd",
+      "title": "వరుస సెలవులు..జాతీయ రహదారిపై బారులు తీరిన వాహనాలు",
+      "teluguTitle": "Local News Desk • చౌటుప్పల్ తాజా వార్త",
+      "summary": "యాదాద్రి జిల్లా చౌటుప్పల్-విజయవాడ జాతీయ రహదారిపై వాహనాల రద్ది నెలకుంది. దీంతో వాహనదారులు తీవ్ర ...",
+      "content": "<h2>చౌటుప్పల్ తాజా వార్త సారాంశం</h2>\n<p>యాదాద్రి జిల్లా చౌటుప్పల్-విజయవాడ జాతీయ రహదారిపై వాహనాల రద్ది నెలకుంది. దీంతో వాహనదారులు తీవ్ర ...</p>\n<ul>\n  <li><strong>ప్రాంతం:</strong> చౌటుప్పల్ / యాదాద్రి భువనగిరి జిల్లా</li>\n  <li><strong>విభాగం:</strong> Local News</li>\n  <li><strong>వార్తా మూలం (Source):</strong> Local News Desk (24 డిసెంబర్, 2026)</li>\n</ul>\n<blockquote><p>మరిన్ని వివరాల కోసం అసలు వార్తా కథనాన్ని దిగువ లింక్ ద్వారా చదవవచ్చు: <a href=\"https://www.andhrajyothy.com/2026/videos/abn-videos/choutuppal-vijayawada-highway-traffic-erk-1589092.html\" target=\"_blank\" rel=\"noopener noreferrer\">Local News Desk — పూర్తి వార్త చదవండి</a></p></blockquote>",
+      "coverImage": "https://www.bing.com/th?id=ONUT.XVWWIAnUsQS--Z6ZaoPpRQ&pid=News",
+      "category": "Local News",
+      "territoryId": "territory_choutuppal",
+      "isPublished": true,
+      "status": "published",
+      "postType": "news",
+      "authorName": "చౌటుప్పల్ న్యూస్ డెస్క్",
+      "authorRole": "Auto News Curated (Local News Desk)",
+      "tags": [
+        "Choutuppal",
+        "చౌటుప్పల్",
+        "Local News"
+      ],
+      "featured": false,
+      "readingTimeMinutes": 1,
+      "seoTitle": "వరుస సెలవులు..జాతీయ రహదారిపై బారులు తీరిన వాహనాలు | Choutuppal News",
+      "seoDescription": "యాదాద్రి జిల్లా చౌటుప్పల్-విజయవాడ జాతీయ రహదారిపై వాహనాల రద్ది నెలకుంది. దీంతో వాహనదారులు తీవ్ర ...",
+      "focusKeyword": "Choutuppal latest news",
+      "allowComments": true,
+      "reactions": {
+        "like": 0,
+        "love": 0,
+        "insightful": 0
+      },
+      "comments": [],
+      "views": 0,
+      "createdAt": "2026-12-24T09:48:00.000Z",
+      "publishedAt": "2026-12-25T02:22:22.201Z",
+      "updatedAt": "2026-12-24T09:48:00.000Z",
+      "sourceUrl": "https://www.andhrajyothy.com/2026/videos/abn-videos/choutuppal-vijayawada-highway-traffic-erk-1589092.html",
+      "sourceName": "Local News Desk",
+      "automationSource": "daily_news_auto"
+    },
+    {
+      "id": "news_auto_1798088898781_8yda",
+      "slug": "pace-digitek-commissions-137-gwh-bess-capacity-in-maharashtra",
+      "title": "Pace Digitek commissions 1.37 GWh BESS capacity in Maharashtra",
+      "teluguTitle": "చౌటుప్పల్ అప్‌డేట్ • Local News Desk",
+      "summary": "Earlier this month, Pace Digitek Limited secured a contract from Coal India Limited to develop a 187.5 MW/750 MWh BESS at Choutuppal in Telangana, valued at Rs 10.74 billion.",
+      "content": "<h2>చౌటుప్పల్ తాజా వార్త సారాంశం</h2>\n<p>Earlier this month, Pace Digitek Limited secured a contract from Coal India Limited to develop a 187.5 MW/750 MWh BESS at Choutuppal in Telangana, valued at Rs 10.74 billion.</p>\n<ul>\n  <li><strong>ప్రాంతం:</strong> చౌటుప్పల్ / యాదాద్రి భువనగిరి జిల్లా</li>\n  <li><strong>విభాగం:</strong> Local News</li>\n  <li><strong>వార్తా మూలం (Source):</strong> Local News Desk (22 డిసెంబర్, 2026)</li>\n</ul>\n<blockquote><p>మరిన్ని వివరాల కోసం అసలు వార్తా కథనాన్ని దిగువ లింక్ ద్వారా చదవవచ్చు: <a href=\"https://renewablewatch.in/news/pace-digitek-commissions-137-gwh-bess-capacity-in-maharashtra-12939211\" target=\"_blank\" rel=\"noopener noreferrer\">Local News Desk — పూర్తి వార్త చదవండి</a></p></blockquote>",
+      "coverImage": "https://www.bing.com/th?id=ONUT.1-kXiLcV51rs9mUIu0jm6w&pid=News",
+      "category": "Local News",
+      "territoryId": "territory_choutuppal",
+      "isPublished": true,
+      "status": "published",
+      "postType": "news",
+      "authorName": "చౌటుప్పల్ న్యూస్ డెస్క్",
+      "authorRole": "Auto News Curated (Local News Desk)",
+      "tags": [
+        "Choutuppal",
+        "చౌటుప్పల్",
+        "Local News"
+      ],
+      "featured": false,
+      "readingTimeMinutes": 1,
+      "seoTitle": "Pace Digitek commissions 1.37 GWh BESS capacity in Maharas | Choutuppal News",
+      "seoDescription": "Earlier this month, Pace Digitek Limited secured a contract from Coal India Limited to develop a 187.5 MW/750 MWh BESS at Choutuppal in Telangana, valued a",
+      "focusKeyword": "Choutuppal latest news",
+      "allowComments": true,
+      "reactions": {
+        "like": 0,
+        "love": 0,
+        "insightful": 0
+      },
+      "comments": [],
+      "views": 0,
+      "createdAt": "2026-12-22T23:19:00.000Z",
+      "publishedAt": "2026-12-24T05:08:18.782Z",
+      "updatedAt": "2026-12-22T23:19:00.000Z",
+      "sourceUrl": "https://renewablewatch.in/news/pace-digitek-commissions-137-gwh-bess-capacity-in-maharashtra-12939211",
+      "sourceName": "Local News Desk",
+      "automationSource": "daily_news_auto"
+    },
+    {
+      "id": "news_auto_1797850551251_wn1h",
+      "slug": "choutuppal-news-mxx5srmb",
+      "title": "చౌటుప్పల్‌లో ట్రాఫిక్ నరకం.. సంక్రాంతికి ఇంటికెళ్లడం కష్టమే!",
+      "teluguTitle": "AP7AM • చౌటుప్పల్ తాజా వార్త",
+      "summary": "చౌటుప్పల్ మరియు పరిసర ప్రాంతాలకు సంబంధించిన తాజా వార్త (AP7AM, 9 డిసెంబర్, 2026).",
+      "content": "<h2>చౌటుప్పల్ తాజా వార్త సారాంశం</h2>\n<p>చౌటుప్పల్ మరియు పరిసర ప్రాంతాలకు సంబంధించిన తాజా వార్త (AP7AM, 9 డిసెంబర్, 2026).</p>\n<ul>\n  <li><strong>ప్రాంతం:</strong> చౌటుప్పల్ / యాదాద్రి భువనగిరి జిల్లా</li>\n  <li><strong>విభాగం:</strong> Local News</li>\n  <li><strong>వార్తా మూలం (Source):</strong> AP7AM (9 డిసెంబర్, 2026)</li>\n</ul>\n<blockquote><p>మరిన్ని వివరాల కోసం అసలు వార్తా కథనాన్ని దిగువ లింక్ ద్వారా చదవవచ్చు: <a href=\"https://news.google.com/rss/articles/CBMipAFBVV95cUxPZ25iS0xOYmRrQ3lyUUVaS0xCeXkzRUZoalhHR1RQbGFLUWE3Q3lRSW5xRW0yZ3dlOUV3VFlDXzdMb0xDd2VLWFBlYmRpa0sxckl2WHVELUs4YXlscUFfOTI3a2JaUENuaEp1aERyYm9XbzRUb0tTUWdZbzJpVmV1b2s3d2lwS0ZCS0dueUE0aEVJWTlYSDdRMVRDY3QtOUJsMkRpYg?oc=5\" target=\"_blank\" rel=\"noopener noreferrer\">AP7AM — పూర్తి వార్త చదవండి</a></p></blockquote>",
+      "coverImage": "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=1000&q=80",
+      "category": "Local News",
+      "territoryId": "territory_choutuppal",
+      "isPublished": true,
+      "status": "published",
+      "postType": "news",
+      "authorName": "చౌటుప్పల్ న్యూస్ డెస్క్",
+      "authorRole": "Auto News Curated (AP7AM)",
+      "tags": [
+        "Choutuppal",
+        "చౌటుప్పల్",
+        "Local News"
+      ],
+      "featured": false,
+      "readingTimeMinutes": 1,
+      "seoTitle": "చౌటుప్పల్‌లో ట్రాఫిక్ నరకం.. సంక్రాంతికి ఇంటికెళ్లడం కష్టమ | Choutuppal News",
+      "seoDescription": "చౌటుప్పల్ మరియు పరిసర ప్రాంతాలకు సంబంధించిన తాజా వార్త (AP7AM, 9 డిసెంబర్, 2026).",
+      "focusKeyword": "Choutuppal latest news",
+      "allowComments": true,
+      "reactions": {
+        "like": 0,
+        "love": 0,
+        "insightful": 0
+      },
+      "comments": [],
+      "views": 0,
+      "createdAt": "2026-12-09T08:00:00.000Z",
+      "publishedAt": "2026-12-21T10:55:51.251Z",
+      "updatedAt": "2026-12-09T08:00:00.000Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPZ25iS0xOYmRrQ3lyUUVaS0xCeXkzRUZoalhHR1RQbGFLUWE3Q3lRSW5xRW0yZ3dlOUV3VFlDXzdMb0xDd2VLWFBlYmRpa0sxckl2WHVELUs4YXlscUFfOTI3a2JaUENuaEp1aERyYm9XbzRUb0tTUWdZbzJpVmV1b2s3d2lwS0ZCS0dueUE0aEVJWTlYSDdRMVRDY3QtOUJsMkRpYg?oc=5",
+      "sourceName": "AP7AM",
+      "automationSource": "daily_news_auto"
+    },
+    {
+      "id": "news_auto_1797850551251_yzfp",
+      "slug": "choutuppal-news-mxx5srmb",
+      "title": "సంక్రాంతి ప్రయాణానికి అడ్డంకిగా నిర్మాణ పనులు - చౌటుప్పల్​ దాటేదెలా?",
+      "teluguTitle": "ETV Bharat • చౌటుప్పల్ తాజా వార్త",
+      "summary": "చౌటుప్పల్ మరియు పరిసర ప్రాంతాలకు సంబంధించిన తాజా వార్త (ETV Bharat, 9 డిసెంబర్, 2026).",
+      "content": "<h2>చౌటుప్పల్ తాజా వార్త సారాంశం</h2>\n<p>చౌటుప్పల్ మరియు పరిసర ప్రాంతాలకు సంబంధించిన తాజా వార్త (ETV Bharat, 9 డిసెంబర్, 2026).</p>\n<ul>\n  <li><strong>ప్రాంతం:</strong> చౌటుప్పల్ / యాదాద్రి భువనగిరి జిల్లా</li>\n  <li><strong>విభాగం:</strong> Local News</li>\n  <li><strong>వార్తా మూలం (Source):</strong> ETV Bharat (9 డిసెంబర్, 2026)</li>\n</ul>\n<blockquote><p>మరిన్ని వివరాల కోసం అసలు వార్తా కథనాన్ని దిగువ లింక్ ద్వారా చదవవచ్చు: <a href=\"https://news.google.com/rss/articles/CBMivgFBVV95cUxQRmZYMXNPOVFUTEJpUndiU3RqUkUzLTNPXzBvSF9MMGs5TllSNWh0TVlCSm5ITWl1c290NkdQQ2g3Z3hoZ1FzZHZNNkZHRXptRWFuV3RDQkJGdlhpMFhoNEs5MTNGUE9HbTJfYlpXSUVKNEFjeFd0Um0wU2xXV21NRjB6TEVqZDlGMlVEWm1WVDNBblZhNnFSaHVVODBCZHFVLXhRUFhMX2RuVi1KZWZwZG1qcGRJOFR5OFRpbDl30gHDAUFVX3lxTE5ka3pLOGpiQXVIeEtkTm05c1BRV181bVFKQjdEbmZzN1MxY0NjeXZ3N0xoNEd0dldZNkpvQ1FIbmVkc1c3clFrLWpWMDFYNDZlQTRZN0hpbGZVVk5wRGZzTlNKV3ZocVctekx0djV0UDlqbTRteUl1SEZhMmN3NlhKWEdJU0l4LV96TW1GSXNxS1ZjUGJvc0Zmako3MlVvOENjWF9lYW55Y2ZueXhXQWx6cGp0TDM1V1NsV0VVYVJweVNxbw?oc=5\" target=\"_blank\" rel=\"noopener noreferrer\">ETV Bharat — పూర్తి వార్త చదవండి</a></p></blockquote>",
+      "coverImage": "https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=1000&q=80",
+      "category": "Local News",
+      "territoryId": "territory_choutuppal",
+      "isPublished": true,
+      "status": "published",
+      "postType": "news",
+      "authorName": "చౌటుప్పల్ న్యూస్ డెస్క్",
+      "authorRole": "Auto News Curated (ETV Bharat)",
+      "tags": [
+        "Choutuppal",
+        "చౌటుప్పల్",
+        "Local News"
+      ],
+      "featured": false,
+      "readingTimeMinutes": 1,
+      "seoTitle": "సంక్రాంతి ప్రయాణానికి అడ్డంకిగా నిర్మాణ పనులు - చౌటుప్పల్​ | Choutuppal News",
+      "seoDescription": "చౌటుప్పల్ మరియు పరిసర ప్రాంతాలకు సంబంధించిన తాజా వార్త (ETV Bharat, 9 డిసెంబర్, 2026).",
+      "focusKeyword": "Choutuppal latest news",
+      "allowComments": true,
+      "reactions": {
+        "like": 0,
+        "love": 0,
+        "insightful": 0
+      },
+      "comments": [],
+      "views": 0,
+      "createdAt": "2026-12-09T08:00:00.000Z",
+      "publishedAt": "2026-12-21T10:55:51.251Z",
+      "updatedAt": "2026-12-09T08:00:00.000Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQRmZYMXNPOVFUTEJpUndiU3RqUkUzLTNPXzBvSF9MMGs5TllSNWh0TVlCSm5ITWl1c290NkdQQ2g3Z3hoZ1FzZHZNNkZHRXptRWFuV3RDQkJGdlhpMFhoNEs5MTNGUE9HbTJfYlpXSUVKNEFjeFd0Um0wU2xXV21NRjB6TEVqZDlGMlVEWm1WVDNBblZhNnFSaHVVODBCZHFVLXhRUFhMX2RuVi1KZWZwZG1qcGRJOFR5OFRpbDl30gHDAUFVX3lxTE5ka3pLOGpiQXVIeEtkTm05c1BRV181bVFKQjdEbmZzN1MxY0NjeXZ3N0xoNEd0dldZNkpvQ1FIbmVkc1c3clFrLWpWMDFYNDZlQTRZN0hpbGZVVk5wRGZzTlNKV3ZocVctekx0djV0UDlqbTRteUl1SEZhMmN3NlhKWEdJU0l4LV96TW1GSXNxS1ZjUGJvc0Zmako3MlVvOENjWF9lYW55Y2ZueXhXQWx6cGp0TDM1V1NsV0VVYVJweVNxbw?oc=5",
+      "sourceName": "ETV Bharat",
+      "automationSource": "daily_news_auto"
+    },
+    {
+      "id": "news_auto_1797850551250_4vor",
+      "slug": "choutuppal-news-mxx5srma",
+      "title": "అదిగదిగో సంక్రాంతి రద్దీ.. చౌటుప్పల్‌ తిప్పలు ఇంకెప్పుడు తీరేది?",
+      "teluguTitle": "Andhrajyothy • చౌటుప్పల్ తాజా వార్త",
+      "summary": "చౌటుప్పల్ మరియు పరిసర ప్రాంతాలకు సంబంధించిన తాజా వార్త (Andhrajyothy, 21 డిసెంబర్, 2026).",
+      "content": "<h2>చౌటుప్పల్ తాజా వార్త సారాంశం</h2>\n<p>చౌటుప్పల్ మరియు పరిసర ప్రాంతాలకు సంబంధించిన తాజా వార్త (Andhrajyothy, 21 డిసెంబర్, 2026).</p>\n<ul>\n  <li><strong>ప్రాంతం:</strong> చౌటుప్పల్ / యాదాద్రి భువనగిరి జిల్లా</li>\n  <li><strong>విభాగం:</strong> Local News</li>\n  <li><strong>వార్తా మూలం (Source):</strong> Andhrajyothy (21 డిసెంబర్, 2026)</li>\n</ul>\n<blockquote><p>మరిన్ని వివరాల కోసం అసలు వార్తా కథనాన్ని దిగువ లింక్ ద్వారా చదవవచ్చు: <a href=\"https://news.google.com/rss/articles/CBMi2gFBVV95cUxNbWMtNmFTNGdDVTZKTGtnaGwtUkV3Skt3RGZ1WFpxRnFzTUU2RmpFY3RlU21OdldNUnFsRlRjSkQwQlJNUkViZXkwTE1manpfNjFTYkc1dWxjN0lWN1FfdUF6NXQyYUVKMHlIMFdMSnliWVdwWnNXcUg5ekU2b2VFQVI0U2Fka1dQNmIwUGV4X0YySzZtNi0wMzBfUGx6TWc2N3pqTHc3RExINGhTVE1FMTYwYVFBZUN2ci1LejBwUVp3NXlIcGkydWY5b2EzRXBkRF9wMXhpbEZtQQ?oc=5\" target=\"_blank\" rel=\"noopener noreferrer\">Andhrajyothy — పూర్తి వార్త చదవండి</a></p></blockquote>",
+      "coverImage": "https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=1000&q=80",
+      "category": "Local News",
+      "territoryId": "territory_choutuppal",
+      "isPublished": true,
+      "status": "published",
+      "postType": "news",
+      "authorName": "చౌటుప్పల్ న్యూస్ డెస్క్",
+      "authorRole": "Auto News Curated (Andhrajyothy)",
+      "tags": [
+        "Choutuppal",
+        "చౌటుప్పల్",
+        "Local News"
+      ],
+      "featured": false,
+      "readingTimeMinutes": 1,
+      "seoTitle": "అదిగదిగో సంక్రాంతి రద్దీ.. చౌటుప్పల్‌ తిప్పలు ఇంకెప్పుడు త | Choutuppal News",
+      "seoDescription": "చౌటుప్పల్ మరియు పరిసర ప్రాంతాలకు సంబంధించిన తాజా వార్త (Andhrajyothy, 21 డిసెంబర్, 2026).",
+      "focusKeyword": "Choutuppal latest news",
+      "allowComments": true,
+      "reactions": {
+        "like": 0,
+        "love": 0,
+        "insightful": 0
+      },
+      "comments": [],
+      "views": 0,
+      "createdAt": "2026-12-21T00:42:06.000Z",
+      "publishedAt": "2026-12-21T10:55:51.251Z",
+      "updatedAt": "2026-12-21T00:42:06.000Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNbWMtNmFTNGdDVTZKTGtnaGwtUkV3Skt3RGZ1WFpxRnFzTUU2RmpFY3RlU21OdldNUnFsRlRjSkQwQlJNUkViZXkwTE1manpfNjFTYkc1dWxjN0lWN1FfdUF6NXQyYUVKMHlIMFdMSnliWVdwWnNXcUg5ekU2b2VFQVI0U2Fka1dQNmIwUGV4X0YySzZtNi0wMzBfUGx6TWc2N3pqTHc3RExINGhTVE1FMTYwYVFBZUN2ci1LejBwUVp3NXlIcGkydWY5b2EzRXBkRF9wMXhpbEZtQQ?oc=5",
+      "sourceName": "Andhrajyothy",
+      "automationSource": "daily_news_auto"
+    },
+    {
+      "id": "news_auto_1797850551250_06tz",
+      "slug": "choutuppal-traffic-delays-threaten-sankranti-travel-on-hyderabad-vijayawada-high",
+      "title": "Choutuppal traffic delays threaten Sankranti travel on Hyderabad-Vijayawada highway",
+      "teluguTitle": "చౌటుప్పల్ అప్‌డేట్ • Hyderabad Mail",
+      "summary": "చౌటుప్పల్ మరియు పరిసర ప్రాంతాలకు సంబంధించిన తాజా వార్త (Hyderabad Mail, 21 డిసెంబర్, 2026).",
+      "content": "<h2>చౌటుప్పల్ తాజా వార్త సారాంశం</h2>\n<p>చౌటుప్పల్ మరియు పరిసర ప్రాంతాలకు సంబంధించిన తాజా వార్త (Hyderabad Mail, 21 డిసెంబర్, 2026).</p>\n<ul>\n  <li><strong>ప్రాంతం:</strong> చౌటుప్పల్ / యాదాద్రి భువనగిరి జిల్లా</li>\n  <li><strong>విభాగం:</strong> Local News</li>\n  <li><strong>వార్తా మూలం (Source):</strong> Hyderabad Mail (21 డిసెంబర్, 2026)</li>\n</ul>\n<blockquote><p>మరిన్ని వివరాల కోసం అసలు వార్తా కథనాన్ని దిగువ లింక్ ద్వారా చదవవచ్చు: <a href=\"https://news.google.com/rss/articles/CBMioAFBVV95cUxOaWs1dThudVM1V2Z5LWlkZmJTZTlKcjUxc0o4RGpveUZhcjJtdk5rb3ZjUXdxdWtrODlRT1lqbmUxLWc3OWppTUp3OG5BQmhTSUZWRV9BMkZmUkJNT2x1WEc5VkF4UFdfMk9ncWlYM0pXdTM5RXlmX2thNkoyalByMWJ6WmlMeHd2cGxwU2tDUEZ1REQta1dWSENfZGpydjhh?oc=5\" target=\"_blank\" rel=\"noopener noreferrer\">Hyderabad Mail — పూర్తి వార్త చదవండి</a></p></blockquote>",
+      "coverImage": "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1000&q=80",
+      "category": "Local News",
+      "territoryId": "territory_choutuppal",
+      "isPublished": true,
+      "status": "published",
+      "postType": "news",
+      "authorName": "చౌటుప్పల్ న్యూస్ డెస్క్",
+      "authorRole": "Auto News Curated (Hyderabad Mail)",
+      "tags": [
+        "Choutuppal",
+        "చౌటుప్పల్",
+        "Local News"
+      ],
+      "featured": false,
+      "readingTimeMinutes": 1,
+      "seoTitle": "Choutuppal traffic delays threaten Sankranti travel on Hyd | Choutuppal News",
+      "seoDescription": "చౌటుప్పల్ మరియు పరిసర ప్రాంతాలకు సంబంధించిన తాజా వార్త (Hyderabad Mail, 21 డిసెంబర్, 2026).",
+      "focusKeyword": "Choutuppal latest news",
+      "allowComments": true,
+      "reactions": {
+        "like": 0,
+        "love": 0,
+        "insightful": 0
+      },
+      "comments": [],
+      "views": 0,
+      "createdAt": "2026-12-21T04:51:05.000Z",
+      "publishedAt": "2026-12-21T10:55:51.250Z",
+      "updatedAt": "2026-12-21T04:51:05.000Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOaWs1dThudVM1V2Z5LWlkZmJTZTlKcjUxc0o4RGpveUZhcjJtdk5rb3ZjUXdxdWtrODlRT1lqbmUxLWc3OWppTUp3OG5BQmhTSUZWRV9BMkZmUkJNT2x1WEc5VkF4UFdfMk9ncWlYM0pXdTM5RXlmX2thNkoyalByMWJ6WmlMeHd2cGxwU2tDUEZ1REQta1dWSENfZGpydjhh?oc=5",
+      "sourceName": "Hyderabad Mail",
+      "automationSource": "daily_news_auto"
+    },
+    {
+      "id": "blog_auto_1797778435743_ia9o",
+      "slug": "choutuppal-dandumalkapur-industrial-park-jobs-guide-2026-12-20",
+      "title": "చౌటుప్పల్ & దండుమల్కాపూర్ ఇండస్ట్రియల్ పార్క్: స్థానిక యువతకు ఉద్యోగ అవకాశాలు & గైడ్",
+      "teluguTitle": "Dandumalkapur MSME Green Industrial Park Jobs, Skills & Transport Guide",
+      "summary": "చౌటుప్పల్ సమీపంలోని దండుమల్కాపూర్ ఇండస్ట్రియల్ పార్క్‌లో ఉన్న ఫ్యాక్టరీలు, MSME యూనిట్లు, స్థానిక యువతకు ఉన్న ఉద్యోగ అవకాశాలు మరియు ప్రయాణ సౌకర్యాల పూర్తి గైడ్.",
+      "content": "<h2>పరిచయం: చౌటుప్పల్ ప్రజల కోసం వారాంతపు ప్రత్యేక గైడ్</h2>\n<p>చౌటుప్పల్ సమీపంలోని దండుమల్కాపూర్ ఇండస్ట్రియల్ పార్క్‌లో ఉన్న ఫ్యాక్టరీలు, MSME యూనిట్లు, స్థానిక యువతకు ఉన్న ఉద్యోగ అవకాశాలు మరియు ప్రయాణ సౌకర్యాల పూర్తి గైడ్.</p>\n\n<h2>ఉద్యోగ అభ్యర్థులు సిద్ధం చేసుకోవాల్సిన ముఖ్య అంశాలు</h2>\n<ul>\n  <li><strong>టెక్నికల్ & నాన్-టెక్నికల్ విభాగాలు:</strong> ITI, డిప్లొమా, ఇంజనీరింగ్ మరియు అకౌంటింగ్ అభ్యర్థులకు ఫార్మా, ప్యాకేజింగ్, ఇంజనీరింగ్ కంపెనీలలో అవకాశాలు.</li>\n  <li><strong>స్థానిక రవాణా సౌకర్యం:</strong> చౌటుప్పల్ బస్టాండ్ నుండి దండుమల్కాపూర్ మరియు NH-65 మార్గంలో ఆటోలు & ఆర్టీసీ సర్వీసులు.</li>\n  <li><strong>డాక్యుమెంట్స్ చెక్‌లిస్ట్:</strong> ఆధార్ కార్డు, ఎడ్యుకేషన్ సర్టిఫికెట్లు, పాస్‌పోర్ట్ సైజ్ ఫోటోలు మరియు అప్‌డేట్ చేసిన రెజ్యూమ్ కాపీలు.</li>\n  <li><strong>చిన్న వ్యాపార అవకాశాలు:</strong> ఇండస్ట్రియల్ ఉద్యోగుల కోసం క్యాంటీన్లు, రూమ్స్/హాస్టల్స్ మరియు ట్రాన్స్‌పోర్ట్ సేవలు.</li>\n</ul>\n\n<blockquote><p><strong>చౌటుప్పల్ యాప్ సూచన:</strong> చౌటుప్పల్ యాప్‌లోని లోకల్ బిజినెస్ డైరెక్టరీ ద్వారా సమీపంలోని హాస్టల్స్, టైపింగ్ & జిరాక్స్ సెంటర్లను సులభంగా సంప్రదించండి.</p></blockquote>\n\n<h3>స్థానిక సహాయం &amp; అప్‌డేట్స్</h3>\n<p>చౌటుప్పల్ మరియు చుట్టుపక్కల 30+ గ్రామాలకు సంబంధించిన వ్యాపారాలు, సర్వీసులు మరియు ప్రభుత్వ హెల్ప్‌లైన్ వివరాల కోసం ప్రతిరోజూ <strong>చౌటుప్పల్ యాప్</strong> ను సందర్శించండి.</p>",
+      "coverImage": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=80",
+      "category": "Education & Jobs",
+      "territoryId": "territory_choutuppal",
+      "isPublished": true,
+      "status": "published",
+      "postType": "blog",
+      "authorName": "చౌటుప్పల్ ఎడిటోరియల్ టీమ్",
+      "authorRole": "Weekly Local Guide Writer",
+      "tags": [
+        "Choutuppal",
+        "Dandumalkapur",
+        "Jobs",
+        "Industrial Park",
+        "Telugu Guide"
+      ],
+      "featured": true,
+      "readingTimeMinutes": 1,
+      "seoTitle": "Dandumalkapur MSME Green Industrial Park Jobs, Skills & Tr | Choutuppal",
+      "seoDescription": "చౌటుప్పల్ సమీపంలోని దండుమల్కాపూర్ ఇండస్ట్రియల్ పార్క్‌లో ఉన్న ఫ్యాక్టరీలు, MSME యూనిట్లు, స్థానిక యువతకు ఉన్న ఉద్యోగ అవకాశాలు మరియు ప్రయాణ సౌకర్యాల పూర్తి",
+      "focusKeyword": "Choutuppal Dandumalkapur jobs guide",
+      "allowComments": true,
+      "reactions": {
+        "like": 0,
+        "love": 0,
+        "insightful": 0
+      },
+      "comments": [],
+      "views": 0,
+      "createdAt": "2026-12-20T14:53:55.743Z",
+      "publishedAt": "2026-12-20T14:53:55.743Z",
+      "updatedAt": "2026-12-20T14:53:55.743Z",
+      "sourceName": "Choutuppal Weekly Editorial",
+      "automationSource": "weekly_blog_auto"
+    },
+    {
+      "id": "news_auto_1797778435336_dzce",
+      "slug": "choutuppal-news-mxvyv2mg",
+      "title": "Choutuppal Traffic Issue:సంక్రాంతికి చౌటుప్పల్ దాటేదెలా?",
+      "teluguTitle": "Vaartha Telugu • చౌటుప్పల్ తాజా వార్త",
+      "summary": "చౌటుప్పల్ మరియు పరిసర ప్రాంతాలకు సంబంధించిన తాజా వార్త (Vaartha Telugu, 9 డిసెంబర్, 2026).",
+      "content": "<h2>చౌటుప్పల్ తాజా వార్త సారాంశం</h2>\n<p>చౌటుప్పల్ మరియు పరిసర ప్రాంతాలకు సంబంధించిన తాజా వార్త (Vaartha Telugu, 9 డిసెంబర్, 2026).</p>\n<ul>\n  <li><strong>ప్రాంతం:</strong> చౌటుప్పల్ / యాదాద్రి భువనగిరి జిల్లా</li>\n  <li><strong>విభాగం:</strong> Local News</li>\n  <li><strong>వార్తా మూలం (Source):</strong> Vaartha Telugu (9 డిసెంబర్, 2026)</li>\n</ul>\n<blockquote><p>మరిన్ని వివరాల కోసం అసలు వార్తా కథనాన్ని దిగువ లింక్ ద్వారా చదవవచ్చు: <a href=\"https://news.google.com/rss/articles/CBMijgFBVV95cUxPZ1BCamhQQTA5UGVwSU9vZkRiQTlNcFN3XzdOVkVUTFdVOXFWazFsb0d5cTFkZ2FOc0VGZEFFSUtPS1J4dUoyX2RWSlVSTkhINFQ0NG1vNXFwR0M1RHhKdXdFQ1J4d0hIdlR0ZG9HVmpZTEl3aWJQSDR4clBxclk2Mmg3ZTN4VzdoWTM0YjRn?oc=5\" target=\"_blank\" rel=\"noopener noreferrer\">Vaartha Telugu — పూర్తి వార్త చదవండి</a></p></blockquote>",
+      "coverImage": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=80",
+      "category": "Local News",
+      "territoryId": "territory_choutuppal",
+      "isPublished": true,
+      "status": "published",
+      "postType": "news",
+      "authorName": "చౌటుప్పల్ న్యూస్ డెస్క్",
+      "authorRole": "Auto News Curated (Vaartha Telugu)",
+      "tags": [
+        "Choutuppal",
+        "చౌటుప్పల్",
+        "Local News"
+      ],
+      "featured": false,
+      "readingTimeMinutes": 1,
+      "seoTitle": "Choutuppal Traffic Issue:సంక్రాంతికి చౌటుప్పల్ దాటేదెలా? | Choutuppal News",
+      "seoDescription": "చౌటుప్పల్ మరియు పరిసర ప్రాంతాలకు సంబంధించిన తాజా వార్త (Vaartha Telugu, 9 డిసెంబర్, 2026).",
+      "focusKeyword": "Choutuppal latest news",
+      "allowComments": true,
+      "reactions": {
+        "like": 0,
+        "love": 0,
+        "insightful": 0
+      },
+      "comments": [],
+      "views": 0,
+      "createdAt": "2026-12-09T08:00:00.000Z",
+      "publishedAt": "2026-12-20T14:53:55.336Z",
+      "updatedAt": "2026-12-09T08:00:00.000Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPZ1BCamhQQTA5UGVwSU9vZkRiQTlNcFN3XzdOVkVUTFdVOXFWazFsb0d5cTFkZ2FOc0VGZEFFSUtPS1J4dUoyX2RWSlVSTkhINFQ0NG1vNXFwR0M1RHhKdXdFQ1J4d0hIdlR0ZG9HVmpZTEl3aWJQSDR4clBxclk2Mmg3ZTN4VzdoWTM0YjRn?oc=5",
+      "sourceName": "Vaartha Telugu",
+      "automationSource": "daily_news_auto"
+    },
+    {
+      "id": "news_auto_1797778435336_zunb",
+      "slug": "choutuppal-news-mxvyv2mf",
+      "title": "సంక్రాంతికి.. చౌటుప్పల్‌ దాటేదెట్లా..?",
+      "teluguTitle": "Eenadu • చౌటుప్పల్ తాజా వార్త",
+      "summary": "చౌటుప్పల్ మరియు పరిసర ప్రాంతాలకు సంబంధించిన తాజా వార్త (Eenadu, 9 డిసెంబర్, 2026).",
+      "content": "<h2>చౌటుప్పల్ తాజా వార్త సారాంశం</h2>\n<p>చౌటుప్పల్ మరియు పరిసర ప్రాంతాలకు సంబంధించిన తాజా వార్త (Eenadu, 9 డిసెంబర్, 2026).</p>\n<ul>\n  <li><strong>ప్రాంతం:</strong> చౌటుప్పల్ / యాదాద్రి భువనగిరి జిల్లా</li>\n  <li><strong>విభాగం:</strong> Local News</li>\n  <li><strong>వార్తా మూలం (Source):</strong> Eenadu (9 డిసెంబర్, 2026)</li>\n</ul>\n<blockquote><p>మరిన్ని వివరాల కోసం అసలు వార్తా కథనాన్ని దిగువ లింక్ ద్వారా చదవవచ్చు: <a href=\"https://news.google.com/rss/articles/CBMifEFVX3lxTE5SVThJZVR5ZmNYVEhjX1JrdTdtV1hIWUNWQ3FzQXlONFE5bmxSYThiNDhFYV9jbV9yNmJxSUFGdDNVYjBScm1RR2tOZ1pMVlM2VUdkZF90MWE4eVNYajdQX1RmNDg1Sm1GUWJHSEFZa2d6ZFZnM3NibXBHbW8?oc=5\" target=\"_blank\" rel=\"noopener noreferrer\">Eenadu — పూర్తి వార్త చదవండి</a></p></blockquote>",
+      "coverImage": "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1000&q=80",
+      "category": "Local News",
+      "territoryId": "territory_choutuppal",
+      "isPublished": true,
+      "status": "published",
+      "postType": "news",
+      "authorName": "చౌటుప్పల్ న్యూస్ డెస్క్",
+      "authorRole": "Auto News Curated (Eenadu)",
+      "tags": [
+        "Choutuppal",
+        "చౌటుప్పల్",
+        "Local News"
+      ],
+      "featured": false,
+      "readingTimeMinutes": 1,
+      "seoTitle": "సంక్రాంతికి.. చౌటుప్పల్‌ దాటేదెట్లా..? | Choutuppal News",
+      "seoDescription": "చౌటుప్పల్ మరియు పరిసర ప్రాంతాలకు సంబంధించిన తాజా వార్త (Eenadu, 9 డిసెంబర్, 2026).",
+      "focusKeyword": "Choutuppal latest news",
+      "allowComments": true,
+      "reactions": {
+        "like": 0,
+        "love": 0,
+        "insightful": 0
+      },
+      "comments": [],
+      "views": 0,
+      "createdAt": "2026-12-09T08:00:00.000Z",
+      "publishedAt": "2026-12-20T14:53:55.336Z",
+      "updatedAt": "2026-12-09T08:00:00.000Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5SVThJZVR5ZmNYVEhjX1JrdTdtV1hIWUNWQ3FzQXlONFE5bmxSYThiNDhFYV9jbV9yNmJxSUFGdDNVYjBScm1RR2tOZ1pMVlM2VUdkZF90MWE4eVNYajdQX1RmNDg1Sm1GUWJHSEFZa2d6ZFZnM3NibXBHbW8?oc=5",
+      "sourceName": "Eenadu",
+      "automationSource": "daily_news_auto"
+    },
+    {
+      "id": "news_auto_1797778435335_jj04",
+      "slug": "choutuppal-news-mxvyv2mf",
+      "title": "చౌటుప్పల్‌లో ఫ్లెక్సీల తొలగింపుపై బీఆర్ఎస్ నేతల ఆగ్రహం",
+      "teluguTitle": "Namasthe Telangana • చౌటుప్పల్ తాజా వార్త",
+      "summary": "చౌటుప్పల్ మరియు పరిసర ప్రాంతాలకు సంబంధించిన తాజా వార్త (Namasthe Telangana, 12 డిసెంబర్, 2026).",
+      "content": "<h2>చౌటుప్పల్ తాజా వార్త సారాంశం</h2>\n<p>చౌటుప్పల్ మరియు పరిసర ప్రాంతాలకు సంబంధించిన తాజా వార్త (Namasthe Telangana, 12 డిసెంబర్, 2026).</p>\n<ul>\n  <li><strong>ప్రాంతం:</strong> చౌటుప్పల్ / యాదాద్రి భువనగిరి జిల్లా</li>\n  <li><strong>విభాగం:</strong> Local News</li>\n  <li><strong>వార్తా మూలం (Source):</strong> Namasthe Telangana (12 డిసెంబర్, 2026)</li>\n</ul>\n<blockquote><p>మరిన్ని వివరాల కోసం అసలు వార్తా కథనాన్ని దిగువ లింక్ ద్వారా చదవవచ్చు: <a href=\"https://news.google.com/rss/articles/CBMivAFBVV95cUxOTWVEekFydm13WmpUa2w3bG9RNm5GSERBUEFUTnNvT25RWWZySFlIbGhhZmtjT1p0OW5RRHVzeTZzcy16ZnYzMjVCVkpMYXNCdVJrVlFUQTlCWmFUQURxYlNjMmpCRGpxWDNLMHEyUHVRcEdfdUQzNDhJUEx2VE5iMzUwcll1ZGU2c0FQTUVLcUNpdzJiWng1T1p4QmNMNkh2TGhxekVQMjZKYkJqVXh5V1h0cE5MM3ZwdkRoOA?oc=5\" target=\"_blank\" rel=\"noopener noreferrer\">Namasthe Telangana — పూర్తి వార్త చదవండి</a></p></blockquote>",
+      "coverImage": "https://images.unsplash.com/photo-1557992260-ec58e38d363c?auto=format&fit=crop&w=1000&q=80",
+      "category": "Local News",
+      "territoryId": "territory_choutuppal",
+      "isPublished": true,
+      "status": "published",
+      "postType": "news",
+      "authorName": "చౌటుప్పల్ న్యూస్ డెస్క్",
+      "authorRole": "Auto News Curated (Namasthe Telangana)",
+      "tags": [
+        "Choutuppal",
+        "చౌటుప్పల్",
+        "Local News"
+      ],
+      "featured": false,
+      "readingTimeMinutes": 1,
+      "seoTitle": "చౌటుప్పల్‌లో ఫ్లెక్సీల తొలగింపుపై బీఆర్ఎస్ నేతల ఆగ్రహం | Choutuppal News",
+      "seoDescription": "చౌటుప్పల్ మరియు పరిసర ప్రాంతాలకు సంబంధించిన తాజా వార్త (Namasthe Telangana, 12 డిసెంబర్, 2026).",
+      "focusKeyword": "Choutuppal latest news",
+      "allowComments": true,
+      "reactions": {
+        "like": 0,
+        "love": 0,
+        "insightful": 0
+      },
+      "comments": [],
+      "views": 0,
+      "createdAt": "2026-12-12T12:05:28.000Z",
+      "publishedAt": "2026-12-20T14:53:55.335Z",
+      "updatedAt": "2026-12-12T12:05:28.000Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOTWVEekFydm13WmpUa2w3bG9RNm5GSERBUEFUTnNvT25RWWZySFlIbGhhZmtjT1p0OW5RRHVzeTZzcy16ZnYzMjVCVkpMYXNCdVJrVlFUQTlCWmFUQURxYlNjMmpCRGpxWDNLMHEyUHVRcEdfdUQzNDhJUEx2VE5iMzUwcll1ZGU2c0FQTUVLcUNpdzJiWng1T1p4QmNMNkh2TGhxekVQMjZKYkJqVXh5V1h0cE5MM3ZwdkRoOA?oc=5",
+      "sourceName": "Namasthe Telangana",
+      "automationSource": "daily_news_auto"
+    },
+    {
+      "id": "news_auto_1797778435335_umxp",
+      "slug": "choutuppal-news-mxvyv2me",
+      "title": "చౌటుప్పల్‌కు కొత్త కోర్టు భవనం",
+      "teluguTitle": "Disha daily • చౌటుప్పల్ తాజా వార్త",
+      "summary": "చౌటుప్పల్ మరియు పరిసర ప్రాంతాలకు సంబంధించిన తాజా వార్త (Disha daily, 16 డిసెంబర్, 2026).",
+      "content": "<h2>చౌటుప్పల్ తాజా వార్త సారాంశం</h2>\n<p>చౌటుప్పల్ మరియు పరిసర ప్రాంతాలకు సంబంధించిన తాజా వార్త (Disha daily, 16 డిసెంబర్, 2026).</p>\n<ul>\n  <li><strong>ప్రాంతం:</strong> చౌటుప్పల్ / యాదాద్రి భువనగిరి జిల్లా</li>\n  <li><strong>విభాగం:</strong> Local News</li>\n  <li><strong>వార్తా మూలం (Source):</strong> Disha daily (16 డిసెంబర్, 2026)</li>\n</ul>\n<blockquote><p>మరిన్ని వివరాల కోసం అసలు వార్తా కథనాన్ని దిగువ లింక్ ద్వారా చదవవచ్చు: <a href=\"https://news.google.com/rss/articles/CBMijwFBVV95cUxQY3dSYTVwRWMwSnB1aVB4WGVNV3FqX3pRT1F4WjdMY1pJODhzSmVNek1UMGxzcktLa196NHlLYUE2YzRqampxdWFpeTRRTUtTWGNYVHRLOGtDbWt1Qmtmc1pQeHNUb2t6NVVXNlItVTY3dEYtOE90V3FpLXR6cEZLTndZS1pDUlU4Mmh6cmhKcw?oc=5\" target=\"_blank\" rel=\"noopener noreferrer\">Disha daily — పూర్తి వార్త చదవండి</a></p></blockquote>",
+      "coverImage": "https://images.unsplash.com/photo-1526470608268-f674ce90ebd4?auto=format&fit=crop&w=1000&q=80",
+      "category": "Local News",
+      "territoryId": "territory_choutuppal",
+      "isPublished": true,
+      "status": "published",
+      "postType": "news",
+      "authorName": "చౌటుప్పల్ న్యూస్ డెస్క్",
+      "authorRole": "Auto News Curated (Disha daily)",
+      "tags": [
+        "Choutuppal",
+        "చౌటుప్పల్",
+        "Local News"
+      ],
+      "featured": false,
+      "readingTimeMinutes": 1,
+      "seoTitle": "చౌటుప్పల్‌కు కొత్త కోర్టు భవనం | Choutuppal News",
+      "seoDescription": "చౌటుప్పల్ మరియు పరిసర ప్రాంతాలకు సంబంధించిన తాజా వార్త (Disha daily, 16 డిసెంబర్, 2026).",
+      "focusKeyword": "Choutuppal latest news",
+      "allowComments": true,
+      "reactions": {
+        "like": 0,
+        "love": 0,
+        "insightful": 0
+      },
+      "comments": [],
+      "views": 0,
+      "createdAt": "2026-12-16T13:58:23.000Z",
+      "publishedAt": "2026-12-20T14:53:55.335Z",
+      "updatedAt": "2026-12-16T13:58:23.000Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQY3dSYTVwRWMwSnB1aVB4WGVNV3FqX3pRT1F4WjdMY1pJODhzSmVNek1UMGxzcktLa196NHlLYUE2YzRqampxdWFpeTRRTUtTWGNYVHRLOGtDbWt1Qmtmc1pQeHNUb2t6NVVXNlItVTY3dEYtOE90V3FpLXR6cEZLTndZS1pDUlU4Mmh6cmhKcw?oc=5",
+      "sourceName": "Disha daily",
+      "automationSource": "daily_news_auto"
+    },
+    {
+      "id": "news_auto_1798088098181_d7f4",
+      "slug": "choutuppal-news-my138805",
+      "title": "NH65 ట్రాఫిక్ అలర్ట్: పండక్కి సొంతూళ్లకు వెళ్లేవారికి భారీ ...",
+      "teluguTitle": "Local News Desk • చౌటుప్పల్ తాజా వార్త",
+      "summary": "సంక్రాంతి పండుగ నేపథ్యంలో హైదరాబాద్-విజయవాడ ఎన్ హెచ్ 65 రహదారిపై భారీ ట్రాఫిక్ రద్దీ ఏర్పడింది. నిర్మాణ పనుల వల్ల ప్రయాణికులు తీవ్ర ఇబ్బందులు ఎదుర్కొంటున్నారు.",
+      "content": "<h2>చౌటుప్పల్ తాజా వార్త సారాంశం</h2>\n<p>సంక్రాంతి పండుగ నేపథ్యంలో హైదరాబాద్-విజయవాడ ఎన్ హెచ్ 65 రహదారిపై భారీ ట్రాఫిక్ రద్దీ ఏర్పడింది. నిర్మాణ పనుల వల్ల ప్రయాణికులు తీవ్ర ఇబ్బందులు ఎదుర్కొంటున్నారు.</p>\n<ul>\n  <li><strong>ప్రాంతం:</strong> చౌటుప్పల్ / యాదాద్రి భువనగిరి జిల్లా</li>\n  <li><strong>విభాగం:</strong> Real Estate & NH-65</li>\n  <li><strong>వార్తా మూలం (Source):</strong> Local News Desk (15 డిసెంబర్, 2026)</li>\n</ul>\n<blockquote><p>మరిన్ని వివరాల కోసం అసలు వార్తా కథనాన్ని దిగువ లింక్ ద్వారా చదవవచ్చు: <a href=\"https://prime9news.com/andhrapradesh-news/nh-65-traffic-congestion-ahead-of-sankranti\" target=\"_blank\" rel=\"noopener noreferrer\">Local News Desk — పూర్తి వార్త చదవండి</a></p></blockquote>",
+      "coverImage": "https://www.bing.com/th?id=ONUT.bhBu3lKogFZYLvNTVxeyCg&pid=News",
+      "category": "Real Estate & NH-65",
+      "territoryId": "territory_choutuppal",
+      "isPublished": true,
+      "status": "published",
+      "postType": "news",
+      "authorName": "చౌటుప్పల్ న్యూస్ డెస్క్",
+      "authorRole": "Auto News Curated (Local News Desk)",
+      "tags": [
+        "Choutuppal",
+        "చౌటుప్పల్",
+        "Real Estate & NH-65"
+      ],
+      "featured": false,
+      "readingTimeMinutes": 1,
+      "seoTitle": "NH65 ట్రాఫిక్ అలర్ట్: పండక్కి సొంతూళ్లకు వెళ్లేవారికి భారీ | Choutuppal News",
+      "seoDescription": "సంక్రాంతి పండుగ నేపథ్యంలో హైదరాబాద్-విజయవాడ ఎన్ హెచ్ 65 రహదారిపై భారీ ట్రాఫిక్ రద్దీ ఏర్పడింది. నిర్మాణ పనుల వల్ల ప్రయాణికులు తీవ్ర ఇబ్బందులు ఎదుర్కొంటున్న",
+      "focusKeyword": "Choutuppal latest news",
+      "allowComments": true,
+      "reactions": {
+        "like": 0,
+        "love": 0,
+        "insightful": 0
+      },
+      "comments": [],
+      "views": 0,
+      "createdAt": "2026-12-15T09:34:00.000Z",
+      "publishedAt": "2026-12-24T04:54:58.181Z",
+      "updatedAt": "2026-12-15T09:34:00.000Z",
+      "sourceUrl": "https://prime9news.com/andhrapradesh-news/nh-65-traffic-congestion-ahead-of-sankranti",
+      "sourceName": "Local News Desk",
+      "automationSource": "daily_news_auto"
+    },
+    {
+      "id": "news_auto_1798088098181_qo7z",
+      "slug": "choutuppal-news-my138805",
+      "title": "పండక్కి ఊరెళ్తున్నారా?.. చౌటుప్పల్‌ దాటడం సవాలే!",
+      "teluguTitle": "Local News Desk • చౌటుప్పల్ తాజా వార్త",
+      "summary": "సంక్రాంతికి ఊరెళ్లాలంటే ఈసారి చౌటుప్పల్‌ దాటడమే సవాల్‌గా మారనుంది. హైదరాబాద్‌ నుంచి విజయవాడ వైపు బయల్దేరిన వాహనాలు చౌటుప్పల్‌ సమీపంలోకి రాగానే గంటల తరబడి రోడ్డుపైనే నిలిచిపోతున్నాయి.",
+      "content": "<h2>చౌటుప్పల్ తాజా వార్త సారాంశం</h2>\n<p>సంక్రాంతికి ఊరెళ్లాలంటే ఈసారి చౌటుప్పల్‌ దాటడమే సవాల్‌గా మారనుంది. హైదరాబాద్‌ నుంచి విజయవాడ వైపు బయల్దేరిన వాహనాలు చౌటుప్పల్‌ సమీపంలోకి రాగానే గంటల తరబడి రోడ్డుపైనే నిలిచిపోతున్నాయి.</p>\n<ul>\n  <li><strong>ప్రాంతం:</strong> చౌటుప్పల్ / యాదాద్రి భువనగిరి జిల్లా</li>\n  <li><strong>విభాగం:</strong> Municipality & Infra</li>\n  <li><strong>వార్తా మూలం (Source):</strong> Local News Desk (23 డిసెంబర్, 2026)</li>\n</ul>\n<blockquote><p>మరిన్ని వివరాల కోసం అసలు వార్తా కథనాన్ని దిగువ లింక్ ద్వారా చదవవచ్చు: <a href=\"https://www.eenadu.net/telugu-news/andhra-pradesh/traffic-jam-at-choutuppal-on-the-vijayawada-hyderabad-highway/1701/126234040\" target=\"_blank\" rel=\"noopener noreferrer\">Local News Desk — పూర్తి వార్త చదవండి</a></p></blockquote>",
+      "coverImage": "https://www.bing.com/th?id=ONUT.ysAd4P-I1mqrUmkvjlwE6A&pid=News",
+      "category": "Municipality & Infra",
+      "territoryId": "territory_choutuppal",
+      "isPublished": true,
+      "status": "published",
+      "postType": "news",
+      "authorName": "చౌటుప్పల్ న్యూస్ డెస్క్",
+      "authorRole": "Auto News Curated (Local News Desk)",
+      "tags": [
+        "Choutuppal",
+        "చౌటుప్పల్",
+        "Municipality & Infra"
+      ],
+      "featured": false,
+      "readingTimeMinutes": 1,
+      "seoTitle": "పండక్కి ఊరెళ్తున్నారా?.. చౌటుప్పల్‌ దాటడం సవాలే! | Choutuppal News",
+      "seoDescription": "సంక్రాంతికి ఊరెళ్లాలంటే ఈసారి చౌటుప్పల్‌ దాటడమే సవాల్‌గా మారనుంది. హైదరాబాద్‌ నుంచి విజయవాడ వైపు బయల్దేరిన వాహనాలు చౌటుప్పల్‌ సమీపంలోకి రాగానే గంటల తరబడి ర",
+      "focusKeyword": "Choutuppal latest news",
+      "allowComments": true,
+      "reactions": {
+        "like": 0,
+        "love": 0,
+        "insightful": 0
+      },
+      "comments": [],
+      "views": 0,
+      "createdAt": "2026-12-23T05:12:00.000Z",
+      "publishedAt": "2026-12-24T04:54:58.181Z",
+      "updatedAt": "2026-12-23T05:12:00.000Z",
+      "sourceUrl": "https://www.eenadu.net/telugu-news/andhra-pradesh/traffic-jam-at-choutuppal-on-the-vijayawada-hyderabad-highway/1701/126234040",
+      "sourceName": "Local News Desk",
+      "automationSource": "daily_news_auto"
+    },
+    {
+      "id": "news_auto_1798088098181_a0t0",
+      "slug": "choutuppal-news-my138805",
+      "title": "హైదరాబాద్ వాసులకు బిగ్ అలర్ట్.. సంక్రాంతికి ఇంటికెళ్లడం కష్టమే..??",
+      "teluguTitle": "Local News Desk • చౌటుప్పల్ తాజా వార్త",
+      "summary": "Traffic For those heading to their hometowns for the Sankranti festival, Choutuppal poses a major hurdle—a traffic nightmare that makes getting through a real challengeసంక్రాంతి పండక్కి సొంతూళ్లకు వెళ",
+      "content": "<h2>చౌటుప్పల్ తాజా వార్త సారాంశం</h2>\n<p>Traffic For those heading to their hometowns for the Sankranti festival, Choutuppal poses a major hurdle—a traffic nightmare that makes getting through a real challengeసంక్రాంతి పండక్కి సొంతూళ్లకు వెళ</p>\n<ul>\n  <li><strong>ప్రాంతం:</strong> చౌటుప్పల్ / యాదాద్రి భువనగిరి జిల్లా</li>\n  <li><strong>విభాగం:</strong> Events & Culture</li>\n  <li><strong>వార్తా మూలం (Source):</strong> Local News Desk (23 డిసెంబర్, 2026)</li>\n</ul>\n<blockquote><p>మరిన్ని వివరాల కోసం అసలు వార్తా కథనాన్ని దిగువ లింక్ ద్వారా చదవవచ్చు: <a href=\"https://telugu.oneindia.com/news/telangana/traffic-choutuppal-a-major-hurdle-a-traffic-nightmare-that-makes-getting-through-a-real-challenge-520525.html\" target=\"_blank\" rel=\"noopener noreferrer\">Local News Desk — పూర్తి వార్త చదవండి</a></p></blockquote>",
+      "coverImage": "https://www.bing.com/th?id=ONUT.7T6Sq-oo3Fs9GNQu0mcnig&pid=News",
+      "category": "Events & Culture",
+      "territoryId": "territory_choutuppal",
+      "isPublished": true,
+      "status": "published",
+      "postType": "news",
+      "authorName": "చౌటుప్పల్ న్యూస్ డెస్క్",
+      "authorRole": "Auto News Curated (Local News Desk)",
+      "tags": [
+        "Choutuppal",
+        "చౌటుప్పల్",
+        "Events & Culture"
+      ],
+      "featured": false,
+      "readingTimeMinutes": 1,
+      "seoTitle": "హైదరాబాద్ వాసులకు బిగ్ అలర్ట్.. సంక్రాంతికి ఇంటికెళ్లడం కష | Choutuppal News",
+      "seoDescription": "Traffic For those heading to their hometowns for the Sankranti festival, Choutuppal poses a major hurdle—a traffic nightmare that makes getting through a r",
+      "focusKeyword": "Choutuppal latest news",
+      "allowComments": true,
+      "reactions": {
+        "like": 0,
+        "love": 0,
+        "insightful": 0
+      },
+      "comments": [],
+      "views": 0,
+      "createdAt": "2026-12-23T11:56:00.000Z",
+      "publishedAt": "2026-12-24T04:54:58.181Z",
+      "updatedAt": "2026-12-23T11:56:00.000Z",
+      "sourceUrl": "https://telugu.oneindia.com/news/telangana/traffic-choutuppal-a-major-hurdle-a-traffic-nightmare-that-makes-getting-through-a-real-challenge-520525.html",
+      "sourceName": "Local News Desk",
+      "automationSource": "daily_news_auto"
+    },
+    {
+      "id": "news_auto_1798088098180_nufg",
+      "slug": "choutuppal-news-my1387x6",
+      "title": "Hyd-VJA highway: పండక్కి ఊరెళ్తున్నారా?.. చౌటుప్పల్‌ దాటడం సవాలే",
+      "teluguTitle": "Eenadu • చౌటుప్పల్ తాజా వార్త",
+      "summary": "చౌటుప్పల్ మరియు పరిసర ప్రాంతాలకు సంబంధించిన తాజా వార్త (Eenadu, 23 డిసెంబర్, 2026).",
+      "content": "<h2>చౌటుప్పల్ తాజా వార్త సారాంశం</h2>\n<p>చౌటుప్పల్ మరియు పరిసర ప్రాంతాలకు సంబంధించిన తాజా వార్త (Eenadu, 23 డిసెంబర్, 2026).</p>\n<ul>\n  <li><strong>ప్రాంతం:</strong> చౌటుప్పల్ / యాదాద్రి భువనగిరి జిల్లా</li>\n  <li><strong>విభాగం:</strong> Local News</li>\n  <li><strong>వార్తా మూలం (Source):</strong> Eenadu (23 డిసెంబర్, 2026)</li>\n</ul>\n<blockquote><p>మరిన్ని వివరాల కోసం అసలు వార్తా కథనాన్ని దిగువ లింక్ ద్వారా చదవవచ్చు: <a href=\"https://news.google.com/rss/articles/CBMixAFBVV95cUxORzBpSUFWRmpQal9YbERyNjlyMzNvQkZEN0NpNVN0YWFXeTZvdWJFNW1VbElhSzJmOERiQVNtMzQwb1JhRWVGVGZJeXdabjZ2bXc3TmFyTHp5NFlGWGw1azZCZHJRSWlDaUdoVk9GRWVNNjQzbGc4SDZXaEpMVm01R3V6U0hvejdveGJxUjN6alBYamNpc1ZqdDdlR3BrQndMWk5XTkRuU1NnZFJrcFRUQm5MaDZSNVpEZGtCcDg2NU5KZnpr0gHEAUFVX3lxTE5HMGlJQVZGalBqX1hsRHI2OXIzM29CRkQ3Q2k1U3RhYVd5Nm91YkU1bVVsSWFLMmY4RGJBU20zNDBvUmFFZUZUZkl5d1puNnZtdzdOYXJMenk0WUZYbDVrNkJkclFJaUNpR2hWT0ZFZU02NDNsZzhINldoSkxWbTVHdXpTSG96N294YnFSM3pqUFhqY2lzVmp0N2VHcGtCd0xaTldORG5TU2dkUmtwVFRCbkxoNlI1WkRka0JwODY1Tkpmems?oc=5\" target=\"_blank\" rel=\"noopener noreferrer\">Eenadu — పూర్తి వార్త చదవండి</a></p></blockquote>",
+      "coverImage": "https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=1000&q=80",
+      "category": "Local News",
+      "territoryId": "territory_choutuppal",
+      "isPublished": true,
+      "status": "published",
+      "postType": "news",
+      "authorName": "చౌటుప్పల్ న్యూస్ డెస్క్",
+      "authorRole": "Auto News Curated (Eenadu)",
+      "tags": [
+        "Choutuppal",
+        "చౌటుప్పల్",
+        "Local News"
+      ],
+      "featured": false,
+      "readingTimeMinutes": 1,
+      "seoTitle": "Hyd-VJA highway: పండక్కి ఊరెళ్తున్నారా?.. చౌటుప్పల్‌ దాటడం | Choutuppal News",
+      "seoDescription": "చౌటుప్పల్ మరియు పరిసర ప్రాంతాలకు సంబంధించిన తాజా వార్త (Eenadu, 23 డిసెంబర్, 2026).",
+      "focusKeyword": "Choutuppal latest news",
+      "allowComments": true,
+      "reactions": {
+        "like": 0,
+        "love": 0,
+        "insightful": 0
+      },
+      "comments": [],
+      "views": 0,
+      "createdAt": "2026-12-23T13:12:57.000Z",
+      "publishedAt": "2026-12-24T04:54:58.180Z",
+      "updatedAt": "2026-12-23T13:12:57.000Z",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMixAFBVV95cUxORzBpSUFWRmpQal9YbERyNjlyMzNvQkZEN0NpNVN0YWFXeTZvdWJFNW1VbElhSzJmOERiQVNtMzQwb1JhRWVGVGZJeXdabjZ2bXc3TmFyTHp5NFlGWGw1azZCZHJRSWlDaUdoVk9GRWVNNjQzbGc4SDZXaEpMVm01R3V6U0hvejdveGJxUjN6alBYamNpc1ZqdDdlR3BrQndMWk5XTkRuU1NnZFJrcFRUQm5MaDZSNVpEZGtCcDg2NU5KZnpr0gHEAUFVX3lxTE5HMGlJQVZGalBqX1hsRHI2OXIzM29CRkQ3Q2k1U3RhYVd5Nm91YkU1bVVsSWFLMmY4RGJBU20zNDBvUmFFZUZUZkl5d1puNnZtdzdOYXJMenk0WUZYbDVrNkJkclFJaUNpR2hWT0ZFZU02NDNsZzhINldoSkxWbTVHdXpTSG96N294YnFSM3pqUFhqY2lzVmp0N2VHcGtCd0xaTldORG5TU2dkUmtwVFRCbkxoNlI1WkRka0JwODY1Tkpmems?oc=5",
+      "sourceName": "Eenadu",
+      "automationSource": "daily_news_auto"
     }
   ],
   "shorts": [
@@ -11896,7 +12617,11 @@
     "whatsappVerifyToken": "choutuppal_verify_token",
     "syncListingsToCrmFlow": true,
     "autoSendListingPhotoInChat": true,
-    "showOfficialGuarantee": false
+    "showOfficialGuarantee": false,
+    "dailyNewsLastRunAt": "2026-12-25T23:53:42.056Z",
+    "dailyNewsLastStatus": "Added 2 Choutuppal news post(s) (Published)",
+    "weeklyBlogLastRunAt": "2026-12-20T14:53:55.743Z",
+    "weeklyBlogLastStatus": "Published weekly blog: \"చౌటుప్పల్ & దండుమల్కాపూర్ ఇండస్ట్రియల్ పార్క్: స్థానిక ...\" (Live)"
   },
   "approvals": [
     {
@@ -19675,5 +20400,6 @@
       "createdAt": "2026-11-14T08:09:23.162604+00:00",
       "updatedAt": "2026-11-14T08:09:23.162604+00:00"
     }
-  ]
+  ],
+  "uploadedMedia": []
 }

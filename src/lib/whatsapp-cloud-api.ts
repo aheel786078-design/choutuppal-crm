@@ -109,10 +109,17 @@ export async function sendListingWhatsAppCard(
     `💡 మీ షాప్ లేదా సర్వీస్ ప్రమోషన్ వీడియోల కోసం 9441348175 ను సంప్రదించండి.\n` +
     `🌐 https://choutuppal.in/business/${listing.slug}`
 
+  const rawImage = listing.coverImage || listing.gallery?.[0] || undefined
+  const absoluteImageUrl = rawImage
+    ? rawImage.startsWith('http://') || rawImage.startsWith('https://')
+      ? rawImage
+      : `https://choutuppal.in${rawImage.startsWith('/') ? '' : '/'}${rawImage}`
+    : undefined
+
   return sendWhatsAppFlowMessage({
     toPhone: normalizeWhatsAppRecipientPhone(toPhone),
     messageText: caption,
-    imageUrl: listing.coverImage || listing.gallery?.[0] || undefined,
+    imageUrl: absoluteImageUrl,
     contactName: listing.title,
     territoryId: listing.territoryId || 'territory_choutuppal',
   }, existingStore)
